@@ -1,0 +1,181 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-15T20:38:34Z",
+    "step": "Step 5B - Reproducible Python Configuration",
+    "python_executable": "D:\\conda_envs\\asl-med\\python.exe",
+    "python_version": "3.11.18"
+  },
+  "created_files": [
+    "pyproject.toml",
+    "requirements.txt",
+    "requirements.docker.txt",
+    "docs/dependency_config_report.json"
+  ],
+  "configured_versions": {
+    "python": ">=3.11,<3.12",
+    "core_packages": [
+      "torch==2.15.0+cpu",
+      "mediapipe==0.10.21",
+      "opencv-contrib-python==4.11.0.86",
+      "numpy==1.26.4",
+      "pandas==3.0.6",
+      "scikit-learn==1.9.1",
+      "scipy==1.17.1",
+      "matplotlib==3.11.2",
+      "protobuf==4.25.9"
+    ],
+    "pytorch_cpu_index": "https://download.pytorch.org/whl/cpu",
+    "docker_system_packages": [
+      "libgl1",
+      "libglib2.0-0",
+      "ffmpeg"
+    ],
+    "documented_optional_future_group": {
+      "name": "future-ui-api",
+      "installed": false,
+      "packages": [
+        "starlette==1.10.0",
+        "uvicorn==0.56.0",
+        "websockets==16.1.1",
+        "streamlit==1.60.0"
+      ]
+    }
+  },
+  "validation_results": {
+    "toml_syntax_valid": true,
+    "consistency": {
+      "requires_python": ">=3.11,<3.12",
+      "pyproject_dependencies_match_requirements_txt": true,
+      "pyproject_dependencies_match_requirements_docker_txt": true,
+      "windows_extra_index": [
+        "https://download.pytorch.org/whl/cpu"
+      ],
+      "docker_extra_index": [
+        "https://download.pytorch.org/whl/cpu"
+      ],
+      "core_package_count": 9,
+      "future_optional_group_present": true,
+      "future_optional_packages": [
+        "starlette==1.10.0",
+        "uvicorn==0.56.0",
+        "websockets==16.1.1",
+        "streamlit==1.60.0"
+      ]
+    },
+    "package_discovery": {
+      "discovered_packages_under_src": [
+        "asl_med"
+      ],
+      "asl_med_detected": true,
+      "paths_module_exists": true
+    },
+    "pip_dry_run_windows": {
+      "returncode": 0,
+      "resolved_packages_count": 42,
+      "resolved_sample": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "absl-py==2.5.1",
+        "attrs==26.1.0",
+        "cffi==2.1.1",
+        "cloudpickle==3.1.3",
+        "contourpy==1.3.3",
+        "cycler==0.12.1",
+        "filelock==4.6.1",
+        "flatbuffers==26.12.11",
+        "fonttools==4.69.1",
+        "fsspec==2026.9.0",
+        "jax==0.7.1",
+        "jaxlib==0.7.1",
+        "joblib==1.6.0",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "mediapipe==0.10.21",
+        "ml_dtypes==0.5.4",
+        "mpmath==1.3.0",
+        "narwhals==2.31.0",
+        "networkx==3.6.1",
+        "numpy==1.26.4",
+        "opencv-contrib-python==4.11.0.86",
+        "opt_einsum==3.4.0",
+        "packaging==26.4",
+        "pandas==3.0.6",
+        "pillow==13.0.0",
+        "protobuf==4.25.9",
+        "pycparser==3.12",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "scikit-learn==1.9.1",
+        "scipy==1.17.1",
+        "sentencepiece==0.2.3",
+        "setuptools==84.2.1",
+        "sounddevice==0.5.6",
+        "sympy==1.14.0",
+        "threadpoolctl==3.8.0",
+        "torch==2.15.0+cpu",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6"
+      ],
+      "stderr": ""
+    },
+    "pip_dry_run_linux_amd64_cp311": {
+      "returncode": 0,
+      "resolved_packages_count": 42,
+      "resolved_sample": [
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.4",
+        "absl-py==2.5.1",
+        "attrs==26.1.0",
+        "cffi==2.1.1",
+        "cloudpickle==3.1.3",
+        "contourpy==1.3.3",
+        "cycler==0.12.1",
+        "filelock==4.6.1",
+        "flatbuffers==26.12.11",
+        "fonttools==4.69.1",
+        "fsspec==2026.9.0",
+        "jax==0.7.0",
+        "jaxlib==0.7.0",
+        "joblib==1.6.0",
+        "kiwisolver==1.5.1",
+        "matplotlib==3.11.2",
+        "mediapipe==0.10.21",
+        "ml_dtypes==0.5.4",
+        "mpmath==1.3.0",
+        "narwhals==2.31.0",
+        "networkx==3.6.1",
+        "numpy==1.26.4",
+        "opencv-contrib-python==4.11.0.86",
+        "opt_einsum==3.4.0",
+        "packaging==26.4",
+        "pandas==3.0.6",
+        "pillow==13.0.0",
+        "protobuf==4.25.9",
+        "pycparser==3.12",
+        "pyparsing==3.3.3",
+        "python-dateutil==4.0.0",
+        "scikit-learn==1.9.1",
+        "scipy==1.17.1",
+        "sentencepiece==0.2.3",
+        "setuptools==84.2.1",
+        "sounddevice==0.5.6",
+        "sympy==1.14.0",
+        "threadpoolctl==3.8.0",
+        "torch==2.15.0+cpu",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6"
+      ],
+      "stderr": ""
+    },
+    "existing_env_pip_check": {
+      "returncode": 0,
+      "output": "No broken requirements found."
+    }
+  },
+  "limitations_and_notes": [
+    "src/asl_med/ uses PEP 420 namespace packaging (namespaces = true in pyproject.toml) because no __init__.py was added to src/asl_med/.",
+    "Docker image builds using requirements.docker.txt must install Linux OS libraries libgl1, libglib2.0-0, and ffmpeg (plus libportaudio2 only if sounddevice is invoked).",
+    "torch==2.15.0+cpu on Linux requires glibc >= 2.28 (manylinux_2_28_x86_64), which is satisfied by Debian Bookworm/Trixie-based python:3.11-slim images.",
+    "Windows and Docker both pin opencv-contrib-python==4.11.0.86 as requested; no second OpenCV distribution is declared."
+  ]
+}

@@ -1,0 +1,1081 @@
+{
+  "audit_metadata": {
+    "timestamp_utc": "2026-12-15T20:31:23Z",
+    "phase": "Step 5A - Python Dependency Audit",
+    "python_target": "3.11 (3.11.18 in asl-med)",
+    "platforms": [
+      "Windows 11 (CPU-only)",
+      "Linux AMD64 Docker (CPU-only)"
+    ]
+  },
+  "code_imports_audit": {
+    "files_scanned": 19,
+    "per_file": [
+      {
+        "file": "audit_normalization_pilot.py",
+        "external_imports": [
+          "numpy"
+        ],
+        "internal_imports": []
+      },
+      {
+        "file": "diagnose_hand_landmarks.py",
+        "external_imports": [
+          "cv2",
+          "mediapipe",
+          "numpy"
+        ],
+        "internal_imports": []
+      },
+      {
+        "file": "diagnose_hand_tracking.py",
+        "external_imports": [
+          "cv2",
+          "mediapipe"
+        ],
+        "internal_imports": [
+          "diagnose_hand_landmarks"
+        ]
+      },
+      {
+        "file": "diagnose_hands_pose.py",
+        "external_imports": [
+          "cv2",
+          "mediapipe"
+        ],
+        "internal_imports": [
+          "diagnose_hand_landmarks"
+        ]
+      },
+      {
+        "file": "extract_landmarks_pilot.py",
+        "external_imports": [
+          "cv2",
+          "mediapipe",
+          "numpy"
+        ],
+        "internal_imports": [
+          "diagnose_hand_landmarks"
+        ]
+      },
+      {
+        "file": "inspect_landmarks_pilot.py",
+        "external_imports": [
+          "matplotlib",
+          "numpy",
+          "pandas"
+        ],
+        "internal_imports": []
+      },
+      {
+        "file": "normalize_landmarks_pilot.py",
+        "external_imports": [
+          "matplotlib",
+          "numpy"
+        ],
+        "internal_imports": []
+      },
+      {
+        "file": "run_full_landmark_pipeline.py",
+        "external_imports": [
+          "cv2",
+          "mediapipe",
+          "numpy"
+        ],
+        "internal_imports": [
+          "audit_normalization_pilot",
+          "diagnose_hand_landmarks",
+          "extract_landmarks_pilot",
+          "normalize_landmarks_pilot",
+          "stabilize_hand_tracks_pilot"
+        ]
+      },
+      {
+        "file": "stabilize_hand_tracks_pilot.py",
+        "external_imports": [
+          "matplotlib",
+          "numpy"
+        ],
+        "internal_imports": []
+      },
+      {
+        "file": "test_full_landmark_pipeline.py",
+        "external_imports": [
+          "cv2",
+          "numpy"
+        ],
+        "internal_imports": [
+          "normalize_landmarks_pilot",
+          "run_full_landmark_pipeline",
+          "stabilize_hand_tracks_pilot"
+        ]
+      },
+      {
+        "file": "test_webcam_mediapipe.py",
+        "external_imports": [
+          "cv2",
+          "mediapipe"
+        ],
+        "internal_imports": []
+      },
+      {
+        "file": "src/asl_med/paths.py",
+        "external_imports": [],
+        "internal_imports": []
+      },
+      {
+        "file": "tests/test_paths.py",
+        "external_imports": [],
+        "internal_imports": [
+          "asl_med"
+        ]
+      },
+      {
+        "file": "data/dataset_Aya_ASL/scripts/analyze_video_baseline.py",
+        "external_imports": [
+          "cv2",
+          "numpy",
+          "torch"
+        ],
+        "internal_imports": [
+          "train_video_baseline"
+        ]
+      },
+      {
+        "file": "data/dataset_Aya_ASL/scripts/build_dataset_aya_asl.py",
+        "external_imports": [
+          "cv2"
+        ],
+        "internal_imports": []
+      },
+      {
+        "file": "data/dataset_Aya_ASL/scripts/create_grouped_splits.py",
+        "external_imports": [],
+        "internal_imports": []
+      },
+      {
+        "file": "data/dataset_Aya_ASL/scripts/diagnose_training_pipeline.py",
+        "external_imports": [
+          "numpy",
+          "torch"
+        ],
+        "internal_imports": [
+          "train_video_baseline"
+        ]
+      },
+      {
+        "file": "data/dataset_Aya_ASL/scripts/preprocess_videos.py",
+        "external_imports": [
+          "cv2",
+          "mediapipe",
+          "numpy"
+        ],
+        "internal_imports": []
+      },
+      {
+        "file": "data/dataset_Aya_ASL/scripts/train_video_baseline.py",
+        "external_imports": [
+          "numpy",
+          "torch"
+        ],
+        "internal_imports": []
+      }
+    ],
+    "external_import_usage": {
+      "cv2": [
+        "data/dataset_Aya_ASL/scripts/analyze_video_baseline.py",
+        "data/dataset_Aya_ASL/scripts/build_dataset_aya_asl.py",
+        "data/dataset_Aya_ASL/scripts/preprocess_videos.py",
+        "diagnose_hand_landmarks.py",
+        "diagnose_hand_tracking.py",
+        "diagnose_hands_pose.py",
+        "extract_landmarks_pilot.py",
+        "run_full_landmark_pipeline.py",
+        "test_full_landmark_pipeline.py",
+        "test_webcam_mediapipe.py"
+      ],
+      "matplotlib": [
+        "inspect_landmarks_pilot.py",
+        "normalize_landmarks_pilot.py",
+        "stabilize_hand_tracks_pilot.py"
+      ],
+      "mediapipe": [
+        "data/dataset_Aya_ASL/scripts/preprocess_videos.py",
+        "diagnose_hand_landmarks.py",
+        "diagnose_hand_tracking.py",
+        "diagnose_hands_pose.py",
+        "extract_landmarks_pilot.py",
+        "run_full_landmark_pipeline.py",
+        "test_webcam_mediapipe.py"
+      ],
+      "numpy": [
+        "audit_normalization_pilot.py",
+        "data/dataset_Aya_ASL/scripts/analyze_video_baseline.py",
+        "data/dataset_Aya_ASL/scripts/diagnose_training_pipeline.py",
+        "data/dataset_Aya_ASL/scripts/preprocess_videos.py",
+        "data/dataset_Aya_ASL/scripts/train_video_baseline.py",
+        "diagnose_hand_landmarks.py",
+        "extract_landmarks_pilot.py",
+        "inspect_landmarks_pilot.py",
+        "normalize_landmarks_pilot.py",
+        "run_full_landmark_pipeline.py",
+        "stabilize_hand_tracks_pilot.py",
+        "test_full_landmark_pipeline.py"
+      ],
+      "pandas": [
+        "inspect_landmarks_pilot.py"
+      ],
+      "torch": [
+        "data/dataset_Aya_ASL/scripts/analyze_video_baseline.py",
+        "data/dataset_Aya_ASL/scripts/diagnose_training_pipeline.py",
+        "data/dataset_Aya_ASL/scripts/train_video_baseline.py"
+      ]
+    }
+  },
+  "installed_asl_med_environment": {
+    "python_version": "3.11.18 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 18:13:29) [MSC v.1942 64 bit (AMD64)]",
+    "python_executable": "D:\\conda_envs\\asl-med\\python.exe",
+    "total_installed_distributions": 73,
+    "pip_check_returncode": 0,
+    "pip_check_output": "No broken requirements found.",
+    "key_packages": {
+      "torch": {
+        "version": "2.15.0+cpu",
+        "requires": [
+          "filelock",
+          "typing-extensions>=4.13.0",
+          "setuptools>=77.0.3",
+          "sympy>=1.13.3",
+          "networkx>=2.5.1",
+          "jinja2",
+          "fsspec>=0.8.5",
+          "cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == \"Linux\"",
+          "cuda-bindings<14,>=13.0.3; platform_system == \"Linux\" and python_version < \"3.15\"",
+          "nvidia-cudnn-cu13==9.26.0.51; platform_system == \"Linux\"",
+          "nvidia-cusparselt-cu13==0.8.1; platform_system == \"Linux\"",
+          "nvidia-nccl-cu13==2.30.7; platform_system == \"Linux\"",
+          "nvidia-nvshmem-cu13==3.7.2; platform_system == \"Linux\"",
+          "triton~=3.9.0; platform_system == \"Linux\" and python_version < \"3.16\"",
+          "optree>=0.13.0; extra == \"optree\"",
+          "opt-einsum>=3.3; extra == \"opt-einsum\"",
+          "pyyaml; extra == \"pyyaml\""
+        ]
+      },
+      "mediapipe": {
+        "version": "0.10.21",
+        "requires": [
+          "absl-py",
+          "attrs>=19.1.0",
+          "flatbuffers>=2.0",
+          "jax",
+          "jaxlib",
+          "matplotlib",
+          "numpy<2",
+          "opencv-contrib-python",
+          "protobuf<5,>=4.25.3",
+          "sounddevice>=0.4.4",
+          "sentencepiece"
+        ]
+      },
+      "opencv-contrib-python": {
+        "version": "4.11.0.86",
+        "requires": [
+          "numpy>=1.13.3; python_version < \"3.7\"",
+          "numpy>=1.21.0; python_version <= \"3.9\" and platform_system == \"Darwin\" and platform_machine == \"arm64\"",
+          "numpy>=1.21.2; python_version >= \"3.10\"",
+          "numpy>=1.21.4; python_version >= \"3.10\" and platform_system == \"Darwin\"",
+          "numpy>=1.23.5; python_version >= \"3.11\"",
+          "numpy>=1.26.0; python_version >= \"3.12\"",
+          "numpy>=1.19.3; python_version >= \"3.6\" and platform_system == \"Linux\" and platform_machine == \"aarch64\"",
+          "numpy>=1.17.0; python_version >= \"3.7\"",
+          "numpy>=1.17.3; python_version >= \"3.8\"",
+          "numpy>=1.19.3; python_version >= \"3.9\""
+        ]
+      },
+      "numpy": {
+        "version": "1.26.4",
+        "requires": []
+      },
+      "pandas": {
+        "version": "3.0.6",
+        "requires": [
+          "numpy>=1.26.0; python_version < \"3.14\"",
+          "numpy>=2.3.3; python_version >= \"3.14\"",
+          "python-dateutil>=2.8.2",
+          "tzdata; sys_platform == \"win32\"",
+          "tzdata; sys_platform == \"emscripten\"",
+          "hypothesis>=6.116.0; extra == \"test\"",
+          "pytest<9.1,>=8.3.4; extra == \"test\"",
+          "pytest-xdist>=3.6.1; extra == \"test\"",
+          "pyarrow>=13.0.0; extra == \"pyarrow\"",
+          "bottleneck>=1.4.2; extra == \"performance\"",
+          "numba>=0.60.0; extra == \"performance\"",
+          "numexpr>=2.10.2; extra == \"performance\"",
+          "scipy>=1.14.1; extra == \"computation\"",
+          "xarray>=2024.10.0; extra == \"computation\"",
+          "fsspec>=2024.10.0; extra == \"fss\"",
+          "s3fs>=2024.10.0; extra == \"aws\"",
+          "gcsfs>=2024.10.0; extra == \"gcp\"",
+          "odfpy>=1.4.1; extra == \"excel\"",
+          "openpyxl>=3.1.5; extra == \"excel\"",
+          "python-calamine>=0.3.0; extra == \"excel\"",
+          "pyxlsb>=1.0.10; extra == \"excel\"",
+          "xlrd>=2.0.1; extra == \"excel\"",
+          "xlsxwriter>=3.2.0; extra == \"excel\"",
+          "pyarrow>=13.0.0; extra == \"parquet\"",
+          "pyarrow>=13.0.0; extra == \"feather\"",
+          "pyiceberg>=0.8.1; extra == \"iceberg\"",
+          "tables>=3.10.1; extra == \"hdf5\"",
+          "pyreadstat>=1.2.8; extra == \"spss\"",
+          "SQLAlchemy>=2.0.36; extra == \"postgresql\"",
+          "psycopg2>=2.9.10; extra == \"postgresql\"",
+          "adbc-driver-postgresql>=1.2.0; extra == \"postgresql\"",
+          "SQLAlchemy>=2.0.36; extra == \"mysql\"",
+          "pymysql>=1.1.1; extra == \"mysql\"",
+          "SQLAlchemy>=2.0.36; extra == \"sql-other\"",
+          "adbc-driver-postgresql>=1.2.0; extra == \"sql-other\"",
+          "adbc-driver-sqlite>=1.2.0; extra == \"sql-other\"",
+          "beautifulsoup4>=4.12.3; extra == \"html\"",
+          "html5lib>=1.1; extra == \"html\"",
+          "lxml>=5.3.0; extra == \"html\"",
+          "lxml>=5.3.0; extra == \"xml\"",
+          "matplotlib>=3.9.3; extra == \"plot\"",
+          "jinja2>=3.1.5; extra == \"output-formatting\"",
+          "tabulate>=0.9.0; extra == \"output-formatting\"",
+          "PyQt5>=5.15.9; extra == \"clipboard\"",
+          "qtpy>=2.4.2; extra == \"clipboard\"",
+          "zstandard>=0.23.0; extra == \"compression\"",
+          "pytz>=2020.1; extra == \"timezone\"",
+          "adbc-driver-postgresql>=1.2.0; extra == \"all\"",
+          "adbc-driver-sqlite>=1.2.0; extra == \"all\"",
+          "beautifulsoup4>=4.12.3; extra == \"all\"",
+          "bottleneck>=1.4.2; extra == \"all\"",
+          "fastparquet>=2024.11.0; extra == \"all\"",
+          "fsspec>=2024.10.0; extra == \"all\"",
+          "gcsfs>=2024.10.0; extra == \"all\"",
+          "html5lib>=1.1; extra == \"all\"",
+          "hypothesis>=6.116.0; extra == \"all\"",
+          "jinja2>=3.1.5; extra == \"all\"",
+          "lxml>=5.3.0; extra == \"all\"",
+          "matplotlib>=3.9.3; extra == \"all\"",
+          "numba>=0.60.0; extra == \"all\"",
+          "numexpr>=2.10.2; extra == \"all\"",
+          "odfpy>=1.4.1; extra == \"all\"",
+          "openpyxl>=3.1.5; extra == \"all\"",
+          "psycopg2>=2.9.10; extra == \"all\"",
+          "pyarrow>=13.0.0; extra == \"all\"",
+          "pyiceberg>=0.8.1; extra == \"all\"",
+          "pymysql>=1.1.1; extra == \"all\"",
+          "PyQt5>=5.15.9; extra == \"all\"",
+          "pyreadstat>=1.2.8; extra == \"all\"",
+          "pytest>=8.3.4; extra == \"all\"",
+          "pytest-xdist>=3.6.1; extra == \"all\"",
+          "python-calamine>=0.3.0; extra == \"all\"",
+          "pytz>=2020.1; extra == \"all\"",
+          "pyxlsb>=1.0.10; extra == \"all\"",
+          "qtpy>=2.4.2; extra == \"all\"",
+          "scipy>=1.14.1; extra == \"all\"",
+          "s3fs>=2024.10.0; extra == \"all\"",
+          "SQLAlchemy>=2.0.36; extra == \"all\"",
+          "tables>=3.10.1; extra == \"all\"",
+          "tabulate>=0.9.0; extra == \"all\"",
+          "xarray>=2024.10.0; extra == \"all\"",
+          "xlrd>=2.0.1; extra == \"all\"",
+          "xlsxwriter>=3.2.0; extra == \"all\"",
+          "zstandard>=0.23.0; extra == \"all\""
+        ]
+      },
+      "scikit-learn": {
+        "version": "1.9.1",
+        "requires": [
+          "numpy>=1.24.1",
+          "scipy>=1.10.0",
+          "joblib>=1.4.0",
+          "narwhals>=2.0.1",
+          "threadpoolctl>=3.5.0"
+        ]
+      },
+      "scipy": {
+        "version": "1.17.1",
+        "requires": [
+          "numpy<2.7,>=1.26.4",
+          "pytest>=8.0.0; extra == \"test\"",
+          "pytest-cov; extra == \"test\"",
+          "pytest-timeout; extra == \"test\"",
+          "pytest-xdist; extra == \"test\"",
+          "asv; extra == \"test\"",
+          "mpmath; extra == \"test\"",
+          "gmpy2; extra == \"test\"",
+          "threadpoolctl; extra == \"test\"",
+          "scikit-umfpack; extra == \"test\"",
+          "pooch; extra == \"test\"",
+          "hypothesis>=6.30; extra == \"test\"",
+          "array-api-strict>=2.3.1; extra == \"test\"",
+          "Cython; extra == \"test\"",
+          "meson; extra == \"test\"",
+          "ninja; sys_platform != \"emscripten\" and extra == \"test\"",
+          "sphinx<8.2.0,>=5.0.0; extra == \"doc\"",
+          "intersphinx_registry; extra == \"doc\"",
+          "pydata-sphinx-theme>=0.15.2; extra == \"doc\"",
+          "sphinx-copybutton; extra == \"doc\"",
+          "sphinx-design>=0.4.0; extra == \"doc\"",
+          "matplotlib>=3.5; extra == \"doc\"",
+          "numpydoc; extra == \"doc\"",
+          "jupytext; extra == \"doc\"",
+          "myst-nb>=1.2.0; extra == \"doc\"",
+          "pooch; extra == \"doc\"",
+          "jupyterlite-sphinx>=0.19.1; extra == \"doc\"",
+          "jupyterlite-pyodide-kernel; extra == \"doc\"",
+          "linkify-it-py; extra == \"doc\"",
+          "tabulate; extra == \"doc\"",
+          "click<8.3.0; extra == \"dev\"",
+          "spin; extra == \"dev\"",
+          "mypy==1.10.0; extra == \"dev\"",
+          "typing_extensions; extra == \"dev\"",
+          "types-psutil; extra == \"dev\"",
+          "pycodestyle; extra == \"dev\"",
+          "ruff>=0.12.0; extra == \"dev\"",
+          "cython-lint>=0.12.2; extra == \"dev\""
+        ]
+      },
+      "matplotlib": {
+        "version": "3.11.2",
+        "requires": [
+          "contourpy>=1.0.1",
+          "cycler>=0.10",
+          "fonttools>=4.28.2",
+          "kiwisolver>=1.3.1",
+          "numpy>=1.25",
+          "packaging>=20.0",
+          "pillow>=9",
+          "pyparsing>=3",
+          "python-dateutil>=2.7"
+        ]
+      },
+      "protobuf": {
+        "version": "4.25.9",
+        "requires": []
+      },
+      "sentencepiece": {
+        "version": "0.2.3",
+        "requires": [
+          "numpy; extra == \"numpy\"",
+          "protobuf; extra == \"protobuf\"",
+          "pytest; extra == \"test\"",
+          "numpy; extra == \"test\"",
+          "protobuf; extra == \"test\""
+        ]
+      },
+      "streamlit": {
+        "version": "1.60.0",
+        "requires": [
+          "altair!=5.4.0,!=5.4.1,<7,>=4.0",
+          "blinker<2,>=1.5.0",
+          "click<9,>=7.0",
+          "gitpython!=3.1.19,<4,>=3.0.7",
+          "numpy<3,>=1.23",
+          "packaging>=20",
+          "pandas<4,>=1.4.0",
+          "pillow<13,>=7.1.0",
+          "pydeck<1,>=0.8.0b4",
+          "protobuf<8,>=3.20",
+          "pyarrow<25,>=7.0",
+          "requests<3,>=2.27",
+          "tenacity<10,>=8.1.0",
+          "toml<2,>=0.10.1",
+          "typing-extensions<5,>=4.10.0",
+          "starlette<2,>=0.40.0",
+          "uvicorn<1,>=0.30.0",
+          "httptools<1,>=0.6.3",
+          "anyio<5,>=4.0.0",
+          "python-multipart<1,>=0.0.10",
+          "websockets<17,>=12.0.0",
+          "itsdangerous<3,>=2.1.2",
+          "watchdog<7,>=2.1.5; platform_system != \"Darwin\"",
+          "snowflake-snowpark-python[modin]>=1.17.0; extra == \"snowflake\"",
+          "snowflake-connector-python>=3.3.0; extra == \"snowflake\"",
+          "streamlit-pdf>=1.0.0; extra == \"pdf\"",
+          "Authlib>=1.3.2; extra == \"auth\"",
+          "httpx>=0.24.1; extra == \"auth\"",
+          "matplotlib>=3.0.0; extra == \"charts\"",
+          "graphviz>=0.19.0; extra == \"charts\"",
+          "plotly>=4.0.0; extra == \"charts\"",
+          "orjson>=3.5.0; extra == \"charts\"",
+          "SQLAlchemy>=2.0.0; extra == \"sql\"",
+          "orjson>=3.5.0; extra == \"performance\"",
+          "uvloop>=0.15.2; (sys_platform != \"win32\" and sys_platform != \"cygwin\" and platform_python_implementation != \"PyPy\") and extra == \"performance\"",
+          "streamlit[auth,charts,pdf,performance,snowflake,sql]; extra == \"all\"",
+          "rich>=11.0.0; extra == \"all\""
+        ]
+      },
+      "starlette": {
+        "version": "1.10.0",
+        "requires": [
+          "anyio<5,>=4.0.0",
+          "typing-extensions>=4.10.0; python_version < '3.13'",
+          "httpx2>=2.0.0; extra == 'full'",
+          "httpx<0.29.0,>=0.27.0; extra == 'full'",
+          "itsdangerous; extra == 'full'",
+          "jinja2; extra == 'full'",
+          "opentelemetry-api; extra == 'full'",
+          "python-multipart>=0.0.18; extra == 'full'",
+          "pyyaml; extra == 'full'"
+        ]
+      },
+      "uvicorn": {
+        "version": "0.56.0",
+        "requires": [
+          "click>=7.0",
+          "h11>=0.8",
+          "httptools>=0.8.0; extra == 'standard'",
+          "python-dotenv>=0.13; extra == 'standard'",
+          "pyyaml>=5.1; extra == 'standard'",
+          "uvloop>=0.15.1; (sys_platform != 'win32' and (sys_platform != 'cygwin' and platform_python_implementation != 'PyPy')) and extra == 'standard'",
+          "watchfiles>=0.20; extra == 'standard'",
+          "websockets>=13.0; extra == 'standard'"
+        ]
+      },
+      "websockets": {
+        "version": "16.1.1",
+        "requires": []
+      },
+      "sounddevice": {
+        "version": "0.5.6",
+        "requires": [
+          "cffi",
+          "numpy; extra == \"numpy\""
+        ]
+      },
+      "jax": {
+        "version": "0.7.1",
+        "requires": [
+          "jaxlib<=0.7.1,>=0.7.1",
+          "ml_dtypes>=0.5.0",
+          "numpy>=1.26",
+          "opt_einsum",
+          "scipy>=1.12",
+          "jaxlib==0.7.1; extra == \"minimum-jaxlib\"",
+          "jaxlib==0.7.0; extra == \"ci\"",
+          "jaxlib<=0.7.1,>=0.7.1; extra == \"tpu\"",
+          "libtpu==0.0.20.*; extra == \"tpu\"",
+          "requests; extra == \"tpu\"",
+          "jaxlib<=0.7.1,>=0.7.1; extra == \"cuda\"",
+          "jax-cuda12-plugin[with-cuda]<=0.7.1,>=0.7.1; extra == \"cuda\"",
+          "jaxlib<=0.7.1,>=0.7.1; extra == \"cuda12\"",
+          "jax-cuda12-plugin[with-cuda]<=0.7.1,>=0.7.1; extra == \"cuda12\"",
+          "jaxlib<=0.7.1,>=0.7.1; extra == \"cuda13\"",
+          "jax-cuda13-plugin[with-cuda]<=0.7.1,>=0.7.1; extra == \"cuda13\"",
+          "jaxlib<=0.7.1,>=0.7.1; extra == \"cuda12-local\"",
+          "jax-cuda12-plugin<=0.7.1,>=0.7.1; extra == \"cuda12-local\"",
+          "jaxlib<=0.7.1,>=0.7.1; extra == \"cuda13-local\"",
+          "jax-cuda13-plugin<=0.7.1,>=0.7.1; extra == \"cuda13-local\"",
+          "jaxlib<=0.7.1,>=0.7.1; extra == \"rocm\"",
+          "jax-rocm60-plugin<=0.7.1,>=0.7.1; extra == \"rocm\"",
+          "kubernetes; extra == \"k8s\"",
+          "xprof; extra == \"xprof\""
+        ]
+      },
+      "jaxlib": {
+        "version": "0.7.1",
+        "requires": [
+          "scipy>=1.12",
+          "numpy>=1.26",
+          "ml_dtypes>=0.5.0"
+        ]
+      }
+    },
+    "all_installed_versions": {
+      "absl-py": "2.5.1",
+      "altair": "6.4.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "blinker": "1.9.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "filelock": "4.2.4",
+      "flatbuffers": "26.12.11",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "gitdb": "4.0.12",
+      "GitPython": "3.2.1",
+      "h11": "0.16.0",
+      "httptools": "0.9.0",
+      "idna": "3.22",
+      "itsdangerous": "2.2.0",
+      "jax": "0.7.1",
+      "jaxlib": "0.7.1",
+      "Jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.1",
+      "MarkupSafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mediapipe": "0.10.21",
+      "ml_dtypes": "0.5.4",
+      "mpmath": "1.3.0",
+      "narwhals": "2.31.0",
+      "networkx": "3.6.1",
+      "numpy": "1.26.4",
+      "opencv-contrib-python": "4.11.0.86",
+      "opt_einsum": "3.4.0",
+      "packaging": "26.3",
+      "pandas": "3.0.6",
+      "pillow": "12.3.0",
+      "pip": "26.2.2",
+      "protobuf": "4.25.9",
+      "pyarrow": "24.0.0",
+      "pycparser": "3.12",
+      "pydeck": "0.9.4",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "python-multipart": "0.0.34",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "rpds-py": "2026.9.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "sentencepiece": "0.2.3",
+      "setuptools": "84.2.1",
+      "smmap": "5.0.3",
+      "sounddevice": "0.5.6",
+      "starlette": "1.10.0",
+      "streamlit": "1.60.0",
+      "sympy": "1.14.0",
+      "tenacity": "9.2.1",
+      "threadpoolctl": "3.8.0",
+      "toml": "0.10.2",
+      "torch": "2.15.0+cpu",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "uvicorn": "0.56.0",
+      "watchdog": "6.0.0",
+      "websockets": "16.1.1",
+      "wheel": "0.48.0"
+    }
+  },
+  "existing_requirements_files": {
+    "data/dataset_Aya_ASL/scripts/requirements-pose-training.txt": [
+      "numpy>=1.26",
+      "opencv-contrib-python>=4.9",
+      "torch>=2.5",
+      "mediapipe==1.2.3"
+    ],
+    "data/dataset_Aya_ASL/scripts/requirements-preprocessing.txt": [
+      "numpy>=1.26",
+      "opencv-python-headless>=4.9"
+    ],
+    "data/dataset_Aya_ASL/scripts/requirements-training.txt": [
+      "numpy>=1.26",
+      "opencv-python-headless>=4.9",
+      "torch>=2.5"
+    ]
+  },
+  "remote_wheel_availability_checks": {
+    "torch_cpu_2.15.0_index": {
+      "url": "https://download.pytorch.org/whl/cpu/torch/",
+      "ok": true,
+      "total_links": 1255,
+      "matched": [
+        "torch-2.15.0%2Bcpu-cp311-cp311-linux_s390x.whl",
+        "torch-2.15.0%2Bcpu-cp311-cp311-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0%2Bcpu-cp311-cp311-win_amd64.whl",
+        "torch-2.15.0%2Bcpu-cp311-cp311-win_arm64.whl",
+        "torch-2.15.0%2Bcpu-cp312-cp312-linux_s390x.whl",
+        "torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0%2Bcpu-cp312-cp312-win_amd64.whl",
+        "torch-2.15.0%2Bcpu-cp312-cp312-win_arm64.whl",
+        "torch-2.15.0%2Bcpu-cp313-cp313-linux_s390x.whl",
+        "torch-2.15.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0%2Bcpu-cp313-cp313-win_amd64.whl",
+        "torch-2.15.0%2Bcpu-cp313-cp313-win_arm64.whl",
+        "torch-2.15.0%2Bcpu-cp314-cp314-linux_s390x.whl",
+        "torch-2.15.0%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0%2Bcpu-cp314-cp314-win_amd64.whl",
+        "torch-2.15.0%2Bcpu-cp314-cp314t-linux_s390x.whl",
+        "torch-2.15.0%2Bcpu-cp314-cp314t-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0%2Bcpu-cp314-cp314t-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0%2Bcpu-cp314-cp314t-win_amd64.whl",
+        "torch-2.15.0%2Bcpu-cp315-cp315-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0%2Bcpu-cp315-cp315-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0%2Bcpu-cp315-cp315-win_amd64.whl",
+        "torch-2.15.0%2Bcpu-cp315-cp315t-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0%2Bcpu-cp315-cp315t-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0%2Bcpu-cp315-cp315t-win_amd64.whl",
+        "torch-2.15.0-cp311-cp311-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp312-cp312-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp313-cp313-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp314-cp314-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp314-cp314t-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp315-cp315-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp315-cp315t-macosx_14_0_arm64.whl"
+      ]
+    },
+    "torch_cpu_latest_cp311_linux_sample": {
+      "url": "https://download.pytorch.org/whl/cpu/torch/",
+      "ok": true,
+      "total_links": 1255,
+      "matched": [
+        "torch-1.13.0%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-1.13.1%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.0.0%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.0.1%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.1.0%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.1.1%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.1.2%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.2.0%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.2.1%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.2.2%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.3.0%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.3.1%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.4.0%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.4.1%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.5.0%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.5.1%2Bcpu-cp311-cp311-linux_x86_64.whl",
+        "torch-2.6.0%2Bcpu-cp311-cp311-linux_x86_64.whl"
+      ]
+    },
+    "torch_pypi_2.15": {
+      "url": "https://pypi.org/simple/torch/",
+      "ok": true,
+      "total_links": 987,
+      "matched": [
+        "torch-2.15.0-cp311-cp311-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp311-cp311-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0-cp311-cp311-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0-cp311-cp311-win_amd64.whl",
+        "torch-2.15.0-cp312-cp312-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp312-cp312-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0-cp312-cp312-win_amd64.whl",
+        "torch-2.15.0-cp313-cp313-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp313-cp313-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0-cp313-cp313-win_amd64.whl",
+        "torch-2.15.0-cp314-cp314-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp314-cp314-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0-cp314-cp314-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0-cp314-cp314-win_amd64.whl",
+        "torch-2.15.0-cp314-cp314t-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp314-cp314t-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0-cp314-cp314t-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0-cp314-cp314t-win_amd64.whl",
+        "torch-2.15.0-cp315-cp315-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp315-cp315-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0-cp315-cp315-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0-cp315-cp315-win_amd64.whl",
+        "torch-2.15.0-cp315-cp315t-macosx_14_0_arm64.whl",
+        "torch-2.15.0-cp315-cp315t-manylinux_2_28_aarch64.whl",
+        "torch-2.15.0-cp315-cp315t-manylinux_2_28_x86_64.whl",
+        "torch-2.15.0-cp315-cp315t-win_amd64.whl"
+      ]
+    },
+    "mediapipe_0.10.21": {
+      "url": "https://pypi.org/simple/mediapipe/",
+      "ok": true,
+      "total_links": 129,
+      "matched": [
+        "mediapipe-0.10.21-cp310-cp310-macosx_11_0_universal2.whl",
+        "mediapipe-0.10.21-cp310-cp310-macosx_11_0_x86_64.whl",
+        "mediapipe-0.10.21-cp310-cp310-manylinux_2_28_x86_64.whl",
+        "mediapipe-0.10.21-cp310-cp310-win_amd64.whl",
+        "mediapipe-0.10.21-cp311-cp311-macosx_11_0_universal2.whl",
+        "mediapipe-0.10.21-cp311-cp311-macosx_11_0_x86_64.whl",
+        "mediapipe-0.10.21-cp311-cp311-manylinux_2_28_x86_64.whl",
+        "mediapipe-0.10.21-cp311-cp311-win_amd64.whl",
+        "mediapipe-0.10.21-cp312-cp312-macosx_11_0_universal2.whl",
+        "mediapipe-0.10.21-cp312-cp312-macosx_11_0_x86_64.whl",
+        "mediapipe-0.10.21-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "mediapipe-0.10.21-cp312-cp312-win_amd64.whl",
+        "mediapipe-0.10.21-cp39-cp39-macosx_11_0_universal2.whl",
+        "mediapipe-0.10.21-cp39-cp39-macosx_11_0_x86_64.whl",
+        "mediapipe-0.10.21-cp39-cp39-manylinux_2_28_x86_64.whl",
+        "mediapipe-0.10.21-cp39-cp39-win_amd64.whl"
+      ]
+    },
+    "opencv_contrib_headless_4.11.0": {
+      "url": "https://pypi.org/simple/opencv-contrib-python-headless/",
+      "ok": true,
+      "total_links": 1032,
+      "matched": [
+        "opencv-contrib-python-headless-4.11.0.86.tar.gz",
+        "opencv_contrib_python_headless-4.11.0.86-cp37-abi3-macosx_13_0_arm64.whl",
+        "opencv_contrib_python_headless-4.11.0.86-cp37-abi3-macosx_13_0_x86_64.whl",
+        "opencv_contrib_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "opencv_contrib_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "opencv_contrib_python_headless-4.11.0.86-cp37-abi3-win32.whl",
+        "opencv_contrib_python_headless-4.11.0.86-cp37-abi3-win_amd64.whl"
+      ]
+    },
+    "numpy_1.26.4": {
+      "url": "https://pypi.org/simple/numpy/",
+      "ok": true,
+      "total_links": 4438,
+      "matched": [
+        "numpy-1.26.4-cp311-cp311-macosx_10_9_x86_64.whl",
+        "numpy-1.26.4-cp311-cp311-macosx_11_0_arm64.whl",
+        "numpy-1.26.4-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+        "numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "numpy-1.26.4-cp311-cp311-musllinux_1_1_aarch64.whl",
+        "numpy-1.26.4-cp311-cp311-musllinux_1_1_x86_64.whl",
+        "numpy-1.26.4-cp311-cp311-win32.whl",
+        "numpy-1.26.4-cp311-cp311-win_amd64.whl"
+      ]
+    },
+    "pandas_3.0.6": {
+      "url": "https://pypi.org/simple/pandas/",
+      "ok": true,
+      "total_links": 2683,
+      "matched": [
+        "pandas-3.0.6-cp311-cp311-macosx_10_9_x86_64.whl",
+        "pandas-3.0.6-cp311-cp311-macosx_11_0_arm64.whl",
+        "pandas-3.0.6-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+        "pandas-3.0.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "pandas-3.0.6-cp311-cp311-musllinux_1_2_aarch64.whl",
+        "pandas-3.0.6-cp311-cp311-musllinux_1_2_x86_64.whl",
+        "pandas-3.0.6-cp311-cp311-win_amd64.whl",
+        "pandas-3.0.6-cp311-cp311-win_arm64.whl"
+      ]
+    },
+    "scikit_learn_1.9.1": {
+      "url": "https://pypi.org/simple/scikit-learn/",
+      "ok": true,
+      "total_links": 1672,
+      "matched": [
+        "scikit_learn-1.9.1-cp311-cp311-macosx_10_9_x86_64.whl",
+        "scikit_learn-1.9.1-cp311-cp311-macosx_12_0_arm64.whl",
+        "scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+        "scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "scikit_learn-1.9.1-cp311-cp311-win_amd64.whl",
+        "scikit_learn-1.9.1-cp311-cp311-win_arm64.whl"
+      ]
+    },
+    "scipy_1.17.1": {
+      "url": "https://pypi.org/simple/scipy/",
+      "ok": true,
+      "total_links": 2542,
+      "matched": [
+        "scipy-1.17.1-cp311-cp311-macosx_10_14_x86_64.whl",
+        "scipy-1.17.1-cp311-cp311-macosx_12_0_arm64.whl",
+        "scipy-1.17.1-cp311-cp311-macosx_14_0_arm64.whl",
+        "scipy-1.17.1-cp311-cp311-macosx_14_0_x86_64.whl",
+        "scipy-1.17.1-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+        "scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "scipy-1.17.1-cp311-cp311-musllinux_1_2_aarch64.whl",
+        "scipy-1.17.1-cp311-cp311-musllinux_1_2_x86_64.whl",
+        "scipy-1.17.1-cp311-cp311-win_amd64.whl",
+        "scipy-1.17.1-cp311-cp311-win_arm64.whl"
+      ]
+    },
+    "matplotlib_3.11.2": {
+      "url": "https://pypi.org/simple/matplotlib/",
+      "ok": true,
+      "total_links": 2733,
+      "matched": [
+        "matplotlib-3.11.2-cp311-cp311-macosx_10_12_x86_64.whl",
+        "matplotlib-3.11.2-cp311-cp311-macosx_11_0_arm64.whl",
+        "matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "matplotlib-3.11.2-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+        "matplotlib-3.11.2-cp311-cp311-musllinux_1_2_x86_64.whl",
+        "matplotlib-3.11.2-cp311-cp311-win_amd64.whl",
+        "matplotlib-3.11.2-cp311-cp311-win_arm64.whl"
+      ]
+    },
+    "protobuf_4.25.9": {
+      "url": "https://pypi.org/simple/protobuf/",
+      "ok": true,
+      "total_links": 2978,
+      "matched": [
+        "protobuf-4.25.9-cp310-abi3-win32.whl",
+        "protobuf-4.25.9-cp310-abi3-win_amd64.whl",
+        "protobuf-4.25.9-cp37-abi3-macosx_10_9_universal2.whl",
+        "protobuf-4.25.9-cp37-abi3-manylinux2014_aarch64.whl",
+        "protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl",
+        "protobuf-4.25.9-cp38-cp38-win32.whl",
+        "protobuf-4.25.9-cp38-cp38-win_amd64.whl",
+        "protobuf-4.25.9-cp39-cp39-win32.whl",
+        "protobuf-4.25.9-cp39-cp39-win_amd64.whl",
+        "protobuf-4.25.9-py3-none-any.whl",
+        "protobuf-4.25.9.tar.gz"
+      ]
+    },
+    "sentencepiece_0.2.3": {
+      "url": "https://pypi.org/simple/sentencepiece/",
+      "ok": true,
+      "total_links": 888,
+      "matched": [
+        "sentencepiece-0.2.3-cp311-cp311-macosx_11_0_arm64.whl",
+        "sentencepiece-0.2.3-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+        "sentencepiece-0.2.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sentencepiece-0.2.3-cp311-cp311-win_amd64.whl",
+        "sentencepiece-0.2.3-cp311-cp311-win_arm64.whl"
+      ]
+    },
+    "streamlit_1.60.0": {
+      "url": "https://pypi.org/simple/streamlit/",
+      "ok": true,
+      "total_links": 450,
+      "matched": [
+        "streamlit-1.60.0-py3-none-any.whl",
+        "streamlit-1.60.0.tar.gz"
+      ]
+    },
+    "starlette_1.10.0": {
+      "url": "https://pypi.org/simple/starlette/",
+      "ok": true,
+      "total_links": 312,
+      "matched": [
+        "starlette-1.10.0-py3-none-any.whl",
+        "starlette-1.10.0.tar.gz"
+      ]
+    },
+    "uvicorn_0.56.0": {
+      "url": "https://pypi.org/simple/uvicorn/",
+      "ok": true,
+      "total_links": 305,
+      "matched": [
+        "uvicorn-0.56.0-py3-none-any.whl",
+        "uvicorn-0.56.0.tar.gz"
+      ]
+    },
+    "websockets_16.1.1": {
+      "url": "https://pypi.org/simple/websockets/",
+      "ok": true,
+      "total_links": 2610,
+      "matched": [
+        "websockets-16.1.1-cp311-cp311-macosx_10_9_universal2.whl",
+        "websockets-16.1.1-cp311-cp311-macosx_10_9_x86_64.whl",
+        "websockets-16.1.1-cp311-cp311-macosx_11_0_arm64.whl",
+        "websockets-16.1.1-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+        "websockets-16.1.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+        "websockets-16.1.1-cp311-cp311-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl",
+        "websockets-16.1.1-cp311-cp311-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl",
+        "websockets-16.1.1-cp311-cp311-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl",
+        "websockets-16.1.1-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+        "websockets-16.1.1-cp311-cp311-musllinux_1_2_aarch64.whl",
+        "websockets-16.1.1-cp311-cp311-musllinux_1_2_armv7l.whl",
+        "websockets-16.1.1-cp311-cp311-musllinux_1_2_ppc64le.whl",
+        "websockets-16.1.1-cp311-cp311-musllinux_1_2_riscv64.whl",
+        "websockets-16.1.1-cp311-cp311-musllinux_1_2_s390x.whl",
+        "websockets-16.1.1-cp311-cp311-musllinux_1_2_x86_64.whl",
+        "websockets-16.1.1-cp311-cp311-win32.whl",
+        "websockets-16.1.1-cp311-cp311-win_amd64.whl"
+      ]
+    }
+  },
+  "compatibility_analysis": {
+    "torch_cpu_2_15_0_verified": {
+      "available": true,
+      "windows_wheel": "torch-2.15.0+cpu-cp311-cp311-win_amd64.whl",
+      "linux_amd64_wheel": "torch-2.15.0+cpu-cp311-cp311-manylinux_2_28_x86_64.whl",
+      "index_url": "https://download.pytorch.org/whl/cpu"
+    },
+    "mediapipe_protobuf_numpy_constraints": {
+      "mediapipe_version": "0.10.21",
+      "linux_amd64_wheel_available": true,
+      "mediapipe_numpy_constraint": "numpy<2 (satisfied by numpy==1.26.4; upgrading to numpy 2.x breaks mediapipe 0.10.21)",
+      "scipy_numpy_constraint": "numpy<2.7,>=1.26.4 (exact intersection with mediapipe is numpy==1.26.4)",
+      "mediapipe_protobuf_constraint": "protobuf<5,>=4.25.3 (satisfied by protobuf==4.25.9)",
+      "mediapipe_opencv_caveat": "mediapipe==0.10.21 declares opencv-contrib-python (non-headless) in Requires-Dist; in Linux Docker either install OS libs (libgl1, libglib2.0-0) to keep pip check clean, or swap opencv-contrib-python for opencv-contrib-python-headless==4.11.0.86."
+    },
+    "requirements_file_conflicts": [
+      {
+        "file": "data/dataset_Aya_ASL/scripts/requirements-pose-training.txt",
+        "conflict": "Pins mediapipe==1.2.3, incompatible with installed mediapipe==0.10.21 and mp.solutions.hands API used in workspace scripts."
+      },
+      {
+        "file": "data/dataset_Aya_ASL/scripts/requirements-training.txt & requirements-preprocessing.txt",
+        "conflict": "Unpinned upper bounds (numpy>=1.26 risks numpy 2.x incompatibility with mediapipe; torch>=2.5 omits +cpu index; missing pandas, scikit-learn, matplotlib)."
+      }
+    ],
+    "linux_os_system_dependencies": {
+      "required_if_opencv_non_headless": ["libgl1", "libglib2.0-0", "libsm6", "libxext6", "libxrender1"],
+      "recommended_video_decoding_and_media": ["ffmpeg"],
+      "required_only_if_sounddevice_used": ["libportaudio2"]
+    }
+  },
+  "dependency_classification_by_phase": {
+    "mandatory_phase_5_vision_and_landmarks": [
+      "mediapipe==0.10.21",
+      "opencv-contrib-python==4.11.0.86 (Windows) / opencv-contrib-python-headless==4.11.0.86 or OS libgl1 (Linux Docker)",
+      "numpy==1.26.4",
+      "pandas==3.0.6",
+      "matplotlib==3.11.2",
+      "protobuf==4.25.9"
+    ],
+    "mandatory_phase_6_pytorch_dataset_and_training": [
+      "torch==2.15.0+cpu",
+      "numpy==1.26.4",
+      "pandas==3.0.6",
+      "scikit-learn==1.9.1",
+      "scipy==1.17.1",
+      "matplotlib==3.11.2"
+    ],
+    "reserved_for_future_phases": {
+      "web_api_and_realtime_ws": ["starlette==1.10.0", "uvicorn==0.56.0", "websockets==16.1.1", "python-multipart==0.0.34", "httptools==0.9.0", "anyio==4.16.0"],
+      "prototype_ui": ["streamlit==1.60.0", "altair==6.4.0", "pyarrow==24.0.0", "pydeck==0.9.4", "watchdog==6.0.0"],
+      "speech_and_nlp_placeholders": ["sounddevice==0.5.6 (also transitive via mediapipe)", "sentencepiece==0.2.3 (also transitive via mediapipe)"]
+    },
+    "windows_or_webcam_only": [
+      "cv2.CAP_DSHOW and cv2.imshow/waitKey/getWindowProperty in test_webcam_mediapipe.py (desktop webcam & GUI only)",
+      "opencv-contrib-python GUI build on Windows",
+      "tzdata (Windows/Emscripten marker in pandas)"
+    ],
+    "currently_unused_by_any_project_code": [
+      "streamlit", "starlette", "uvicorn", "websockets", "altair", "pyarrow", "pydeck",
+      "GitPython", "requests", "tenacity", "watchdog", "httptools", "python-multipart",
+      "itsdangerous", "blinker", "sounddevice (imported only transitively by mediapipe)",
+      "sentencepiece (imported only transitively by mediapipe)", "jax / jaxlib (transitive via mediapipe)"
+    ]
+  },
+  "proposed_requirements_split": {
+    "windows_cpu_requirements": {
+      "python": "3.11.18",
+      "pip_extra_index_url": "https://download.pytorch.org/whl/cpu",
+      "packages": [
+        "torch==2.15.0+cpu",
+        "mediapipe==0.10.21",
+        "opencv-contrib-python==4.11.0.86",
+        "numpy==1.26.4",
+        "pandas==3.0.6",
+        "scikit-learn==1.9.1",
+        "scipy==1.17.1",
+        "matplotlib==3.11.2",
+        "protobuf==4.25.9"
+      ]
+    },
+    "linux_docker_cpu_requirements": {
+      "base_image": "python:3.11-slim (linux/amd64)",
+      "apt_packages": ["libgl1", "libglib2.0-0", "ffmpeg"],
+      "pip_extra_index_url": "https://download.pytorch.org/whl/cpu",
+      "core_ml_and_vision_packages": [
+        "torch==2.15.0+cpu",
+        "mediapipe==0.10.21",
+        "opencv-contrib-python-headless==4.11.0.86",
+        "numpy==1.26.4",
+        "pandas==3.0.6",
+        "scikit-learn==1.9.1",
+        "scipy==1.17.1",
+        "matplotlib==3.11.2",
+        "protobuf==4.25.9"
+      ],
+      "optional_ui_api_packages_when_needed": [
+        "starlette==1.10.0",
+        "uvicorn==0.56.0",
+        "websockets==16.1.1",
+        "streamlit==1.60.0"
+      ],
+      "install_note": "If using opencv-contrib-python-headless instead of opencv-contrib-python alongside mediapipe==0.10.21, either keep libgl1+libglib2.0-0 with mediapipe's opencv-contrib-python for strict pip check compliance, or uninstall opencv-contrib-python after pip install and install opencv-contrib-python-headless==4.11.0.86."
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "step": "Step 6A - Targeted Refactoring of Diagnostic Scripts",
+  "timestamp_utc": "2026-12-15T20:45:30Z",
+  "modified_files": [
+    "diagnose_hand_landmarks.py",
+    "diagnose_hand_tracking.py",
+    "diagnose_hands_pose.py"
+  ],
+  "created_report": "docs/refactor_diagnostics_report.json",
+  "exact_changes_per_file": {
+    "diagnose_hand_landmarks.py": [
+      "Added src/ sys.path bootstrap so asl_med.paths is importable when executed directly or imported from project root.",
+      "Imported DATASET_ROOT and OUTPUT_ROOT from asl_med.paths.",
+      "Replaced hardcoded C:\\Users\\ayati\\...\\dataset_Aya_ASL with DEFAULT_DATASET_ROOT = DATASET_ROOT.",
+      "Redirected DEFAULT_OUTPUT_JSON from project root to DEFAULT_DIAGNOSTICS_DIR / 'hand_landmark_diagnostic_report.json' (OUTPUT_ROOT / 'diagnostics' / 'hand_landmark_diagnostic_report.json').",
+      "Added args.output_json.parent.mkdir(parents=True, exist_ok=True) before writing report in main()."
+    ],
+    "diagnose_hand_tracking.py": [
+      "Added src/ sys.path bootstrap so asl_med.paths is importable when executed directly.",
+      "Imported OUTPUT_ROOT from asl_med.paths while keeping DEFAULT_DATASET_ROOT and helpers imported from diagnose_hand_landmarks.",
+      "Redirected DEFAULT_STATIC_REPORT and DEFAULT_OUTPUT_JSON from WORKSPACE_DIR root to DEFAULT_DIAGNOSTICS_DIR (OUTPUT_ROOT / 'diagnostics').",
+      "Added args.output_json.parent.mkdir(parents=True, exist_ok=True) before writing report in main()."
+    ],
+    "diagnose_hands_pose.py": [
+      "Added src/ sys.path bootstrap so asl_med.paths is importable when executed directly.",
+      "Imported OUTPUT_ROOT from asl_med.paths while keeping DEFAULT_DATASET_ROOT and helpers imported from diagnose_hand_landmarks.",
+      "Redirected DEFAULT_OUTPUT_JSON from WORKSPACE_DIR root to DEFAULT_DIAGNOSTICS_DIR / 'hand_pose_diagnostic.json' (OUTPUT_ROOT / 'diagnostics' / 'hand_pose_diagnostic.json').",
+      "Added args.output_json.parent.mkdir(parents=True, exist_ok=True) before writing report in main()."
+    ]
+  },
+  "resolved_default_paths": {
+    "diagnose_hand_landmarks": {
+      "DEFAULT_DATASET_ROOT": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\data\\dataset_Aya_ASL",
+      "DEFAULT_OUTPUT_JSON": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\diagnostics\\hand_landmark_diagnostic_report.json"
+    },
+    "diagnose_hand_tracking": {
+      "DEFAULT_DATASET_ROOT": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\data\\dataset_Aya_ASL",
+      "DEFAULT_STATIC_REPORT": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\diagnostics\\hand_landmark_diagnostic_report.json",
+      "DEFAULT_OUTPUT_JSON": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\diagnostics\\hand_tracking_diagnostic.json"
+    },
+    "diagnose_hands_pose": {
+      "DEFAULT_DATASET_ROOT": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\data\\dataset_Aya_ASL",
+      "DEFAULT_OUTPUT_JSON": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\diagnostics\\hand_pose_diagnostic.json"
+    }
+  },
+  "verification_results": {
+    "python_executable": "D:\\conda_envs\\asl-med\\python.exe",
+    "py_compile": {
+      "files": [
+        "diagnose_hand_landmarks.py",
+        "diagnose_hand_tracking.py",
+        "diagnose_hands_pose.py"
+      ],
+      "returncode": 0,
+      "status": "OK"
+    },
+    "import_and_path_resolution_check": {
+      "returncode": 0,
+      "status": "OK"
+    },
+    "cli_help_check": {
+      "diagnose_hand_landmarks_help": "OK",
+      "diagnose_hand_tracking_help": "OK",
+      "diagnose_hands_pose_help": "OK"
+    },
+    "unit_tests": {
+      "command": "D:\\conda_envs\\asl-med\\python.exe -m unittest tests\\test_paths.py test_full_landmark_pipeline.py -v",
+      "total_tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "errors": 0,
+      "duration_seconds": 2.105,
+      "status": "OK"
+    },
+    "side_effects_check": {
+      "outputs_diagnostics_created_on_import_or_test": false,
+      "video_diagnostics_or_webcam_executed": false
+    }
+  }
+}

@@ -1,0 +1,709 @@
+{
+  "audit_metadata": {
+    "audit_timestamp_utc": "2026-12-15T20:14:21Z",
+    "workspace": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator",
+    "dataset_root": "C:\\Users\\ayati\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL",
+    "outputs_root": "D:\\asl_med_outputs",
+    "conda_env": "D:\\conda_envs\\asl-med",
+    "target_github_remote": "https://github.com/AyaA-23/ASL_Project.git"
+  },
+  "workspace_inventory": {
+    "total_files_excluding_pycache": 31,
+    "total_bytes_excluding_pycache": 399510,
+    "total_mb_excluding_pycache": 0.4,
+    "categories": {
+      "python_scripts": {
+        "files": 9,
+        "bytes": 208242,
+        "mb": 0.208,
+        "items": [
+          {
+            "rel_path": "audit_normalization_pilot.py",
+            "bytes": 25993
+          },
+          {
+            "rel_path": "diagnose_hand_landmarks.py",
+            "bytes": 14665
+          },
+          {
+            "rel_path": "diagnose_hand_tracking.py",
+            "bytes": 15188
+          },
+          {
+            "rel_path": "diagnose_hands_pose.py",
+            "bytes": 14958
+          },
+          {
+            "rel_path": "extract_landmarks_pilot.py",
+            "bytes": 20949
+          },
+          {
+            "rel_path": "inspect_landmarks_pilot.py",
+            "bytes": 28657
+          },
+          {
+            "rel_path": "normalize_landmarks_pilot.py",
+            "bytes": 28578
+          },
+          {
+            "rel_path": "run_full_landmark_pipeline.py",
+            "bytes": 31010
+          },
+          {
+            "rel_path": "stabilize_hand_tracks_pilot.py",
+            "bytes": 28244
+          }
+        ]
+      },
+      "python_tests": {
+        "files": 2,
+        "bytes": 11558,
+        "mb": 0.012,
+        "items": [
+          {
+            "rel_path": "test_full_landmark_pipeline.py",
+            "bytes": 7667
+          },
+          {
+            "rel_path": "test_webcam_mediapipe.py",
+            "bytes": 3891
+          }
+        ]
+      },
+      "diagnostic_and_audit_reports": {
+        "files": 4,
+        "bytes": 143128,
+        "mb": 0.143,
+        "items": [
+          {
+            "rel_path": "hand_landmark_diagnostic_report.json",
+            "bytes": 13819
+          },
+          {
+            "rel_path": "hand_pose_diagnostic.json",
+            "bytes": 29958
+          },
+          {
+            "rel_path": "hand_tracking_diagnostic.json",
+            "bytes": 24577
+          },
+          {
+            "rel_path": "phase6_data_schema_audit.json",
+            "bytes": 74774
+          }
+        ]
+      },
+      "skills_agents": {
+        "files": 8,
+        "bytes": 18291,
+        "mb": 0.018,
+        "items": [
+          {
+            "rel_path": ".agents/skills/3d-avatar-animation/SKILL.md",
+            "bytes": 2135
+          },
+          {
+            "rel_path": ".agents/skills/asl-recognition/SKILL.md",
+            "bytes": 2943
+          },
+          {
+            "rel_path": ".agents/skills/asl-sequence-modeling/SKILL.md",
+            "bytes": 2057
+          },
+          {
+            "rel_path": ".agents/skills/mediapipe-computer-vision/SKILL.md",
+            "bytes": 2378
+          },
+          {
+            "rel_path": ".agents/skills/medical-ai-validation/SKILL.md",
+            "bytes": 2601
+          },
+          {
+            "rel_path": ".agents/skills/medical-nlp/SKILL.md",
+            "bytes": 2350
+          },
+          {
+            "rel_path": ".agents/skills/pytorch-deep-learning/SKILL.md",
+            "bytes": 2073
+          },
+          {
+            "rel_path": ".agents/skills/speech-recognition/SKILL.md",
+            "bytes": 1754
+          }
+        ]
+      },
+      "skills_claude_legacy": {
+        "files": 8,
+        "bytes": 18291,
+        "mb": 0.018,
+        "items": [
+          {
+            "rel_path": ".claude/skills/3d-avatar-animation/SKILL.md",
+            "bytes": 2135
+          },
+          {
+            "rel_path": ".claude/skills/asl-recognition/SKILL.md",
+            "bytes": 2943
+          },
+          {
+            "rel_path": ".claude/skills/asl-sequence-modeling/SKILL.md",
+            "bytes": 2057
+          },
+          {
+            "rel_path": ".claude/skills/mediapipe-computer-vision/SKILL.md",
+            "bytes": 2378
+          },
+          {
+            "rel_path": ".claude/skills/medical-ai-validation/SKILL.md",
+            "bytes": 2601
+          },
+          {
+            "rel_path": ".claude/skills/medical-nlp/SKILL.md",
+            "bytes": 2350
+          },
+          {
+            "rel_path": ".claude/skills/pytorch-deep-learning/SKILL.md",
+            "bytes": 2073
+          },
+          {
+            "rel_path": ".claude/skills/speech-recognition/SKILL.md",
+            "bytes": 1754
+          }
+        ]
+      },
+      "other": {
+        "files": 0,
+        "bytes": 0,
+        "mb": 0.0,
+        "items": []
+      }
+    }
+  },
+  "dataset_Aya_ASL_inventory": {
+    "total": {
+      "exists": true,
+      "files": 1607,
+      "bytes": 433576304,
+      "mb": 433.576
+    },
+    "root_files": [
+      {
+        "name": "dataset_summary.json",
+        "bytes": 3837
+      },
+      {
+        "name": "PREPROCESSING.md",
+        "bytes": 2807
+      },
+      {
+        "name": "README.md",
+        "bytes": 4907
+      },
+      {
+        "name": "SIGNFRAME_ADAPTATION.md",
+        "bytes": 5470
+      }
+    ],
+    "subdirectories": {
+      "videos": {
+        "exists": true,
+        "files": 552,
+        "bytes": 280120816,
+        "mb": 280.121
+      },
+      "annotations": {
+        "exists": true,
+        "files": 10,
+        "bytes": 1037916,
+        "mb": 1.038
+      },
+      "assets": {
+        "exists": true,
+        "files": 1,
+        "bytes": 5777746,
+        "mb": 5.778
+      },
+      "licenses": {
+        "exists": true,
+        "files": 2,
+        "bytes": 551506,
+        "mb": 0.552
+      },
+      "scripts": {
+        "exists": true,
+        "files": 13,
+        "bytes": 128405,
+        "mb": 0.128
+      },
+      "preprocessed": {
+        "exists": true,
+        "files": 541,
+        "bytes": 73292022,
+        "mb": 73.292
+      },
+      "preprocessed_pose": {
+        "exists": true,
+        "files": 474,
+        "bytes": 72239431,
+        "mb": 72.239
+      },
+      "results": {
+        "exists": true,
+        "files": 10,
+        "bytes": 411441,
+        "mb": 0.411
+      }
+    },
+    "requirements_files_in_dataset_scripts": {
+      "requirements-pose-training.txt": [
+        "numpy>=1.26",
+        "opencv-contrib-python>=4.9",
+        "torch>=2.5",
+        "mediapipe==1.2.3"
+      ],
+      "requirements-preprocessing.txt": [
+        "numpy>=1.26",
+        "opencv-python-headless>=4.9"
+      ],
+      "requirements-training.txt": [
+        "numpy>=1.26",
+        "opencv-python-headless>=4.9",
+        "torch>=2.5"
+      ]
+    },
+    "results_detail": [
+      {
+        "rel_path": "results/video_baseline/best_model.pt",
+        "bytes": 207349,
+        "mb": 0.2073
+      },
+      {
+        "rel_path": "results/video_baseline/confusion_matrix.csv",
+        "bytes": 364,
+        "mb": 0.0004
+      },
+      {
+        "rel_path": "results/video_baseline/error_analysis.json",
+        "bytes": 5087,
+        "mb": 0.0051
+      },
+      {
+        "rel_path": "results/video_baseline/ERROR_ANALYSIS.md",
+        "bytes": 2755,
+        "mb": 0.0028
+      },
+      {
+        "rel_path": "results/video_baseline/error_review_contact_sheet.jpg",
+        "bytes": 170999,
+        "mb": 0.171
+      },
+      {
+        "rel_path": "results/video_baseline/evaluation.json",
+        "bytes": 4741,
+        "mb": 0.0047
+      },
+      {
+        "rel_path": "results/video_baseline/pipeline_diagnostic.json",
+        "bytes": 11216,
+        "mb": 0.0112
+      },
+      {
+        "rel_path": "results/video_baseline/PIPELINE_DIAGNOSTIC.md",
+        "bytes": 1751,
+        "mb": 0.0018
+      },
+      {
+        "rel_path": "results/video_baseline/README.md",
+        "bytes": 3207,
+        "mb": 0.0032
+      },
+      {
+        "rel_path": "results/video_baseline/test_predictions.csv",
+        "bytes": 3972,
+        "mb": 0.004
+      }
+    ]
+  },
+  "outputs_inventory_D_asl_med_outputs": {
+    "total": {
+      "exists": true,
+      "files": 1727,
+      "bytes": 111022271,
+      "mb": 111.022
+    },
+    "directories": {
+      "landmark_pilot": {
+        "exists": true,
+        "files": 21,
+        "bytes": 1164014,
+        "mb": 1.164
+      },
+      "landmark_inspection": {
+        "exists": true,
+        "files": 7,
+        "bytes": 459526,
+        "mb": 0.46
+      },
+      "normalized_landmark_pilot": {
+        "exists": true,
+        "files": 25,
+        "bytes": 1400286,
+        "mb": 1.4
+      },
+      "normalization_audit": {
+        "exists": true,
+        "files": 2,
+        "bytes": 58471,
+        "mb": 0.058
+      },
+      "hand_tracking_pilot": {
+        "exists": true,
+        "files": 23,
+        "bytes": 1774092,
+        "mb": 1.774
+      },
+      "landmarks_full": {
+        "exists": true,
+        "files": 1649,
+        "bytes": 106165882,
+        "mb": 106.166
+      }
+    },
+    "landmarks_full_breakdown": {
+      "raw": {
+        "exists": true,
+        "files": 549,
+        "bytes": 35258597,
+        "mb": 35.259
+      },
+      "normalized": {
+        "exists": true,
+        "files": 549,
+        "bytes": 29808665,
+        "mb": 29.809
+      },
+      "stabilized": {
+        "exists": true,
+        "files": 549,
+        "bytes": 40859602,
+        "mb": 40.86
+      },
+      "processing_manifest.csv": {
+        "exists": true,
+        "files": 1,
+        "bytes": 238106,
+        "mb": 0.238
+      },
+      "processing_summary.json": {
+        "exists": true,
+        "files": 1,
+        "bytes": 912,
+        "mb": 0.001
+      }
+    }
+  },
+  "sharing_classification_and_volumes": {
+    "git_commit_recommended": {
+      "workspace_code_skills_tests_reports_mb": 0.381,
+      "dataset_annotations_docs_scripts_licenses_mb": 1.735,
+      "baseline_eval_reports_excluding_pt_and_jpg": [
+        "results/video_baseline/confusion_matrix.csv",
+        "results/video_baseline/error_analysis.json",
+        "results/video_baseline/ERROR_ANALYSIS.md",
+        "results/video_baseline/evaluation.json",
+        "results/video_baseline/pipeline_diagnostic.json",
+        "results/video_baseline/PIPELINE_DIAGNOSTIC.md",
+        "results/video_baseline/README.md",
+        "results/video_baseline/test_predictions.csv"
+      ],
+      "note": "Text/code/manifests/reports only (~5-6 MB total); fits cleanly in GitHub."
+    },
+    "shared_data_bundle_recommended_for_partner": {
+      "stabilized_landmarks_plus_manifest_mb": 41.099,
+      "pose_landmarker_lite_task_mb": 5.778,
+      "raw_source_videos_mb": 280.121,
+      "minimal_phase6_resume_pack_mb": 47.915,
+      "full_reproducible_pack_with_videos_mb": 328.036
+    },
+    "regenerable_do_not_put_in_git_or_image": {
+      "landmarks_full_raw_and_normalized_mb": 65.068,
+      "rgb_preprocessed_and_pose_caches_mb": 145.531,
+      "phase3_4_5_pilot_outputs_mb": 4.856,
+      "rgb_baseline_checkpoint_best_model_pt_mb": 0.207,
+      "host_conda_env_windows_mb": 1914.29
+    }
+  },
+  "python_environment_asl_med": {
+    "python_version": "Python 3.11.18",
+    "windows_env_disk_mb": 1914.29,
+    "pip_freeze_count": 70,
+    "pip_freeze": [
+      "absl-py==2.5.1",
+      "altair==6.4.0",
+      "anyio==4.16.0",
+      "attrs==26.1.0",
+      "blinker==1.9.0",
+      "certifi==2026.11.20",
+      "cffi==2.1.1",
+      "charset-normalizer==3.5.3",
+      "click==8.5.1",
+      "cloudpickle==3.1.3",
+      "contourpy==1.3.3",
+      "cycler==0.12.1",
+      "filelock==4.2.4",
+      "flatbuffers==26.12.11",
+      "fonttools==4.69.1",
+      "fsspec==2026.9.0",
+      "gitdb==4.0.12",
+      "GitPython==3.2.1",
+      "h11==0.16.0",
+      "httptools==0.9.0",
+      "idna==3.22",
+      "itsdangerous==2.2.0",
+      "jax==0.7.1",
+      "jaxlib==0.7.1",
+      "Jinja2==3.1.6",
+      "joblib==1.6.0",
+      "jsonschema==4.26.0",
+      "jsonschema-specifications==2025.9.1",
+      "kiwisolver==1.5.1",
+      "MarkupSafe==3.0.4",
+      "matplotlib==3.11.2",
+      "mediapipe==0.10.21",
+      "ml_dtypes==0.5.4",
+      "mpmath==1.3.0",
+      "narwhals==2.31.0",
+      "networkx==3.6.1",
+      "numpy==1.26.4",
+      "opencv-contrib-python==4.11.0.86",
+      "opt_einsum==3.4.0",
+      "packaging==26.3",
+      "pandas==3.0.6",
+      "pillow==12.3.0",
+      "protobuf==4.25.9",
+      "pyarrow==24.0.0",
+      "pycparser==3.12",
+      "pydeck==0.9.4",
+      "pyparsing==3.3.3",
+      "python-dateutil==4.0.0",
+      "python-multipart==0.0.34",
+      "referencing==0.37.0",
+      "requests==2.34.2",
+      "rpds-py==2026.9.1",
+      "scikit-learn==1.9.1",
+      "scipy==1.17.1",
+      "sentencepiece==0.2.3",
+      "smmap==5.0.3",
+      "sounddevice==0.5.6",
+      "starlette==1.10.0",
+      "streamlit==1.60.0",
+      "sympy==1.14.0",
+      "tenacity==9.2.1",
+      "threadpoolctl==3.8.0",
+      "toml==0.10.2",
+      "torch==2.15.0+cpu",
+      "typing_extensions==4.16.0",
+      "tzdata==2026.6",
+      "urllib3==2.8.0",
+      "uvicorn==0.56.0",
+      "watchdog==6.0.0",
+      "websockets==16.1.1"
+    ],
+    "linux_container_compatibility_notes": [
+      "Replace Windows-only/GUI opencv-contrib-python==4.11.0.86 with opencv-contrib-python-headless (or install libGL/libglib2.0-0 in Debian/Ubuntu image) so cv2 runs cleanly in headless Linux containers.",
+      "torch==2.15.0+cpu requires the PyTorch CPU wheel index (--extra-index-url https://download.pytorch.org/whl/cpu) in Linux Docker builds.",
+      "mediapipe==0.10.21 + protobuf==4.25.9 + numpy==1.26.4 must stay pinned for Linux x86_64 Python 3.11 compatibility (and avoid dataset_Aya_ASL/scripts/requirements-pose-training.txt which erroneously pins mediapipe==1.2.3).",
+      "sounddevice==0.5.6 requires libportaudio2 at the OS level if kept, or can be excluded from the Phase 6 landmark-training image until ASR Phase.",
+      "Webcam capture (test_webcam_mediapipe.py) cannot directly use Windows host webcam inside Docker Desktop Linux containers without host-side capture or browser WebRTC."
+    ]
+  },
+  "missing_files_and_hardcoded_paths": {
+    "missing_container_and_repo_files_in_workspace": [
+      ".git",
+      ".gitignore",
+      ".dockerignore",
+      "Dockerfile",
+      "docker-compose.yml",
+      "requirements.txt",
+      "README.md",
+      "pyproject.toml"
+    ],
+    "hardcoded_windows_paths_in_workspace": [
+      {
+        "file": "workspace/audit_normalization_pilot.py",
+        "path": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\audit_normalization_pilot.py",
+        "matches": [
+          {
+            "line": 13,
+            "match": "r\"D:\\asl_med_outputs\\normalized_landmark_pilot",
+            "code": "DEFAULT_NORM_DIR = Path(r\"D:\\asl_med_outputs\\normalized_landmark_pilot\")"
+          },
+          {
+            "line": 14,
+            "match": "r\"D:\\asl_med_outputs\\landmark_pilot",
+            "code": "DEFAULT_RAW_DIR = Path(r\"D:\\asl_med_outputs\\landmark_pilot\")"
+          },
+          {
+            "line": 15,
+            "match": "r\"D:\\asl_med_outputs\\normalization_audit",
+            "code": "DEFAULT_OUTPUT_DIR = Path(r\"D:\\asl_med_outputs\\normalization_audit\")"
+          }
+        ]
+      },
+      {
+        "file": "workspace/diagnose_hand_landmarks.py",
+        "path": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\diagnose_hand_landmarks.py",
+        "matches": [
+          {
+            "line": 18,
+            "match": "r\"C:\\Users\\ayati\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL",
+            "code": "r\"C:\\Users\\ayati\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL\""
+          }
+        ]
+      },
+      {
+        "file": "workspace/extract_landmarks_pilot.py",
+        "path": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\extract_landmarks_pilot.py",
+        "matches": [
+          {
+            "line": 24,
+            "match": "r\"D:\\asl_med_outputs\\landmark_pilot",
+            "code": "DEFAULT_OUTPUT_DIR = Path(r\"D:\\asl_med_outputs\\landmark_pilot\")"
+          }
+        ]
+      },
+      {
+        "file": "workspace/inspect_landmarks_pilot.py",
+        "path": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\inspect_landmarks_pilot.py",
+        "matches": [
+          {
+            "line": 17,
+            "match": "r\"D:\\asl_med_outputs\\landmark_pilot",
+            "code": "DEFAULT_INPUT_DIR = Path(r\"D:\\asl_med_outputs\\landmark_pilot\")"
+          },
+          {
+            "line": 18,
+            "match": "r\"D:\\asl_med_outputs\\landmark_inspection",
+            "code": "DEFAULT_OUTPUT_DIR = Path(r\"D:\\asl_med_outputs\\landmark_inspection\")"
+          }
+        ]
+      },
+      {
+        "file": "workspace/normalize_landmarks_pilot.py",
+        "path": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\normalize_landmarks_pilot.py",
+        "matches": [
+          {
+            "line": 16,
+            "match": "r\"D:\\asl_med_outputs\\landmark_pilot",
+            "code": "DEFAULT_INPUT_DIR = Path(r\"D:\\asl_med_outputs\\landmark_pilot\")"
+          },
+          {
+            "line": 17,
+            "match": "r\"D:\\asl_med_outputs\\normalized_landmark_pilot",
+            "code": "DEFAULT_OUTPUT_DIR = Path(r\"D:\\asl_med_outputs\\normalized_landmark_pilot\")"
+          }
+        ]
+      },
+      {
+        "file": "workspace/run_full_landmark_pipeline.py",
+        "path": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\run_full_landmark_pipeline.py",
+        "matches": [
+          {
+            "line": 54,
+            "match": "r\"D:\\asl_med_outputs\\landmarks_full",
+            "code": "DEFAULT_OUTPUT_ROOT = Path(r\"D:\\asl_med_outputs\\landmarks_full\")"
+          }
+        ]
+      },
+      {
+        "file": "workspace/stabilize_hand_tracks_pilot.py",
+        "path": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\stabilize_hand_tracks_pilot.py",
+        "matches": [
+          {
+            "line": 17,
+            "match": "r\"D:\\asl_med_outputs\\normalized_landmark_pilot",
+            "code": "DEFAULT_NORM_DIR = Path(r\"D:\\asl_med_outputs\\normalized_landmark_pilot\")"
+          },
+          {
+            "line": 18,
+            "match": "r\"D:\\asl_med_outputs\\landmark_pilot",
+            "code": "DEFAULT_RAW_DIR = Path(r\"D:\\asl_med_outputs\\landmark_pilot\")"
+          },
+          {
+            "line": 19,
+            "match": "r\"D:\\asl_med_outputs\\hand_tracking_pilot",
+            "code": "DEFAULT_OUTPUT_DIR = Path(r\"D:\\asl_med_outputs\\hand_tracking_pilot\")"
+          }
+        ]
+      },
+      {
+        "file": "workspace/test_full_landmark_pipeline.py",
+        "path": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\test_full_landmark_pipeline.py",
+        "matches": [
+          {
+            "line": 155,
+            "match": "r\"C:\\Users\\ayati\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL\\assets\\pose_landmarker_lite.task",
+            "code": "r\"C:\\Users\\ayati\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL\\assets\\pose_landmarker_lite.task\""
+          }
+        ]
+      }
+    ],
+    "hardcoded_windows_paths_in_dataset_scripts": [
+      {
+        "file": "dataset_Aya_ASL/scripts/build_dataset_aya_asl.py",
+        "path": "C:\\Users\\ayati\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL\\scripts\\build_dataset_aya_asl.py",
+        "matches": [
+          {
+            "line": 8,
+            "match": "r\"C:\\Users\\ayati\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL",
+            "code": "OUTPUT = Path(r\"C:\\Users\\ayati\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL\")"
+          },
+          {
+            "line": 9,
+            "match": "r\"C:\\Users\\ayati\\Documents\\Codex\\2026-10-24\\co\\outputs\\asl-medical",
+            "code": "PROJECT = Path(r\"C:\\Users\\ayati\\Documents\\Codex\\2026-10-24\\co\\outputs\\asl-medical\")"
+          },
+          {
+            "line": 10,
+            "match": "r\"C:\\Users\\ayati\\Downloads\\MS-ASL\\MS-ASL",
+            "code": "MSASL = Path(r\"C:\\Users\\ayati\\Downloads\\MS-ASL\\MS-ASL\")"
+          },
+          {
+            "line": 11,
+            "match": "r\"C:\\Users\\ayati\\Downloads\\ASL_medical.zip",
+            "code": "ASL_MEDICAL_ZIP = Path(r\"C:\\Users\\ayati\\Downloads\\ASL_medical.zip\")"
+          },
+          {
+            "line": 12,
+            "match": "r\"C:\\Users\\ayati\\Downloads\\WLASL-main\\WLASL-main\\start_kit",
+            "code": "WLASL = Path(r\"C:\\Users\\ayati\\Downloads\\WLASL-main\\WLASL-main\\start_kit\")"
+          }
+        ]
+      }
+    ]
+  },
+  "git_and_docker_status": {
+    "docker_version": "Docker version 29.10.1, build c48360f",
+    "docker_compose_version": "Docker Compose version v5.8.1",
+    "workspace_git": {
+      "returncode": 128,
+      "stdout": "",
+      "stderr": "fatal: not a git repository (or any of the parent directories): .git"
+    },
+    "dataset_root_git": {
+      "returncode": 128,
+      "stdout": "",
+      "stderr": "fatal: not a git repository (or any of the parent directories): .git"
+    },
+    "tra_parent_git": {
+      "returncode": 128,
+      "stdout": "",
+      "stderr": "fatal: not a git repository (or any of the parent directories): .git"
+    },
+    "remote_ls_heads": {
+      "returncode": 128,
+      "stdout": "",
+      "stderr": "remote: Invalid username or token. Password authentication is not supported for Git operations.\nfatal: Authentication failed for 'https://github.com/AyaA-23/ASL_Project.git/'"
+    }
+  }
+}

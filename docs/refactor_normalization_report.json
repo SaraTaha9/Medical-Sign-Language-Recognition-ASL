@@ -1,0 +1,132 @@
+{
+  "step": "6C",
+  "title": "Refactorisation de la normalisation et de son audit",
+  "python_environment": "D:\\conda_envs\\asl-med\\python.exe",
+  "modified_files": [
+    {
+      "path": "normalize_landmarks_pilot.py",
+      "changes": [
+        "Ajout du bootstrap sys.path vers src/ (_SRC_DIR) nécessaire pour importer asl_med.paths depuis la racine ou lors de l'exécution directe du script.",
+        "Import de OUTPUT_ROOT depuis asl_med.paths (DATASET_ROOT et MEDIAPIPE_POSE_MODEL non importés car inutiles).",
+        "Remplacement de DEFAULT_INPUT_DIR et DEFAULT_OUTPUT_DIR par OUTPUT_ROOT / \"landmark_pilot\" et OUTPUT_ROOT / \"normalized_landmark_pilot\"."
+      ],
+      "paths_before_after": {
+        "DEFAULT_INPUT_DIR": {
+          "before": "D:\\asl_med_outputs\\landmark_pilot",
+          "after": "OUTPUT_ROOT / \"landmark_pilot\"",
+          "resolved": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\landmark_pilot"
+        },
+        "DEFAULT_OUTPUT_DIR": {
+          "before": "D:\\asl_med_outputs\\normalized_landmark_pilot",
+          "after": "OUTPUT_ROOT / \"normalized_landmark_pilot\"",
+          "resolved": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\normalized_landmark_pilot"
+        }
+      },
+      "preserved": {
+        "cli_arguments": [
+          "--input-dir",
+          "--output-dir"
+        ],
+        "exported_interfaces": [
+          "NUM_UPPER_POSE",
+          "normalize_single_npz",
+          "validate_normalized_npz"
+        ],
+        "behavior": "Formules mathématiques de normalisation, masques, dimensions et dtypes NPZ, métadonnées, graphiques et noms des rapports (normalization_report.json, normalization_report.txt) préservés à l'identique."
+      }
+    },
+    {
+      "path": "audit_normalization_pilot.py",
+      "changes": [
+        "Ajout du bootstrap sys.path vers src/ (_SRC_DIR) nécessaire pour importer asl_med.paths depuis la racine ou lors de l'exécution directe du script.",
+        "Import de OUTPUT_ROOT depuis asl_med.paths (DATASET_ROOT et MEDIAPIPE_POSE_MODEL non importés car inutiles).",
+        "Remplacement de DEFAULT_NORM_DIR, DEFAULT_RAW_DIR et DEFAULT_OUTPUT_DIR par des sous-dossiers de OUTPUT_ROOT."
+      ],
+      "paths_before_after": {
+        "DEFAULT_NORM_DIR": {
+          "before": "D:\\asl_med_outputs\\normalized_landmark_pilot",
+          "after": "OUTPUT_ROOT / \"normalized_landmark_pilot\"",
+          "resolved": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\normalized_landmark_pilot"
+        },
+        "DEFAULT_RAW_DIR": {
+          "before": "D:\\asl_med_outputs\\landmark_pilot",
+          "after": "OUTPUT_ROOT / \"landmark_pilot\"",
+          "resolved": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\landmark_pilot"
+        },
+        "DEFAULT_OUTPUT_DIR": {
+          "before": "D:\\asl_med_outputs\\normalization_audit",
+          "after": "OUTPUT_ROOT / \"normalization_audit\"",
+          "resolved": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\normalization_audit"
+        }
+      },
+      "preserved": {
+        "cli_arguments": [
+          "--norm-dir",
+          "--raw-dir",
+          "--output-dir"
+        ],
+        "exported_interfaces": [
+          "INVARIANT_TOL",
+          "audit_video"
+        ],
+        "behavior": "Vérifications d'invariants mathématiques, tolérances, structure et noms des rapports (normalization_audit.json, normalization_audit.txt) préservés à l'identique."
+      }
+    }
+  ],
+  "validation": {
+    "py_compile": {
+      "command": "D:\\conda_envs\\asl-med\\python.exe -m py_compile normalize_landmarks_pilot.py audit_normalization_pilot.py",
+      "status": "passed",
+      "exit_code": 0
+    },
+    "imports_and_default_paths": {
+      "status": "passed",
+      "exit_code": 0,
+      "verified_exports": [
+        "normalize_landmarks_pilot.NUM_UPPER_POSE",
+        "normalize_landmarks_pilot.normalize_single_npz",
+        "normalize_landmarks_pilot.validate_normalized_npz",
+        "audit_normalization_pilot.INVARIANT_TOL",
+        "audit_normalization_pilot.audit_video"
+      ]
+    },
+    "cli_help": {
+      "normalize_landmarks_pilot": {
+        "command": "D:\\conda_envs\\asl-med\\python.exe normalize_landmarks_pilot.py --help",
+        "status": "passed",
+        "exit_code": 0
+      },
+      "audit_normalization_pilot": {
+        "command": "D:\\conda_envs\\asl-med\\python.exe audit_normalization_pilot.py --help",
+        "status": "passed",
+        "exit_code": 0
+      }
+    },
+    "unit_tests": {
+      "command": "D:\\conda_envs\\asl-med\\python.exe -m unittest tests\\test_paths.py test_full_landmark_pipeline.py -v",
+      "status": "passed",
+      "tests_run": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.689,
+      "suites": [
+        "tests.test_paths.PathsModuleTests (7 tests)",
+        "test_full_landmark_pipeline.FullLandmarkPipelineTests (4 tests)"
+      ],
+      "note": "Aucun traitement sur les vidéos ou fichiers NPZ réels n'a été exécuté."
+    },
+    "output_directories_untouched": {
+      "outputs_landmark_pilot_file_count": 0,
+      "outputs_normalized_landmark_pilot_file_count": 0,
+      "outputs_normalization_audit_file_count": 0
+    }
+  },
+  "constraints_respected": [
+    "Aucun autre script modifié.",
+    "Aucune relance de la normalisation pilote.",
+    "Aucun fichier NPZ ni rapport existant modifié.",
+    "Aucune donnée déplacée, copiée ou supprimée.",
+    "Aucune modification Git, Docker ou des compétences Antigravity."
+  ]
+}

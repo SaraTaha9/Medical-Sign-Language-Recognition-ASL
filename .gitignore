@@ -1,0 +1,42 @@
+# Python bytecode and packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Large datasets, videos, landmarks, models, and training artifacts
+data/dataset_Aya_ASL/videos/
+data/dataset_Aya_ASL/preprocessed*/
+data/dataset_Aya_ASL/results/
+data/dataset_Aya_ASL/assets/*.task
+outputs/
+
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local AI assistant configuration
+.agents/
+.claude/

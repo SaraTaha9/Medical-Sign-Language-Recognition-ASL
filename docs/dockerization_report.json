@@ -1,0 +1,152 @@
+{
+  "title": "Rapport de dockerisation complète — ASL Medical Translator",
+  "status": "success",
+  "created_files": [
+    "Dockerfile",
+    "docker-compose.yml",
+    ".dockerignore",
+    ".gitignore",
+    "README.md",
+    "docs/dockerization_report.json"
+  ],
+  "modified_files": [
+    {
+      "path": "test_full_landmark_pipeline.py",
+      "reason": "Suppression d'un chemin absolu Windows codé en dur vers pose_landmarker_lite.task au profit de MEDIAPIPE_POSE_MODEL depuis asl_med.paths (avec bootstrap src/) afin que test_synthetic_end_to_end_extract_normalize_stabilize s'exécute réellement sous Linux/Docker."
+    },
+    {
+      "path": "tests/test_paths.py",
+      "reason": "Adaptation de test_windows_and_linux_path_construction pour gérer correctement la différence WindowsPath vs PosixPath avec antislashes sous Linux tout en conservant la vérification PureWindowsPath sous POSIX."
+    }
+  ],
+  "docker_architecture": {
+    "base_image": "python:3.11-slim-bookworm",
+    "platform": "linux/amd64",
+    "compute_mode": "cpu_only",
+    "cuda_enabled": false,
+    "system_packages": [
+      "libgl1",
+      "libglib2.0-0",
+      "ffmpeg",
+      "libgomp1"
+    ],
+    "service_name": "asl-med",
+    "container_name": "asl-med-dev",
+    "image_name": "aslmedicaltranslator-asl-med:latest",
+    "image_size_bytes": 3597798464,
+    "image_arch_os": "amd64 / linux",
+    "environment_variables": {
+      "ASL_PROJECT_ROOT": "/app",
+      "ASL_DATASET_ROOT": "/app/data/dataset_Aya_ASL",
+      "ASL_OUTPUT_ROOT": "/app/outputs",
+      "MPLCONFIGDIR": "/tmp/matplotlib"
+    },
+    "volumes": [
+      {
+        "host": ".",
+        "container": "/app",
+        "purpose": "Code source, tests et scripts accessibles interactivement"
+      },
+      {
+        "host": "./data/dataset_Aya_ASL",
+        "container": "/app/data/dataset_Aya_ASL",
+        "purpose": "Dataset original (vidéos, annotations, modèle MediaPipe .task)"
+      },
+      {
+        "host": "./outputs",
+        "container": "/app/outputs",
+        "purpose": "Landmarks stabilisés (549 NPZ), baseline RGB et rapports"
+      }
+    ],
+    "editable_package_installed": "asl-medical-translator==0.1.0 (/app/src/asl_med/paths.py)"
+  },
+  "dependency_versions_in_container": {
+    "python": "3.11.18",
+    "torch": "2.15.0+cpu",
+    "mediapipe": "0.10.21",
+    "opencv_contrib_python": "4.11.0 (4.11.0.86)",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "protobuf": "4.25.9"
+  },
+  "build_result": {
+    "docker_compose_config": "passed (exit code 0)",
+    "docker_compose_build": "passed (exit code 0, duration ~7m9s)",
+    "no_data_or_outputs_baked_in_image": true
+  },
+  "container_tests_and_checks": {
+    "python_platform_verified": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36 (x86_64)",
+    "torch_cuda_available": false,
+    "imports_verified": [
+      "asl_med",
+      "asl_med.paths",
+      "numpy",
+      "cv2",
+      "mediapipe",
+      "torch",
+      "pandas",
+      "sklearn",
+      "scipy",
+      "matplotlib",
+      "google.protobuf"
+    ],
+    "validate_phase6_resources": {
+      "valid": true,
+      "missing": [],
+      "stabilized_npz_count": 549,
+      "checks": {
+        "stabilized_dir_exists": true,
+        "stabilized_has_npz": true,
+        "landmarks_manifest_exists": true,
+        "landmarks_summary_exists": true,
+        "split_manifest_exists": true
+      }
+    },
+    "unit_tests": {
+      "command": "docker compose exec -T asl-med python -m unittest tests.test_paths test_full_landmark_pipeline -v",
+      "status": "passed",
+      "tests_run": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 5.584,
+      "notes": "Inclut l'exécution réelle sur Linux CPU du test synthétique MediaPipe + normalisation + stabilisation (4 frames) sans toucher aux données réelles."
+    },
+    "cli_help_check": {
+      "command": "docker compose exec -T asl-med python run_full_landmark_pipeline.py --help",
+      "status": "passed (exit code 0)"
+    },
+    "volume_checks": {
+      "dataset_read_ok": true,
+      "dataset_video_files_found": {
+        "total": 552,
+        "mp4": 551,
+        "webm": 1
+      },
+      "outputs_write_delete_probe_ok": true,
+      "video_baseline_best_model_exists": true
+    },
+    "compose_down_verified": true
+  },
+  "issues_fixed_and_remaining_limits": {
+    "issues_fixed": [
+      "Remplacement du chemin absolu Windows dans test_full_landmark_pipeline.py par MEDIAPIPE_POSE_MODEL de asl_med.paths.",
+      "Correction du test de construction de chemins Windows sous POSIX dans tests/test_paths.py (distinction os.name == 'nt' vs PureWindowsPath sous Linux)."
+    ],
+    "remaining_limits": [
+      "Accès webcam (cv2.CAP_DSHOW) et affichage graphique OpenCV (cv2.imshow) non pris en charge par défaut dans Docker Desktop sous Windows : test_webcam_mediapipe.py doit être exécuté nativement sous Windows.",
+      "Exécution 100 % CPU (torch==2.15.0+cpu, pas d'accélération CUDA).",
+      "Scripts historiques sous data/dataset_Aya_ASL/scripts/ conservés tels quels et non refactorisés pour asl_med.paths.",
+      "Dépendances API/UI/ASR (starlette, uvicorn, websockets, streamlit) non installées (réservées au groupe optionnel future-ui-api dans pyproject.toml)."
+    ]
+  },
+  "data_integrity_confirmation": {
+    "no_full_pipeline_or_real_extraction_executed": true,
+    "stabilized_npz_count_host": 549,
+    "dataset_videos_intact": 552,
+    "git_and_antigravity_skills_untouched": true
+  }
+}

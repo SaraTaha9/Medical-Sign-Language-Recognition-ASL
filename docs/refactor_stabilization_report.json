@@ -1,0 +1,111 @@
+{
+  "step": "6D",
+  "title": "Refactorisation du script de stabilisation des mains",
+  "python_environment": "D:\\conda_envs\\asl-med\\python.exe",
+  "modified_files": [
+    {
+      "path": "stabilize_hand_tracks_pilot.py",
+      "changes": [
+        "Ajout du bootstrap sys.path vers src/ (_SRC_DIR) nécessaire pour importer asl_med.paths depuis la racine ou lors de l'exécution directe du script.",
+        "Import de OUTPUT_ROOT depuis asl_med.paths.",
+        "Remplacement de DEFAULT_NORM_DIR, DEFAULT_RAW_DIR et DEFAULT_OUTPUT_DIR par des chemins construits depuis OUTPUT_ROOT."
+      ],
+      "paths_before_after": {
+        "DEFAULT_NORM_DIR": {
+          "before": "D:\\asl_med_outputs\\normalized_landmark_pilot",
+          "after": "OUTPUT_ROOT / \"normalized_landmark_pilot\"",
+          "resolved": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\normalized_landmark_pilot"
+        },
+        "DEFAULT_RAW_DIR": {
+          "before": "D:\\asl_med_outputs\\landmark_pilot",
+          "after": "OUTPUT_ROOT / \"landmark_pilot\"",
+          "resolved": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\landmark_pilot"
+        },
+        "DEFAULT_OUTPUT_DIR": {
+          "before": "D:\\asl_med_outputs\\hand_tracking_pilot",
+          "after": "OUTPUT_ROOT / \"hand_tracking_pilot\"",
+          "resolved": "C:\\Users\\ayati\\OneDrive\\Desktop\\ASL Medical Translator\\outputs\\hand_tracking_pilot"
+        }
+      },
+      "preserved": {
+        "cli_arguments": [
+          "--norm-dir",
+          "--raw-dir",
+          "--output-dir",
+          "--max-disp",
+          "--ambig-margin",
+          "--soft-penalty",
+          "--max-gap"
+        ],
+        "exported_interfaces": [
+          "AMBIGUITY_MARGIN",
+          "HANDEDNESS_SOFT_PENALTY",
+          "MAX_DISPLACEMENT",
+          "MAX_GAP_FRAMES",
+          "stabilize_video"
+        ],
+        "tracking_and_schema": "Algorithme de tracking gauche/droite, gestion des ambiguïtés et détections non assignées, tracking_validity_masks, stabilized_track_mask, stabilized_source_slot, gap_from_prev_valid_frame, structure/dimensions/dtypes NPZ, métadonnées et noms de rapports (tracking_report.json, tracking_report.txt, tracking_comparison.png) strictement préservés."
+      }
+    }
+  ],
+  "validation": {
+    "py_compile": {
+      "command": "D:\\conda_envs\\asl-med\\python.exe -m py_compile stabilize_hand_tracks_pilot.py",
+      "status": "passed",
+      "exit_code": 0
+    },
+    "imports_and_default_paths": {
+      "status": "passed",
+      "exit_code": 0,
+      "verified_exports": [
+        "AMBIGUITY_MARGIN",
+        "HANDEDNESS_SOFT_PENALTY",
+        "MAX_DISPLACEMENT",
+        "MAX_GAP_FRAMES",
+        "stabilize_video"
+      ]
+    },
+    "cli_help": {
+      "command": "D:\\conda_envs\\asl-med\\python.exe stabilize_hand_tracks_pilot.py --help",
+      "status": "passed",
+      "exit_code": 0
+    },
+    "static_ast_comparison": {
+      "status": "passed",
+      "ast_all_functions_identical": true,
+      "function_sha256_before_and_after": {
+        "_scalar_str": "93e146b1898a8a141b8615366fab8104a92d2fe6136b406eba1c2da60a57bb23",
+        "_handedness_penalty": "f6f8332931663cf225709d17442e0caf331421f07b33145f5fd61e88548056b4",
+        "_analyze_original_events": "5a5e0c074a71565828456a20ecfdd18daa4a23fd0d188211acdbb2c2cb7031b1",
+        "stabilize_video": "887c461cfb59fdd7535cef7006dcf59f17b2131c3206ef3287728c407c85c518",
+        "plot_timelines": "72628e725ce9f046bfe02f463671f29451052ab834608005ba09599a21c8e71d",
+        "main": "56d275241cae3b6b875e1905e02b4e5eebc89169cd5a73a559913a7673eb13d5"
+      }
+    },
+    "unit_tests": {
+      "command": "D:\\conda_envs\\asl-med\\python.exe -m unittest tests\\test_paths.py test_full_landmark_pipeline.py -v",
+      "status": "passed",
+      "tests_run": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.152,
+      "suites": [
+        "tests.test_paths.PathsModuleTests (7 tests)",
+        "test_full_landmark_pipeline.FullLandmarkPipelineTests (4 tests)"
+      ],
+      "note": "Aucune stabilisation sur les données réelles n'a été lancée."
+    },
+    "output_directories_untouched": {
+      "outputs_landmark_pilot_file_count": 0,
+      "outputs_normalized_landmark_pilot_file_count": 0,
+      "outputs_hand_tracking_pilot_file_count": 0
+    }
+  },
+  "constraints_respected": [
+    "Aucun autre script modifié.",
+    "Aucune stabilisation exécutée sur le dataset ou pilote réel.",
+    "Aucun fichier NPZ, donnée ou sortie existante modifié.",
+    "Aucune modification Docker, Git ou des compétences Antigravity."
+  ]
+}

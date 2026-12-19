@@ -1,0 +1,37 @@
+# Large data, videos, NPZs, and generated outputs (mounted via Docker volumes)
+data/
+outputs/
+
+# Version control and assistant metadata
+.git/
+.agents/
+.claude/
+
+# Python caches and local virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Large media, landmarks, models, and checkpoints anywhere in tree
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.task
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/

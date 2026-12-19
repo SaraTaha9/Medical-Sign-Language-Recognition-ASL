@@ -1,0 +1,23 @@
+﻿field_name,description,data_type,nullable
+sample_id,Unique row identifier,string,no
+source_dataset,Dataset of origin,string,no
+source_split,Original partition in the source dataset,string,yes
+training_split,Pooled partition assigned for this project; blank until grouped split is created,category,yes
+canonical_label,Normalized class label used for model targets,string,no
+source_label,Original label as supplied by the source,string,no
+signer_id,Source signer identifier when supplied,string,yes
+source_video_id,Video identifier within the source dataset,string,yes
+source_video_key,Normalized key used to group rows referring to the same source video or media hash,string,yes
+source_url,Original external source URL when supplied,URL,yes
+clip_start_seconds,Clip start time in seconds when supplied,float,yes
+clip_end_seconds,Clip end time in seconds when supplied,float,yes
+frame_start,First frame index when supplied,integer,yes
+frame_end,Last frame index when supplied,integer,yes
+source_fps,Source frame rate when supplied,float,yes
+bbox_json,Bounding-box coordinates encoded as JSON when supplied,JSON array,yes
+asset_id,Reference to a locally stored unique media asset,string,yes
+media_status,Availability/readability state for the associated media,category,no
+quality_status,Result or state of the local media quality review,category,yes
+sha256,SHA-256 of local media when available,hex string,yes
+duplicate_of_sample_id,Canonical row ID when this row is an exact duplicate,string,yes
+training_note,Human-readable review/training note,string,yes

@@ -1,0 +1,19 @@
+services:
+  asl-med:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    container_name: asl-med-dev
+    working_dir: /app
+    environment:
+      ASL_PROJECT_ROOT: /app
+      ASL_DATASET_ROOT: /app/data/dataset_Aya_ASL
+      ASL_OUTPUT_ROOT: /app/outputs
+    volumes:
+      - .:/app
+      - ./data/dataset_Aya_ASL:/app/data/dataset_Aya_ASL
+      - ./outputs:/app/outputs
+    stdin_open: true
+    tty: true
+    command: ["bash"]

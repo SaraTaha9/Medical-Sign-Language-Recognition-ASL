@@ -1,0 +1,125 @@
+{
+  "dataset_name": "dataset_Aya_ASL",
+  "scope": "medical ASL subset",
+  "annotation_rows": 1243,
+  "unique_labels": 30,
+  "unique_local_assets": 552,
+  "annotations_by_source": {
+    "akasheroor_asl": 462,
+    "ASL_medical_subset_of_MS-ASL": 457,
+    "MS-ASL": 13,
+    "WLASL_medical_candidates": 311
+  },
+  "annotations_by_media_status": {
+    "present": 553,
+    "present_exact_duplicate": 12,
+    "metadata_url_only": 470,
+    "unreadable_local_file": 47,
+    "remote_reference_only": 139,
+    "html_error_file": 22
+  },
+  "classes": {
+    "ALLERGY": 10,
+    "BLOOD": 46,
+    "BREATHE": 9,
+    "COLD": 16,
+    "COUGH": 81,
+    "DENTIST": 35,
+    "DIABETES": 8,
+    "DIZZY": 55,
+    "DOCTOR": 160,
+    "EMERGENCY": 18,
+    "HEADACHE": 77,
+    "HEALTH": 14,
+    "HEART": 28,
+    "HEART ATTACK": 7,
+    "HELP": 22,
+    "HOSPITAL": 120,
+    "HURT": 63,
+    "INFECTION": 8,
+    "MEDICINE": 88,
+    "NURSE": 87,
+    "PAIN": 46,
+    "PREGNANT": 37,
+    "SICK": 109,
+    "SORE THROAT": 8,
+    "STOMACH": 12,
+    "SURGERY": 13,
+    "THERAPY": 14,
+    "THROAT": 8,
+    "TOOTH": 9,
+    "VOMIT": 35
+  },
+  "warnings": [
+    "ASL_medical.zip overlaps the medical subset of MS-ASL; it is represented once, with DIZZY added from full MS-ASL.",
+    "Original source splits are retained; pooled training_split is blank pending a grouped split.",
+    "MS-ASL clips are external URL references and are not downloaded.",
+    "Unusable WLASL local error files are recorded in media_audit.csv."
+  ],
+  "external_url_audit": {
+    "checked_date": "2026-11-16",
+    "unique_urls_checked": 424,
+    "annotation_rows_checked": 678,
+    "unique_url_results": {
+      "video_accessible": 169,
+      "private_or_restricted": 15,
+      "unavailable": 51,
+      "access_challenge": 56,
+      "http_error": 95,
+      "http_reachable_type_unconfirmed": 21,
+      "network_error": 17
+    },
+    "note": "Metadata/availability check only; no video content was downloaded. YouTube sign-in/bot challenges and TLS errors are left unconfirmed."
+  },
+  "annotation_harmonization": {
+    "annotation_rows_checked": 1243,
+    "annotation_field_count": 22,
+    "unique_labels": 30,
+    "class_summary_matches_manifest": true,
+    "missing_required_cells": 0,
+    "source_to_canonical_mappings": 52,
+    "unique_raw_label_canonical_pairs": 40,
+    "normalization_rule": "trim surrounding whitespace, collapse repeated whitespace to one space, then uppercase",
+    "rows_not_explained_by_normalization": 0
+  },
+  "grouped_split": {
+    "method": "Group linked rows by source_video_key, asset_id, and source-scoped signer_id when known; deterministic greedy assignment plus seeded local balancing.",
+    "seed": 42,
+    "ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "annotation_rows": 1243,
+    "groups": 579,
+    "cross_split_leakage_keys": 0,
+    "training_eligible_unique_assets": 549,
+    "training_eligible_by_split": {
+      "train": 383,
+      "validation": 83,
+      "test": 83
+    },
+    "split_rows_by_split": {
+      "train": 869,
+      "validation": 182,
+      "test": 192
+    },
+    "excluded_from_training": {
+      "media_not_present": 678,
+      "exact_duplicate": 12,
+      "review_frame_count_mismatch": 2,
+      "asset_has_multiple_labels": 2
+    },
+    "artifacts": [
+      "annotations/split_manifest.csv",
+      "annotations/split_groups.csv",
+      "annotations/split_summary.json",
+      "scripts/create_grouped_splits.py"
+    ],
+    "limitations": [
+      "akasheroor_asl has no signer IDs; grouping uses video and asset only.",
+      "Rare labels may be absent from validation/test.",
+      "The training_split column in samples.csv stays blank; use the sidecar manifest."
+    ]
+  }
+}
