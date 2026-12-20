@@ -123,24 +123,65 @@ def gloss_frames(lib: SignLibrary, gloss: str, mode: str = "skeleton", size: int
     return frames
 
 
+_KIND_NOTE = {"yes_no_question": "YES/NO QUESTION: eyebrows up, lean forward",
+              "wh_question": "WH-QUESTION: eyebrows down, head slightly forward"}
+
+
+def _note(img: np.ndarray, text: str) -> np.ndarray:
+    if text:
+        h = img.shape[0]
+        cv2.rectangle(img, (0, h - 26), (img.shape[1], h), (255, 244, 214), -1)
+        cv2.putText(img, text, (8, h - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (90, 60, 0), 1, cv2.LINE_AA)
+    return img
+
+
 def render_sentence(glosses: list[str], out_path: Path, lib: SignLibrary | None = None,
                     mode: str = "skeleton", fps: int = 25, size: int = 360) -> tuple[Path, list[str]]:
-    """Write one MP4 with the glosses signed in sequence. Returns (path, missing_glosses)."""
+    """Write one MP4 with the items signed in order. Returns (path, missing_items).
+
+    Items: ``GLOSS`` (a sign in the library), ``SPELL:WORD`` (fingerspelling) and ``§kind`` markers
+    (``§yes_no_question``, ``§wh_question``, ``§statement``, ``§command``) that start a new sentence:
+    a longer pause is inserted and questions get an on-screen note about the facial marker that the
+    skeleton itself cannot show.
+    """
     lib = lib or SignLibrary()
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    missing = [g for g in glosses if not lib.has(g)]
-    shown = [g for g in glosses if lib.has(g)]
-    if not shown:
+    from asl_med import fingerspelling as fs
+
+    spell_ok = fs.available()
+    is_marker = lambda g: g.startswith("§")
+    is_spell = lambda g: g.startswith("SPELL:")
+    signs = [g for g in glosses if not is_marker(g)]
+    missing = [g for g in signs if not is_spell(g) and not lib.has(g)] + [g for g in signs if is_spell(g) and not spell_ok]
+    playable = lambda g: is_marker(g) or (lib.has(g) if not is_spell(g) else spell_ok)
+    shown = [g for g in glosses if playable(g)]
+    if not any(not is_marker(g) for g in shown):
         raise ValueError(f"no sign available for: {glosses}")
     raw = out_path.with_suffix(".raw.mp4")
     writer = cv2.VideoWriter(str(raw), cv2.VideoWriter_fourcc(*"mp4v"), fps, (size, size))
     blank = np.full((size, size, 3), 250, np.uint8)
-    for g in shown:
-        for fr in gloss_frames(lib, g, mode, size):
-            writer.write(fr)
+    kind, first, pending_pause = "statement", True, False
+    for idx, g in enumerate(shown):
+        if is_marker(g):
+            # ignore markers whose sentence has nothing playable
+            nxt = next((x for x in shown[idx + 1:] if not is_marker(x)), None)
+            nxt_pos = shown.index(nxt, idx + 1) if nxt else None
+            if nxt is None or any(is_marker(x) for x in shown[idx + 1 : nxt_pos]):
+                continue
+            kind = g[1:]
+            pending_pause = not first
+            continue
+        if pending_pause:  # longer pause between sentences
+            for _ in range(int(0.7 * fps)):
+                writer.write(_caption(blank.copy(), ""))
+            pending_pause = False
+        first = False
+        frames_g = fs.spell_frames(g[6:], size, fps) if is_spell(g) else gloss_frames(lib, g, mode, size)
+        for fr in frames_g:
+            writer.write(_note(fr, _KIND_NOTE.get(kind, "")))
         for _ in range(int(0.3 * fps)):  # short pause between signs
-            writer.write(_caption(blank.copy(), ""))
+            writer.write(_note(_caption(blank.copy(), ""), _KIND_NOTE.get(kind, "")))
     writer.release()
     if shutil.which("ffmpeg"):  # H.264 so that browsers can play it
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-vcodec", "libx264",

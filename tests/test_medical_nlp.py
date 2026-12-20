@@ -17,6 +17,13 @@ class NlpTests(unittest.TestCase):
         self.assertTrue(r.negated)
         self.assertIn("chest", r.unknown)
 
+    def test_inflected_function_words_are_not_spellable(self):
+        from asl_med.medical_nlp import is_spellable
+        for w in ("thinks", "takes", "taking", "stopped", "needs", "says", "you", "any"):
+            self.assertFalse(is_spellable(w), w)
+        for w in ("appendicitis", "penicillin", "fever", "ibuprofen"):
+            self.assertTrue(is_spellable(w), w)
+
     def test_empty(self):
         self.assertEqual(text_to_glosses("").glosses, [])
         self.assertEqual(glosses_to_text([]), "")

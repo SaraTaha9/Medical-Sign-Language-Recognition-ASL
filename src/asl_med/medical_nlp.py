@@ -116,3 +116,76 @@ def glosses_to_text(glosses: list[str]) -> str:
     names = [g.lower() for g in glosses]
     prefix = "Patient reports" if any(g in SYMPTOM_GLOSSES for g in glosses) else "Patient signed"
     return f"{prefix}: " + ", ".join(names) + "."
+
+
+# ------------------------------------------------------------------ ordered parsing
+WH_WORDS = {"what", "where", "when", "why", "how", "who", "whom", "which", "whose"}
+
+# never fingerspelled: function words plus common verbs/fillers that carry no medical content
+SPELL_STOPLIST = FUNCTION_WORDS | set(
+    "take takes taking took keep keeps need needs want wants call calls tell show let know think like come go see "
+    "look use used tried started start stop stopped any anything something someone anyone every each other another "
+    "tell says say said thinks feels seems seem become becomes happen happens happened bring gives give got "
+    "about after before during while because maybe might may must shall into onto over under again still "
+    "yourself myself problem problems symptom symptoms day days week weeks month months time times".split())
+
+
+def _stems(w: str) -> set[str]:
+    out = {w}
+    for suf in ("ing", "ed", "es", "s", "ly"):
+        if w.endswith(suf) and len(w) - len(suf) >= 2:
+            base = w[: -len(suf)]
+            out |= {base, base + "e"}
+            if len(base) > 2 and base[-1] == base[-2]:  # stopped -> stop
+                out.add(base[:-1])
+    return out
+
+
+def is_spellable(word: str) -> bool:
+    """Only plausible medical content words (letters only, 4-16 chars, not a function word or its inflection)."""
+    w = word.lower()
+    return w.isalpha() and 4 <= len(w) <= 16 and not (_stems(w) & SPELL_STOPLIST)
+
+
+@dataclass
+class OrderedSentence:
+    kind: str  # yes_no_question | wh_question | statement
+    items: list[tuple[str, str]] = field(default_factory=list)  # ("sign", GLOSS) or ("word", unknown_word)
+
+
+@dataclass
+class OrderedParse:
+    sentences: list[OrderedSentence] = field(default_factory=list)
+    negated: bool = False
+
+
+def parse_ordered(text: str, force_spell: frozenset[str] = frozenset()) -> OrderedParse:
+    """Sentence-by-sentence parse that keeps the original word order."""
+    out = OrderedParse()
+    for chunk, end in re.findall(r"([^.?!]+)([.?!]*)", text.replace("\n", " ")):
+        toks = _tokenize(chunk)
+        if not toks:
+            continue
+        kind = "statement"
+        if "?" in end:
+            kind = "wh_question" if toks[0] in WH_WORDS else "yes_no_question"
+        sent = OrderedSentence(kind)
+        i = 0
+        while i < len(toks):
+            for phrase in _PHRASES:
+                words = phrase.split()
+                if toks[i : i + len(words)] == words:
+                    g = SYNONYMS[phrase]
+                    if not sent.items or sent.items[-1] != ("sign", g):
+                        sent.items.append(("sign", g))
+                    i += len(words)
+                    break
+            else:
+                w = toks[i]
+                if w in NEGATIONS:
+                    out.negated = True
+                elif is_spellable(w) or (w in force_spell and w.isalpha()):
+                    sent.items.append(("word", w))
+                i += 1
+        out.sentences.append(sent)
+    return out

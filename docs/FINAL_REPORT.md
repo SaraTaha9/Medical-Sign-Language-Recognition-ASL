@@ -93,3 +93,22 @@ python -m unittest tests.test_paths tests.test_features tests.test_medical_nlp -
 python run_all_experiments.py        # trains everything, writes outputs/experiments/SUMMARY.md
 streamlit run app_streamlit.py --server.address 0.0.0.0 --server.port 8501
 ```
+
+## 11. Addendum (V2): live multi-sign input, LLM reasoning, calibrated confidence, fingerspelling
+* **Live input.** The browser records a clip; the container runs the *same* extraction/normalisation/stabilisation code as training,
+  then splits the clip into signs wherever no hand is visible for ≥ 10 frames (`segment_by_rest`). This is "record → translate"
+  (seconds of latency), not frame-by-frame streaming. Segmentation of natural signing is a heuristic and is **not evaluated**;
+  training clips are trimmed isolated signs, so transitions in continuous signing are a domain gap.
+* **LLM reasoning.** The ordered signs, each with its top-3 candidates and probabilities, go to an LLM that returns a first-person
+  sentence, alternatives, a clarifying question and a self-assessed confidence. Safeguards: it may not add symptoms/negation/durations,
+  it may only replace a sign by one of that sign's own top-3 candidates (validated in code, violations are discarded and confidence is capped),
+  and failures fall back to the plain list of signs.
+* **Confidence.** Three numbers are shown separately: calibrated classifier probability, LLM self-assessment (weaker evidence), and a rule-based
+  level HIGH/MEDIUM/LOW (LOW if any sign is UNCERTAIN or < 50 %). Temperature scaling (fitted on 71 validation clips) cut the TCN's
+  expected calibration error from 0.271 to 0.106 on the test set; after calibration the model is slightly over-confident on average
+  (mean confidence 0.87 vs accuracy 0.82) - so HIGH means "the model is sure", not "it is right". It did not help the BiGRU (0.057 → 0.099), so the BiGRU is left uncalibrated.
+  (Disclosure: the decision not to calibrate the BiGRU was made after seeing its test ECE.)
+* **Text → sign for unseen words.** No verified pretrained text-to-sign skeleton generator was available to integrate, and any generator
+  trained on our 27 signs could not produce correct signs it never saw. The system therefore (1) lets the LLM map the sentence onto the
+  27 existing signs, (2) fingerspells remaining medical words from a library built from alphabet photos, and (3) lists anything it cannot express.
+  Fingerspelling readability for real patients is unevaluated.

@@ -6,7 +6,8 @@
 
 1. classical landmark baselines (scikit-learn)
 2. BiGRU and TCN, seeds 42/1/2 (seed 42 -> experiments/landmark_<model>, used by the app)
-3. SUMMARY.json / SUMMARY.md comparing everything incl. the partner's RGB baseline
+3. temperature calibration of the TCN confidences (calibrate_model.py)
+4. SUMMARY.json / SUMMARY.md comparing everything incl. the partner's RGB baseline
 """
 from __future__ import annotations
 
@@ -51,6 +52,8 @@ def main() -> None:
                 continue
             run([sys.executable, "train_landmark_model.py", "--model", model, "--seed", str(seed),
                  "--epochs", str(args.epochs), "--patience", "20", "--out", str(d)])
+
+    run([sys.executable, "calibrate_model.py", "--model", "tcn"])  # honest confidences for the app (default model)
 
     table = []
     rgb = EXP / "video_baseline" / "evaluation.json"

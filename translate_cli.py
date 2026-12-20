@@ -19,18 +19,24 @@ from asl_med.medical_nlp import glosses_to_text, text_to_glosses
 from asl_med.paths import OUTPUT_ROOT
 
 
-def do_text2sign(text: str, out: Path, mode: str) -> int:
+def do_text2sign(text: str, out: Path, mode: str, use_llm: bool = True) -> int:
+    from asl_med import fingerspelling as fs
+    from asl_med import llm
     from asl_med.sign_render import SignLibrary, render_sentence
 
-    parsed = text_to_glosses(text)
-    print("text      :", text)
-    print("glosses   :", parsed.glosses or "(none)")
-    if parsed.unknown:
-        print("not covered by the vocabulary (ignored):", parsed.unknown)
-    if parsed.negated:
-        print("WARNING: negation detected - the sign output does not encode 'no/not'; confirm with the patient.")
     lib = SignLibrary()
-    path, missing = render_sentence(parsed.glosses, out, lib, mode=mode)
+    plan = llm.plan_signs(text, lib.glosses(), use_llm=use_llm)
+    spell = fs.available()
+    print("text      :", text)
+    print("planned by:", f"LLM ({llm.last_provider()})" if plan.used_llm else "rule-based")
+    print("sequence  :", plan.describe(spell=spell) or "(none)")
+    for w in plan.warnings:
+        print("note      :", w)
+    if plan.unmappable and not spell:
+        print("no sign (fingerspelling library not built):", plan.unmappable)
+    if plan.negated:
+        print("WARNING: negation detected - the sign output does not encode 'no/not'; confirm with the patient.")
+    path, missing = render_sentence(plan.render_items(spell=spell), out, lib, mode=mode)
     if missing:
         print("no sign clip available for:", missing)
     print("video     :", path)
@@ -61,11 +67,49 @@ def main() -> int:
     c = sub.add_parser("speech2sign"); c.add_argument("audio", type=Path)
     c.add_argument("-o", "--out", type=Path, default=OUTPUT_ROOT / "demo" / "speech2sign.mp4")
     c.add_argument("--mode", choices=["skeleton", "video"], default="skeleton")
+    d = sub.add_parser("sign2sentence", help="recording with one or several signs -> LLM sentence + confidence")
+    d.add_argument("video", type=Path)
+    d.add_argument("--context", default="", help="e.g. the doctor's last question")
+    d.add_argument("--no-llm", action="store_true")
+    d.add_argument("--min-rest", type=int, default=10, help="frames without hands that separate two signs")
+    d.add_argument("--ckpt", type=Path, default=OUTPUT_ROOT / "experiments" / "landmark_tcn" / "best_model.pt")
+    sub.add_parser("llm-test", help="check the LLM connection and print how to fix problems")
     sub.add_parser("vocab")
     args = ap.parse_args()
+    for attr in ("video", "audio"):
+        f = getattr(args, attr, None)
+        if f is not None and not Path(f).is_file():
+            raise SystemExit(f"error: file not found: {f}\n(use a real video, e.g. data/dataset_Aya_ASL/videos/AYA000009.mp4, "
+                             "or any clip you recorded with your phone/webcam)")
 
     if args.cmd == "sign2text":
         return do_sign2text(args.video, args.ckpt, args.segment)
+    if args.cmd == "llm-test":
+        from asl_med import llm
+        ok, msg = llm.diagnose()
+        print(msg)
+        return 0 if ok else 1
+    if args.cmd == "sign2sentence":
+        from asl_med.live import process_recording
+        r = process_recording(args.video, suffix=args.video.suffix, ckpt_path=args.ckpt, min_rest=args.min_rest,
+                              use_llm=not args.no_llm, context=args.context)
+        print(f"hands tracked in {r.hand_detection_ratio:.0%} of frames; {len(r.observations)} sign segment(s)")
+        for o in r.observations:
+            top = ", ".join(f"{c} {s:.0%}" for c, s in o["top3"])
+            print(f"  frames {o['start_frame']}-{o['end_frame']}: {o['label']} ({o['confidence']:.0%})   top3: {top}")
+        print("sentence    :", r.sentence.sentence)
+        for a in r.sentence.alternatives:
+            print("  alternative:", a)
+        if r.sentence.clarifying_question:
+            print("ask patient :", r.sentence.clarifying_question)
+        for w in r.sentence.warnings:
+            print("note        :", w)
+        c = r.confidence
+        llmc = "n/a" if c.reasoning is None else f"{c.reasoning:.0%}"
+        print(f"confidence  : {c.level} (recognition mean {c.recognition_mean:.0%}, weakest {c.recognition_min:.0%}, "
+              f"LLM {llmc}) - {c.why}")
+        print("CONFIRM WITH PATIENT" if c.needs_confirmation else "high confidence (still confirm critical facts)")
+        return 0
     if args.cmd == "text2sign":
         return do_text2sign(args.text, args.out, args.mode)
     if args.cmd == "speech2sign":

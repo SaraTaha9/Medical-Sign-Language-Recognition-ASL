@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;padding:4px;color:#222}
+  video{width:100%;max-width:560px;border-radius:10px;background:#111;transform:scaleX(-1)}
+  button{font-size:15px;padding:8px 14px;margin:6px 6px 0 0;border-radius:8px;border:1px solid #bbb;background:#fff;cursor:pointer}
+  button.primary{background:#e5484d;color:#fff;border-color:#e5484d}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  #status{margin-top:8px;font-size:14px;min-height:20px}
+  #big{position:absolute;left:0;right:0;top:80px;text-align:center;font-size:72px;font-weight:700;color:#fff;
+       text-shadow:0 2px 8px #000;pointer-events:none}
+  #wrap{position:relative;max-width:560px}
+</style></head>
+<body>
+<div id="wrap"><video id="v" autoplay muted playsinline></video><div id="big"></div></div>
+<div>
+  <button id="cam">1 · Enable camera</button>
+  <button id="rec" class="primary" disabled>2 · Start (3 s countdown)</button>
+  <button id="stop" disabled>3 · Stop &amp; translate</button>
+</div>
+<div id="status">Show your head, shoulders and both hands. Start with your hands down, rest them between signs.</div>
+<script>
+const send=(type,data)=>window.parent.postMessage(Object.assign({isStreamlitMessage:true,type:type},data||{}),"*");
+const setHeight=h=>send("streamlit:setFrameHeight",{height:h});
+let maxSec=20;
+window.addEventListener("message",e=>{
+  if(e.data&&e.data.type==="streamlit:render"){const a=e.data.args||{}; maxSec=a.max_seconds||20;}
+});
+send("streamlit:componentReady",{apiVersion:1}); setHeight(520);
+
+const v=document.getElementById("v"), st=document.getElementById("status"), big=document.getElementById("big");
+const bCam=document.getElementById("cam"), bRec=document.getElementById("rec"), bStop=document.getElementById("stop");
+let stream=null, rec=null, chunks=[], t0=0, timer=null;
+
+bCam.onclick=async()=>{
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}},audio:false});
+    v.srcObject=stream; bCam.disabled=true; bRec.disabled=false; st.textContent="Camera ready.";
+  }catch(err){st.textContent="Camera error: "+err.message+" (allow camera access in the browser)";}
+};
+function pickMime(){
+  const c=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm","video/mp4"];
+  return c.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||"";
+}
+bRec.onclick=async()=>{
+  bRec.disabled=true;
+  for(let i=3;i>0;i--){big.textContent=i; await new Promise(r=>setTimeout(r,1000));}
+  big.textContent="";
+  chunks=[]; const mime=pickMime();
+  rec=new MediaRecorder(stream, mime?{mimeType:mime,videoBitsPerSecond:2500000}:undefined);
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=finish;
+  rec.start(250); t0=performance.now(); bStop.disabled=false;
+  timer=setInterval(()=>{
+    const s=(performance.now()-t0)/1000; st.textContent="● Recording "+s.toFixed(1)+" s (max "+maxSec+" s)";
+    if(s>=maxSec) bStop.click();
+  },200);
+};
+bStop.onclick=()=>{ if(rec&&rec.state!=="inactive"){clearInterval(timer); bStop.disabled=true; rec.stop();} };
+function finish(){
+  const seconds=(performance.now()-t0)/1000; st.textContent="Processing… (a few seconds)";
+  const blob=new Blob(chunks,{type:rec.mimeType||"video/webm"});
+  const fr=new FileReader();
+  fr.onload=()=>{
+    const b64=String(fr.result).split(",")[1];
+    send("streamlit:setComponentValue",{dataType:"json",value:{id:Date.now()+"-"+Math.random().toString(36).slice(2),
+         mime:blob.type,seconds:seconds,size:blob.size,b64:b64}});
+    st.textContent="Sent. Results appear below. You can record again."; bRec.disabled=false;
+  };
+  fr.readAsDataURL(blob);
+}
+</script></body></html>
