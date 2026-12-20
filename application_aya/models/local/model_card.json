@@ -1,0 +1,184 @@
+{
+  "feature_version": "holistic-gislr-v1",
+  "arch": "gru",
+  "num_classes": 24,
+  "class_names": [
+    "BLOOD",
+    "COUGH",
+    "DIZZY",
+    "DOCTOR",
+    "HEADACHE",
+    "HOSPITAL",
+    "MEDICINE",
+    "NURSE",
+    "PAIN",
+    "bad",
+    "better",
+    "bye",
+    "drink",
+    "fine",
+    "hello",
+    "hungry",
+    "no",
+    "owie",
+    "please",
+    "sick",
+    "thankyou",
+    "thirsty",
+    "water",
+    "yes"
+  ],
+  "class_source": {
+    "BLOOD": "medical",
+    "COUGH": "medical",
+    "DIZZY": "medical",
+    "DOCTOR": "medical",
+    "HEADACHE": "medical",
+    "HOSPITAL": "medical",
+    "MEDICINE": "medical",
+    "NURSE": "medical",
+    "PAIN": "medical",
+    "bad": "gislr",
+    "better": "gislr",
+    "bye": "gislr",
+    "drink": "gislr",
+    "fine": "gislr",
+    "hello": "gislr",
+    "hungry": "gislr",
+    "no": "gislr",
+    "owie": "gislr",
+    "please": "gislr",
+    "sick": "medical",
+    "thankyou": "gislr",
+    "thirsty": "gislr",
+    "water": "gislr",
+    "yes": "gislr"
+  },
+  "t_max": 64,
+  "selection": "max validation macro-F1",
+  "metrics": {
+    "validation": {
+      "all": {
+        "n": 325,
+        "accuracy": 0.7846153846153846,
+        "top5_accuracy": 0.9292307692307692,
+        "macro_f1": 0.8335025983730526,
+        "balanced_accuracy": 0.8291441729980734
+      },
+      "gislr": {
+        "n": 254,
+        "accuracy": 0.7362204724409449,
+        "top5_accuracy": 0.9094488188976378,
+        "macro_f1": 0.7426278309771813,
+        "balanced_accuracy": 0.7323790218428508
+      },
+      "medical": {
+        "n": 71,
+        "accuracy": 0.9577464788732394,
+        "top5_accuracy": 1.0,
+        "macro_f1": 0.9607272727272728,
+        "balanced_accuracy": 0.9646153846153845
+      }
+    },
+    "test": {
+      "all": {
+        "n": 317,
+        "accuracy": 0.8107255520504731,
+        "top5_accuracy": 0.9873817034700315,
+        "macro_f1": 0.8262642604367576,
+        "balanced_accuracy": 0.8269297917711231
+      },
+      "gislr": {
+        "n": 246,
+        "accuracy": 0.7926829268292683,
+        "top5_accuracy": 0.9878048780487805,
+        "macro_f1": 0.7904366970476773,
+        "balanced_accuracy": 0.7959822071387751
+      },
+      "medical": {
+        "n": 71,
+        "accuracy": 0.8732394366197183,
+        "top5_accuracy": 0.9859154929577465,
+        "macro_f1": 0.8764228491814698,
+        "balanced_accuracy": 0.8702564102564102
+      }
+    }
+  },
+  "comparison": {
+    "gru": {
+      "val_macro_f1": 0.8335025983730526,
+      "test_macro_f1": 0.8262642604367576,
+      "test_top5": 0.9873817034700315,
+      "params": 1187160
+    },
+    "tcn": {
+      "val_macro_f1": 0.8129129771090838,
+      "test_macro_f1": 0.8193586380239068,
+      "test_top5": 0.9716088328075709,
+      "params": 564760
+    },
+    "transformer": {
+      "val_macro_f1": 0.8237689644260323,
+      "test_macro_f1": 0.834153733352672,
+      "test_top5": 0.9716088328075709,
+      "params": 2215704
+    }
+  },
+  "gislr_signer_split": {
+    "61333": "test",
+    "25571": "test",
+    "37055": "test",
+    "22343": "validation",
+    "29302": "validation",
+    "36257": "validation",
+    "37779": "train",
+    "55372": "train",
+    "26734": "train",
+    "34503": "train",
+    "53618": "train",
+    "30680": "train",
+    "4718": "train",
+    "32319": "train",
+    "16069": "train",
+    "49445": "train",
+    "27610": "train",
+    "28656": "train",
+    "2044": "train",
+    "18796": "train",
+    "62590": "train"
+  },
+  "medical": {
+    "kept_classes": [
+      "BLOOD",
+      "COUGH",
+      "DIZZY",
+      "DOCTOR",
+      "HEADACHE",
+      "HOSPITAL",
+      "MEDICINE",
+      "NURSE",
+      "PAIN",
+      "sick"
+    ],
+    "excluded_classes": {
+      "EMERGENCY": 2,
+      "COLD": 5,
+      "TOOTH": 3,
+      "VOMIT": 4,
+      "PREGNANT": 1,
+      "STOMACH": 2,
+      "SORE THROAT": 3,
+      "HEART": 2,
+      "THROAT": 2,
+      "ALLERGY": 2,
+      "BREATHE": 2,
+      "SURGERY": 4,
+      "HELP": 3,
+      "INFECTION": 3,
+      "HEART ATTACK": 2,
+      "HURT": 1,
+      "DIABETES": 2
+    },
+    "n_clips": 482
+  }
+}

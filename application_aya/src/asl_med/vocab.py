@@ -1,0 +1,108 @@
+"""Vocabulaire, synonymes, mots ignorés et termes de négation pour ASL Medical Translator."""
+
+from __future__ import annotations
+
+MEDICAL: list[str] = [
+    "BLOOD",
+    "COUGH",
+    "DIZZY",
+    "DOCTOR",
+    "HEADACHE",
+    "HOSPITAL",
+    "MEDICINE",
+    "NURSE",
+    "PAIN",
+    "SICK",
+]
+
+EVERYDAY: list[str] = [
+    "hello",
+    "bye",
+    "thankyou",
+    "please",
+    "yes",
+    "no",
+    "water",
+    "drink",
+    "hungry",
+    "thirsty",
+    "owie",
+    "fine",
+    "bad",
+    "better",
+]
+
+# Équivalences sûres vers le vocabulaire (<= 30 entrées)
+SYNONYMS: dict[str, str] = {
+    "hi": "hello",
+    "goodbye": "bye",
+    "thanks": "thankyou",
+    "thank": "thankyou",
+    "pls": "please",
+    "yeah": "yes",
+    "ok": "fine",
+    "okay": "fine",
+    "hurt": "owie",
+    "hurts": "owie",
+    "thirsty": "thirsty",
+    "coughs": "COUGH",
+    "coughing": "COUGH",
+    "dizziness": "DIZZY",
+    "doctors": "DOCTOR",
+    "physician": "DOCTOR",
+    "headaches": "HEADACHE",
+    "hospitals": "HOSPITAL",
+    "medication": "MEDICINE",
+    "medications": "MEDICINE",
+    "meds": "MEDICINE",
+    "drugs": "MEDICINE",
+    "nurses": "NURSE",
+    "ache": "PAIN",
+    "aches": "PAIN",
+    "pains": "PAIN",
+    "ill": "SICK",
+    "illness": "SICK",
+}
+
+# Mots anglais sans signe séparé en ASL, marqués comme "ignoré"
+STOPWORDS: set[str] = {
+    "a",
+    "an",
+    "the",
+    "is",
+    "are",
+    "am",
+    "i",
+    "you",
+    "to",
+    "of",
+    "my",
+    "have",
+    "has",
+    "do",
+    "does",
+    "did",
+    "with",
+    "and",
+    "for",
+    "it",
+    "this",
+    "that",
+}
+
+NEGATION: set[str] = {
+    "no",
+    "not",
+    "never",
+    "don't",
+    "dont",
+    "can't",
+    "cant",
+    "without",
+    "none",
+    "nothing",
+    "isn't",
+    "isnt",
+    "doesn't",
+    "doesnt",
+}

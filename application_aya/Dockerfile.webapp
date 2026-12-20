@@ -1,0 +1,49 @@
+# ASL Medical Translator : application web complète, prête à lancer (CPU, Linux amd64).
+#   docker build -f Dockerfile.webapp -t asl-medical-translator .
+#   docker run --rm -p 8000:8000 -v asl-data:/data asl-medical-translator
+# puis ouvrir http://localhost:8000 dans Chrome ou Edge.
+#
+# L'image contient le code, les modèles entraînés (reconnaissance TCN, épellation CTC) et la bibliothèque
+# de signes animés. Elle ne contient AUCUNE donnée de médecin ou de patient : les comptes, dossiers
+# patients et historiques sont créés dans /data (volume Docker), sur la machine de la personne qui lance l'image.
+FROM --platform=linux/amd64 python:3.11-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    MPLCONFIGDIR=/tmp/matplotlib \
+    ASL_DATA_DIR=/data
+
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Mêmes versions que l'environnement de développement (requirements.txt), plus le serveur web et le SDK Claude.
+RUN pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+        torch==2.15.0+cpu \
+        mediapipe==0.10.21 \
+        numpy==1.26.4 \
+        protobuf==4.25.9 \
+        starlette==1.10.0 \
+        "uvicorn[standard]==0.56.0" \
+        anthropic==2.23.0
+
+# Uniquement ce que le serveur charge à l'exécution
+COPY src/ ./src/
+COPY kaggle/asl_train.py ./kaggle/asl_train.py
+COPY models/kaggle/ ./models/kaggle/
+COPY models/local/ ./models/local/
+COPY models/fingerspell/ ./models/fingerspell/
+COPY assets/sign_library/ ./assets/sign_library/
+COPY webapp/ ./webapp/
+COPY README.md ./README.md
+
+RUN mkdir -p /data
+VOLUME ["/data"]
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/status', timeout=4)" || exit 1
+
+CMD ["python", "-m", "uvicorn", "webapp.server:app", "--host", "0.0.0.0", "--port", "8000"]

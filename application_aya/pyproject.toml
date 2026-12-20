@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asl-medical-translator"
+version = "0.1.0"
+description = "Bidirectional ASL Medical Translator (landmark pipelines and PyTorch modeling)"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch==2.15.0+cpu",
+    "mediapipe==0.10.21",
+    "opencv-contrib-python==4.11.0.86",
+    "numpy==1.26.4",
+    "pandas==3.0.6",
+    "scikit-learn==1.9.1",
+    "scipy==1.17.1",
+    "matplotlib==3.11.2",
+    "protobuf==4.25.9",
+]
+
+[project.optional-dependencies]
+# Reserved for future UI/API/ASR phases (not installed in Phase 5/6 core)
+future-ui-api = [
+    "starlette==1.10.0",
+    "uvicorn==0.56.0",
+    "websockets==16.1.1",
+    "streamlit==1.60.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["asl_med*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

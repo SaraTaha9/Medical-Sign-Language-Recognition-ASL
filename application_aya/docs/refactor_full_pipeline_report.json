@@ -1,0 +1,141 @@
+{
+  "step": "6E",
+  "title": "Refactorisation de l'orchestrateur du pipeline complet (run_full_landmark_pipeline.py)",
+  "python_environment": "D:\\conda_envs\\asl-med\\python.exe",
+  "modified_files": [
+    {
+      "path": "run_full_landmark_pipeline.py",
+      "changes": [
+        "Ajout du bootstrap sys.path vers src/ (_SRC_DIR) pour garantir l'import de asl_med.paths depuis la racine ou lors de l'exécution directe du script.",
+        "Import de DATASET_ROOT, MEDIAPIPE_POSE_MODEL et OUTPUT_ROOT depuis asl_med.paths (suppression de l'import indirect de DEFAULT_DATASET_ROOT depuis diagnose_hand_landmarks).",
+        "Définition de DEFAULT_DATASET_ROOT = DATASET_ROOT.",
+        "Remplacement de DEFAULT_OUTPUT_ROOT = Path(r\"D:\\asl_med_outputs\\landmarks_full\") par DEFAULT_OUTPUT_ROOT = OUTPUT_ROOT / \"landmarks_full\".",
+        "Dans main(), résolution de pose_model_path via MEDIAPIPE_POSE_MODEL lorsque --pose-model n'est pas fourni et que args.dataset_root == DEFAULT_DATASET_ROOT (sinon dataset_root / DEFAULT_POSE_MODEL_REL)."
+      ],
+      "paths_before_after": {
+        "DEFAULT_DATASET_ROOT": {
+          "before": "diagnose_hand_landmarks.DEFAULT_DATASET_ROOT",
+          "after": "DATASET_ROOT (from asl_med.paths)",
+          "resolved": "<PROJECT>\\data\\dataset_Aya_ASL"
+        },
+        "DEFAULT_OUTPUT_ROOT": {
+          "before": "D:\\asl_med_outputs\\landmarks_full",
+          "after": "OUTPUT_ROOT / \"landmarks_full\"",
+          "resolved": "<PROJECT>\\outputs\\landmarks_full"
+        },
+        "pose_model_path_default": {
+          "before": "dataset_root / DEFAULT_POSE_MODEL_REL",
+          "after": "MEDIAPIPE_POSE_MODEL (when args.dataset_root == DEFAULT_DATASET_ROOT) else dataset_root / DEFAULT_POSE_MODEL_REL",
+          "resolved": "<PROJECT>\\data\\dataset_Aya_ASL\\assets\\pose_landmarker_lite.task"
+        },
+        "intermediate_subdirectories": {
+          "raw": "output_root / \"raw\" / <split>",
+          "normalized": "output_root / \"normalized\" / <split>",
+          "stabilized": "output_root / \"stabilized\" / <split>"
+        }
+      },
+      "preserved": {
+        "cli_arguments": [
+          "--dataset-root",
+          "--output-root",
+          "--pose-model",
+          "--limit",
+          "--force",
+          "--dry-run"
+        ],
+        "exported_functions": [
+          "select_eligible_assets",
+          "check_normalization_invariants",
+          "validate_stabilized_npz",
+          "validate_existing_triplet",
+          "process_single_asset",
+          "build_dry_run_summary",
+          "main"
+        ],
+        "pipeline_and_schemas": "Ordre extraction -> normalisation -> stabilisation, paramètres MediaPipe/normalisation/tracking, schémas NPZ et colonnes de processing_manifest.csv / processing_summary.json strictement préservés."
+      }
+    }
+  ],
+  "validation": {
+    "py_compile": {
+      "command": "D:\\conda_envs\\asl-med\\python.exe -m py_compile run_full_landmark_pipeline.py",
+      "status": "passed",
+      "exit_code": 0
+    },
+    "imports_and_default_paths": {
+      "status": "passed",
+      "exit_code": 0
+    },
+    "cli_help": {
+      "command": "D:\\conda_envs\\asl-med\\python.exe run_full_landmark_pipeline.py --help",
+      "status": "passed",
+      "exit_code": 0
+    },
+    "ast_comparison": {
+      "business_functions_identical": true,
+      "identical_functions": [
+        "select_eligible_assets",
+        "check_normalization_invariants",
+        "validate_stabilized_npz",
+        "validate_existing_triplet",
+        "_safe_unlink",
+        "_write_manifest_atomic",
+        "_write_json_atomic",
+        "process_single_asset",
+        "build_dry_run_summary"
+      ],
+      "modified_functions": [
+        "main (mise à jour uniquement pour utiliser MEDIAPIPE_POSE_MODEL par défaut)"
+      ],
+      "hashes_before": {
+        "select_eligible_assets": "4b11564c86bde4ea6c87deed070f4d2415bc46db3575dddc091f5973b0423d4a",
+        "check_normalization_invariants": "3bd155c70e4000b99af682fa0aa959f8bccd330217fb88b8400591424895ce6d",
+        "validate_stabilized_npz": "fd4851697358501a064ee1f1c5ed5943d089263f94008c0e5bda5343c0f67b48",
+        "validate_existing_triplet": "138e035c4e0175fb453ca9e8264467b9ceded92c41f0d7ccfac61470f0e8860d",
+        "_safe_unlink": "3e787fe607abd143d66de425d19ec222871aecf29ab3e931a036cad8794788c4",
+        "_write_manifest_atomic": "31424deecfa437e076686af8f77ea708bb5b11f76750d74e25c366dcf490f065",
+        "_write_json_atomic": "72549f7bcb7887a345c5c9f732ad4774482bd9da9eb6271f08b0d1533259a673",
+        "process_single_asset": "fc85c0ce2c1a851b6e147dbfd1f841582493ff87b27d72ca4d1cb128a0cebc42",
+        "build_dry_run_summary": "cf23947269d2a26d84a56f82f828e533692df695103515eec9610b0004a92cae",
+        "main": "68c0ea234a7beeffd4210d85a9726314e0b6fdaae7152945c6bf8345feae7c3"
+      },
+      "hashes_after": {
+        "select_eligible_assets": "4b11564c86bde4ea6c87deed070f4d2415bc46db3575dddc091f5973b0423d4a",
+        "check_normalization_invariants": "3bd155c70e4000b99af682fa0aa959f8bccd330217fb88b8400591424895ce6d",
+        "validate_stabilized_npz": "fd4851697358501a064ee1f1c5ed5943d089263f94008c0e5bda5343c0f67b48",
+        "validate_existing_triplet": "138e035c4e0175fb453ca9e8264467b9ceded92c41f0d7ccfac61470f0e8860d",
+        "_safe_unlink": "3e787fe607abd143d66de425d19ec222871aecf29ab3e931a036cad8794788c4",
+        "_write_manifest_atomic": "31424deecfa437e076686af8f77ea708bb5b11f76750d74e25c366dcf490f065",
+        "_write_json_atomic": "72549f7bcb7887a345c5c9f732ad4774482bd9da9eb6271f08b0d1533259a673",
+        "process_single_asset": "fc85c0ce2c1a851b6e147dbfd1f841582493ff87b27d72ca4d1cb128a0cebc42",
+        "build_dry_run_summary": "cf23947269d2a26d84a56f82f828e533692df695103515eec9610b0004a92cae",
+        "main": "96b89af78970a8cbf504e1add3b5c2c904a1ff3f32e182e4cb86d3f0548f677f"
+      }
+    },
+    "unit_tests": {
+      "command": "D:\\conda_envs\\asl-med\\python.exe -m unittest tests\\test_paths.py test_full_landmark_pipeline.py -v",
+      "status": "passed",
+      "tests_run": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.073,
+      "suites": [
+        "tests.test_paths.PathsModuleTests (7 tests)",
+        "test_full_landmark_pipeline.FullLandmarkPipelineTests (4 tests)"
+      ]
+    }
+  },
+  "safety_and_integrity_confirmations": {
+    "no_real_video_or_npz_processing_executed": true,
+    "stabilized_outputs_intact": {
+      "path": "outputs/landmarks_full",
+      "stabilized_npz_count": 549,
+      "processing_manifest_csv_exists": true,
+      "processing_summary_json_exists": true,
+      "raw_dir_created": false,
+      "normalized_dir_created": false
+    },
+    "other_scripts_and_configs_untouched": true
+  }
+}

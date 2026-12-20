@@ -1,0 +1,15 @@
+{
+  "id": "ayaadrif/asl-med-fingerspell",
+  "title": "asl-med-fingerspell",
+  "code_file": "asl-med-fingerspell.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "competition_sources": [
+    "asl-fingerspelling"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": []
+}

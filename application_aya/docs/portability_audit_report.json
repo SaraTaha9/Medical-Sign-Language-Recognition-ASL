@@ -1,0 +1,828 @@
+{
+  "audit_metadata": {
+    "timestamp_utc": "2026-12-15T20:23:19Z",
+    "phase": "Docker Preparation - Step 3: Code Portability Audit",
+    "project_root_windows": "<PROJECT>",
+    "python_files_examined_count": 17,
+    "root_python_files_count": 11,
+    "dataset_script_files_count": 6
+  },
+  "examined_files": [
+    {
+      "file": "audit_normalization_pilot.py",
+      "bytes": 25993,
+      "lines": 513,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "json",
+          "pathlib",
+          "typing"
+        ],
+        "internal": [],
+        "external": [
+          "numpy"
+        ]
+      },
+      "hardcoded_windows_paths": [
+        {
+          "line": 13,
+          "path_literal": "D:\\asl_med_outputs\\normalized_landmark_pilot",
+          "context": "DEFAULT_NORM_DIR = Path(r\"D:\\asl_med_outputs\\normalized_landmark_pilot\")"
+        },
+        {
+          "line": 14,
+          "path_literal": "D:\\asl_med_outputs\\landmark_pilot",
+          "context": "DEFAULT_RAW_DIR = Path(r\"D:\\asl_med_outputs\\landmark_pilot\")"
+        },
+        {
+          "line": 15,
+          "path_literal": "D:\\asl_med_outputs\\normalization_audit",
+          "context": "DEFAULT_OUTPUT_DIR = Path(r\"D:\\asl_med_outputs\\normalization_audit\")"
+        }
+      ],
+      "file_relative_assumptions": [],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "diagnose_hand_landmarks.py",
+      "bytes": 14665,
+      "lines": 411,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "collections",
+          "csv",
+          "json",
+          "pathlib",
+          "typing"
+        ],
+        "internal": [],
+        "external": [
+          "cv2",
+          "mediapipe",
+          "numpy"
+        ]
+      },
+      "hardcoded_windows_paths": [
+        {
+          "line": 18,
+          "path_literal": "<HOME>\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL",
+          "context": "r\"<HOME>\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL\""
+        }
+      ],
+      "file_relative_assumptions": [
+        {
+          "line": 21,
+          "pattern": "relative_to___file__",
+          "context": "Path(__file__).resolve().parent / \"hand_landmark_diagnostic_report.json\""
+        }
+      ],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "diagnose_hand_tracking.py",
+      "bytes": 15188,
+      "lines": 386,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "json",
+          "pathlib",
+          "time",
+          "typing"
+        ],
+        "internal": [
+          "diagnose_hand_landmarks"
+        ],
+        "external": [
+          "cv2",
+          "mediapipe"
+        ]
+      },
+      "hardcoded_windows_paths": [],
+      "file_relative_assumptions": [
+        {
+          "line": 23,
+          "pattern": "relative_to___file__",
+          "context": "WORKSPACE_DIR = Path(__file__).resolve().parent"
+        }
+      ],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "diagnose_hands_pose.py",
+      "bytes": 14958,
+      "lines": 389,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "json",
+          "pathlib",
+          "time",
+          "typing"
+        ],
+        "internal": [
+          "diagnose_hand_landmarks"
+        ],
+        "external": [
+          "cv2",
+          "mediapipe"
+        ]
+      },
+      "hardcoded_windows_paths": [],
+      "file_relative_assumptions": [
+        {
+          "line": 23,
+          "pattern": "relative_to___file__",
+          "context": "WORKSPACE_DIR = Path(__file__).resolve().parent"
+        }
+      ],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "extract_landmarks_pilot.py",
+      "bytes": 20949,
+      "lines": 522,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "json",
+          "pathlib",
+          "time",
+          "typing"
+        ],
+        "internal": [
+          "diagnose_hand_landmarks"
+        ],
+        "external": [
+          "cv2",
+          "mediapipe",
+          "numpy"
+        ]
+      },
+      "hardcoded_windows_paths": [
+        {
+          "line": 24,
+          "path_literal": "D:\\asl_med_outputs\\landmark_pilot",
+          "context": "DEFAULT_OUTPUT_DIR = Path(r\"D:\\asl_med_outputs\\landmark_pilot\")"
+        }
+      ],
+      "file_relative_assumptions": [],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "inspect_landmarks_pilot.py",
+      "bytes": 28657,
+      "lines": 668,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "json",
+          "pathlib",
+          "typing"
+        ],
+        "internal": [],
+        "external": [
+          "matplotlib",
+          "numpy",
+          "pandas"
+        ]
+      },
+      "hardcoded_windows_paths": [
+        {
+          "line": 17,
+          "path_literal": "D:\\asl_med_outputs\\landmark_pilot",
+          "context": "DEFAULT_INPUT_DIR = Path(r\"D:\\asl_med_outputs\\landmark_pilot\")"
+        },
+        {
+          "line": 18,
+          "path_literal": "D:\\asl_med_outputs\\landmark_inspection",
+          "context": "DEFAULT_OUTPUT_DIR = Path(r\"D:\\asl_med_outputs\\landmark_inspection\")"
+        }
+      ],
+      "file_relative_assumptions": [],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "normalize_landmarks_pilot.py",
+      "bytes": 28578,
+      "lines": 623,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "json",
+          "pathlib",
+          "typing"
+        ],
+        "internal": [],
+        "external": [
+          "matplotlib",
+          "numpy"
+        ]
+      },
+      "hardcoded_windows_paths": [
+        {
+          "line": 16,
+          "path_literal": "D:\\asl_med_outputs\\landmark_pilot",
+          "context": "DEFAULT_INPUT_DIR = Path(r\"D:\\asl_med_outputs\\landmark_pilot\")"
+        },
+        {
+          "line": 17,
+          "path_literal": "D:\\asl_med_outputs\\normalized_landmark_pilot",
+          "context": "DEFAULT_OUTPUT_DIR = Path(r\"D:\\asl_med_outputs\\normalized_landmark_pilot\")"
+        }
+      ],
+      "file_relative_assumptions": [],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "run_full_landmark_pipeline.py",
+      "bytes": 31010,
+      "lines": 761,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "collections",
+          "csv",
+          "datetime",
+          "gc",
+          "json",
+          "os",
+          "pathlib",
+          "sys",
+          "time",
+          "typing"
+        ],
+        "internal": [
+          "audit_normalization_pilot",
+          "diagnose_hand_landmarks",
+          "extract_landmarks_pilot",
+          "normalize_landmarks_pilot",
+          "stabilize_hand_tracks_pilot"
+        ],
+        "external": [
+          "cv2",
+          "mediapipe",
+          "numpy"
+        ]
+      },
+      "hardcoded_windows_paths": [
+        {
+          "line": 54,
+          "path_literal": "D:\\asl_med_outputs\\landmarks_full",
+          "context": "DEFAULT_OUTPUT_ROOT = Path(r\"D:\\asl_med_outputs\\landmarks_full\")"
+        }
+      ],
+      "file_relative_assumptions": [],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "stabilize_hand_tracks_pilot.py",
+      "bytes": 28244,
+      "lines": 650,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "collections",
+          "json",
+          "pathlib",
+          "typing"
+        ],
+        "internal": [],
+        "external": [
+          "matplotlib",
+          "numpy"
+        ]
+      },
+      "hardcoded_windows_paths": [
+        {
+          "line": 17,
+          "path_literal": "D:\\asl_med_outputs\\normalized_landmark_pilot",
+          "context": "DEFAULT_NORM_DIR = Path(r\"D:\\asl_med_outputs\\normalized_landmark_pilot\")"
+        },
+        {
+          "line": 18,
+          "path_literal": "D:\\asl_med_outputs\\landmark_pilot",
+          "context": "DEFAULT_RAW_DIR = Path(r\"D:\\asl_med_outputs\\landmark_pilot\")"
+        },
+        {
+          "line": 19,
+          "path_literal": "D:\\asl_med_outputs\\hand_tracking_pilot",
+          "context": "DEFAULT_OUTPUT_DIR = Path(r\"D:\\asl_med_outputs\\hand_tracking_pilot\")"
+        }
+      ],
+      "file_relative_assumptions": [],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "test_full_landmark_pipeline.py",
+      "bytes": 7667,
+      "lines": 191,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "pathlib",
+          "tempfile",
+          "unittest"
+        ],
+        "internal": [
+          "normalize_landmarks_pilot",
+          "run_full_landmark_pipeline",
+          "stabilize_hand_tracks_pilot"
+        ],
+        "external": [
+          "cv2",
+          "numpy"
+        ]
+      },
+      "hardcoded_windows_paths": [
+        {
+          "line": 155,
+          "path_literal": "<HOME>\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL\\assets\\pose_landmarker_lite.task",
+          "context": "r\"<HOME>\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL\\assets\\pose_landmarker_lite.task\""
+        }
+      ],
+      "file_relative_assumptions": [],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "test_webcam_mediapipe.py",
+      "bytes": 3891,
+      "lines": 134,
+      "imports": {
+        "stdlib": [
+          "sys"
+        ],
+        "internal": [],
+        "external": [
+          "cv2",
+          "mediapipe"
+        ]
+      },
+      "hardcoded_windows_paths": [],
+      "file_relative_assumptions": [],
+      "windows_or_gui_dependencies": [
+        {
+          "line": 13,
+          "context": "for backend in (cv2.CAP_ANY, cv2.CAP_DSHOW):"
+        },
+        {
+          "line": 110,
+          "context": "cv2.imshow(WINDOW_NAME, frame)"
+        },
+        {
+          "line": 113,
+          "context": "key = cv2.waitKey(1) & 0xFF"
+        },
+        {
+          "line": 118,
+          "context": "if cv2.getWindowProperty(WINDOW_NAME, cv2.WND_PROP_VISIBLE) < 1:"
+        },
+        {
+          "line": 124,
+          "context": "cv2.destroyAllWindows()"
+        }
+      ]
+    },
+    {
+      "file": "data/dataset_Aya_ASL/scripts/analyze_video_baseline.py",
+      "bytes": 5820,
+      "lines": 119,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "collections",
+          "csv",
+          "json",
+          "pathlib"
+        ],
+        "internal": [
+          "train_video_baseline"
+        ],
+        "external": [
+          "cv2",
+          "numpy",
+          "torch"
+        ]
+      },
+      "hardcoded_windows_paths": [],
+      "file_relative_assumptions": [
+        {
+          "line": 22,
+          "pattern": "relative_to___file__",
+          "context": "parser.add_argument(\"--root\", type=Path, default=Path(__file__).resolve().parents[1])"
+        }
+      ],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "data/dataset_Aya_ASL/scripts/build_dataset_aya_asl.py",
+      "bytes": 16342,
+      "lines": 164,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "collections",
+          "csv",
+          "hashlib",
+          "json",
+          "pathlib",
+          "shutil",
+          "urllib",
+          "zipfile"
+        ],
+        "internal": [],
+        "external": [
+          "cv2"
+        ]
+      },
+      "hardcoded_windows_paths": [
+        {
+          "line": 8,
+          "path_literal": "<HOME>\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL",
+          "context": "OUTPUT = Path(r\"<HOME>\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL\")"
+        },
+        {
+          "line": 9,
+          "path_literal": "<HOME>\\Documents\\Codex\\2026-10-24\\co\\outputs\\asl-medical",
+          "context": "PROJECT = Path(r\"<HOME>\\Documents\\Codex\\2026-10-24\\co\\outputs\\asl-medical\")"
+        },
+        {
+          "line": 10,
+          "path_literal": "<HOME>\\Downloads\\MS-ASL\\MS-ASL",
+          "context": "MSASL = Path(r\"<HOME>\\Downloads\\MS-ASL\\MS-ASL\")"
+        },
+        {
+          "line": 11,
+          "path_literal": "<HOME>\\Downloads\\ASL_medical.zip",
+          "context": "ASL_MEDICAL_ZIP = Path(r\"<HOME>\\Downloads\\ASL_medical.zip\")"
+        },
+        {
+          "line": 12,
+          "path_literal": "<HOME>\\Downloads\\WLASL-main\\WLASL-main\\start_kit",
+          "context": "WLASL = Path(r\"<HOME>\\Downloads\\WLASL-main\\WLASL-main\\start_kit\")"
+        }
+      ],
+      "file_relative_assumptions": [
+        {
+          "line": 124,
+          "pattern": "relative_to___file__",
+          "context": "shutil.copy2(MSASL/\"C-UDA-0.1_annotated_discussion.pdf\",OUTPUT/\"licenses\"/\"MS-ASL-C-UDA-v0.1-draft.pdf\");shutil.copy2(WLASL/\"C-UDA-1.0.pdf\","
+        }
+      ],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "data/dataset_Aya_ASL/scripts/create_grouped_splits.py",
+      "bytes": 18019,
+      "lines": 395,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "collections",
+          "csv",
+          "hashlib",
+          "json",
+          "pathlib",
+          "random"
+        ],
+        "internal": [],
+        "external": []
+      },
+      "hardcoded_windows_paths": [],
+      "file_relative_assumptions": [
+        {
+          "line": 289,
+          "pattern": "relative_to___file__",
+          "context": "dataset_root = Path(__file__).resolve().parents[1]"
+        }
+      ],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "data/dataset_Aya_ASL/scripts/diagnose_training_pipeline.py",
+      "bytes": 5633,
+      "lines": 123,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "collections",
+          "json",
+          "pathlib",
+          "random"
+        ],
+        "internal": [
+          "train_video_baseline"
+        ],
+        "external": [
+          "numpy",
+          "torch"
+        ]
+      },
+      "hardcoded_windows_paths": [],
+      "file_relative_assumptions": [
+        {
+          "line": 21,
+          "pattern": "relative_to___file__",
+          "context": "parser.add_argument(\"--root\", type=Path, default=Path(__file__).resolve().parents[1])"
+        }
+      ],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "data/dataset_Aya_ASL/scripts/preprocess_videos.py",
+      "bytes": 10108,
+      "lines": 202,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "collections",
+          "csv",
+          "pathlib"
+        ],
+        "internal": [],
+        "external": [
+          "cv2",
+          "mediapipe",
+          "numpy"
+        ]
+      },
+      "hardcoded_windows_paths": [],
+      "file_relative_assumptions": [
+        {
+          "line": 114,
+          "pattern": "relative_to___file__",
+          "context": "parser.add_argument(\"--root\", type=Path, default=Path(__file__).resolve().parents[1],"
+        }
+      ],
+      "windows_or_gui_dependencies": []
+    },
+    {
+      "file": "data/dataset_Aya_ASL/scripts/train_video_baseline.py",
+      "bytes": 11652,
+      "lines": 226,
+      "imports": {
+        "stdlib": [
+          "__future__",
+          "argparse",
+          "collections",
+          "csv",
+          "json",
+          "pathlib",
+          "random"
+        ],
+        "internal": [],
+        "external": [
+          "numpy",
+          "torch"
+        ]
+      },
+      "hardcoded_windows_paths": [],
+      "file_relative_assumptions": [
+        {
+          "line": 131,
+          "pattern": "relative_to___file__",
+          "context": "parser.add_argument(\"--root\", type=Path, default=Path(__file__).resolve().parents[1])"
+        }
+      ],
+      "windows_or_gui_dependencies": []
+    }
+  ],
+  "external_dependencies_summary": {
+    "all_external_imports_across_17_files": [
+      "cv2",
+      "matplotlib",
+      "mediapipe",
+      "numpy",
+      "pandas",
+      "torch"
+    ],
+    "internal_import_graph": {
+      "diagnose_hand_tracking.py": [
+        "diagnose_hand_landmarks"
+      ],
+      "diagnose_hands_pose.py": [
+        "diagnose_hand_landmarks"
+      ],
+      "extract_landmarks_pilot.py": [
+        "diagnose_hand_landmarks"
+      ],
+      "run_full_landmark_pipeline.py": [
+        "audit_normalization_pilot",
+        "diagnose_hand_landmarks",
+        "extract_landmarks_pilot",
+        "normalize_landmarks_pilot",
+        "stabilize_hand_tracks_pilot"
+      ],
+      "test_full_landmark_pipeline.py": [
+        "normalize_landmarks_pilot",
+        "run_full_landmark_pipeline",
+        "stabilize_hand_tracks_pilot"
+      ],
+      "data/dataset_Aya_ASL/scripts/analyze_video_baseline.py": [
+        "train_video_baseline"
+      ],
+      "data/dataset_Aya_ASL/scripts/diagnose_training_pipeline.py": [
+        "train_video_baseline"
+      ]
+    },
+    "note": "All workspace scripts import sibling root modules assuming project root is on sys.path/CWD. Moving reusable logic into src/asl_med/ with PYTHONPATH=/app/src (or editable install) removes CWD fragility."
+  },
+  "missing_resources_and_obsolete_references": [
+    {
+      "script": "diagnose_hand_landmarks.py",
+      "issue": "DEFAULT_DATASET_ROOT points to old <HOME>\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL instead of data/dataset_Aya_ASL or ASL_DATASET_ROOT.",
+      "severity": "high"
+    },
+    {
+      "script": "diagnose_hand_tracking.py / diagnose_hands_pose.py / extract_landmarks_pilot.py",
+      "issue": "Imports DEFAULT_DATASET_ROOT from diagnose_hand_landmarks.py via CWD-relative import; writes diagnostic JSONs to WORKSPACE_DIR root instead of ASL_OUTPUT_ROOT.",
+      "severity": "high"
+    },
+    {
+      "script": "extract_landmarks_pilot.py",
+      "issue": "DEFAULT_OUTPUT_DIR points to D:\\asl_med_outputs\\landmark_pilot (outside portable workspace); outputs/landmark_pilot/ is empty in staged workspace.",
+      "severity": "medium"
+    },
+    {
+      "script": "inspect_landmarks_pilot.py / normalize_landmarks_pilot.py / audit_normalization_pilot.py / stabilize_hand_tracks_pilot.py",
+      "issue": "Default input/output dirs point to D:\\asl_med_outputs\\*pilot* which were intentionally excluded from staged outputs/ (all 5 pilot folders in outputs/ are empty unless regenerated or passed via CLI).",
+      "severity": "medium"
+    },
+    {
+      "script": "run_full_landmark_pipeline.py",
+      "issue": "DEFAULT_OUTPUT_ROOT points to D:\\asl_med_outputs\\landmarks_full, and full resumption checks require raw/ and normalized/ triplets which were excluded from staged outputs/landmarks_full/ (only stabilized/ + manifest/summary were copied). Note: Phase 6 PyTorch Dataset only needs stabilized/ + processing_manifest.csv + data/dataset_Aya_ASL/annotations/split_manifest.csv.",
+      "severity": "high"
+    },
+    {
+      "script": "test_full_landmark_pipeline.py",
+      "issue": "Hardcodes <HOME>\\Documents\\Codex\\...\\pose_landmarker_lite.task at line 155 (should resolve via ASL_DATASET_ROOT / assets / pose_landmarker_lite.task).",
+      "severity": "medium"
+    },
+    {
+      "script": "test_webcam_mediapipe.py",
+      "issue": "Uses Windows-only cv2.CAP_DSHOW and desktop GUI calls (cv2.imshow, cv2.waitKey, getWindowProperty); cannot run inside a headless Linux Docker container without host camera or browser WebRTC.",
+      "severity": "low (host-only diagnostic)"
+    },
+    {
+      "script": "data/dataset_Aya_ASL/scripts/build_dataset_aya_asl.py",
+      "issue": "Hardcodes <HOME>\\Documents\\Codex\\2026-10-24\\..., <HOME>\\Downloads\\MS-ASL..., ASL_medical.zip, WLASL-main; historical offline dataset builder, not usable inside container.",
+      "severity": "low (historical build script)"
+    },
+    {
+      "script": "data/dataset_Aya_ASL/scripts/train_video_baseline.py / diagnose_training_pipeline.py / analyze_video_baseline.py",
+      "issue": "Resolve dataset root via Path(__file__).resolve().parents[1] and expect <root>/preprocessed/ and <root>/results/video_baseline/. In the new layout, preprocessed/ was excluded and baseline results live at outputs/experiments/video_baseline/.",
+      "severity": "medium"
+    },
+    {
+      "script": "data/dataset_Aya_ASL/scripts/requirements-pose-training.txt",
+      "issue": "Pins mediapipe==1.2.3 (incompatible with mediapipe==0.10.21 used by all workspace scripts).",
+      "severity": "high"
+    }
+  ],
+  "portable_configuration_proposal": {
+    "environment_variables": {
+      "ASL_PROJECT_ROOT": {
+        "purpose": "Root directory of repository/workspace (code, configs, docs, tests).",
+        "windows_default": "Path(__file__).resolve().parents[2] (for src/asl_med/) or workspace root",
+        "linux_docker_default": "/app"
+      },
+      "ASL_DATASET_ROOT": {
+        "purpose": "Root directory of dataset_Aya_ASL (annotations/, videos/, assets/pose_landmarker_lite.task).",
+        "windows_default": "<ASL_PROJECT_ROOT>/data/dataset_Aya_ASL",
+        "linux_docker_default": "/app/data/dataset_Aya_ASL"
+      },
+      "ASL_OUTPUT_ROOT": {
+        "purpose": "Root directory for outputs (landmarks_full/, experiments/, pilot outputs, Phase 6 checkpoints).",
+        "windows_default": "<ASL_PROJECT_ROOT>/outputs",
+        "linux_docker_default": "/app/outputs"
+      }
+    },
+    "derived_paths": {
+      "stabilized_landmarks_dir": "${ASL_OUTPUT_ROOT}/landmarks_full/stabilized",
+      "landmarks_manifest_csv": "${ASL_OUTPUT_ROOT}/landmarks_full/processing_manifest.csv",
+      "landmarks_summary_json": "${ASL_OUTPUT_ROOT}/landmarks_full/processing_summary.json",
+      "pose_model_task": "${ASL_DATASET_ROOT}/assets/pose_landmarker_lite.task",
+      "split_manifest_csv": "${ASL_DATASET_ROOT}/annotations/split_manifest.csv",
+      "video_baseline_dir": "${ASL_OUTPUT_ROOT}/experiments/video_baseline"
+    },
+    "windows_to_linux_docker_mapping": [
+      {
+        "resource": "Project workspace",
+        "windows_host": "<PROJECT>",
+        "linux_container": "/app"
+      },
+      {
+        "resource": "Dataset root",
+        "windows_host": "<WORKSPACE>\\data\\dataset_Aya_ASL",
+        "linux_container": "/app/data/dataset_Aya_ASL"
+      },
+      {
+        "resource": "Stabilized landmarks & outputs",
+        "windows_host": "<WORKSPACE>\\outputs",
+        "linux_container": "/app/outputs"
+      },
+      {
+        "resource": "Stabilized NPZs",
+        "windows_host": "<WORKSPACE>\\outputs\\landmarks_full\\stabilized",
+        "linux_container": "/app/outputs/landmarks_full/stabilized"
+      },
+      {
+        "resource": "RGB baseline outputs",
+        "windows_host": "<WORKSPACE>\\outputs\\experiments\\video_baseline",
+        "linux_container": "/app/outputs/experiments/video_baseline"
+      },
+      {
+        "resource": "Legacy external dataset (no longer needed by runtime)",
+        "windows_host": "<HOME>\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL",
+        "linux_container": "Replaced by /app/data/dataset_Aya_ASL"
+      },
+      {
+        "resource": "Legacy external outputs (no longer needed by runtime)",
+        "windows_host": "D:\\asl_med_outputs",
+        "linux_container": "Replaced by /app/outputs"
+      }
+    ]
+  },
+  "module_organization_proposal": {
+    "keep_at_root_or_scripts_as_thin_entrypoints": [
+      "run_full_landmark_pipeline.py (CLI entrypoint or thin wrapper calling src/asl_med/)",
+      "test_webcam_mediapipe.py (host-only Windows/desktop camera diagnostic; exclude from headless Linux training workflows)"
+    ],
+    "move_or_refactor_into_src_asl_med": [
+      "src/asl_med/paths.py (NEW in future step: centralize ASL_PROJECT_ROOT, ASL_DATASET_ROOT, ASL_OUTPUT_ROOT resolution)",
+      "src/asl_med/vision/diagnostics.py (from diagnose_hand_landmarks.py, diagnose_hand_tracking.py, diagnose_hands_pose.py)",
+      "src/asl_med/vision/extract.py (from extract_landmarks_pilot.py)",
+      "src/asl_med/vision/normalize.py (from normalize_landmarks_pilot.py + audit_normalization_pilot.py)",
+      "src/asl_med/vision/stabilize.py (from stabilize_hand_tracks_pilot.py)",
+      "src/asl_med/vision/inspect.py (from inspect_landmarks_pilot.py)",
+      "src/asl_med/pipelines/full_landmarks.py (from run_full_landmark_pipeline.py)",
+      "src/asl_med/data/ (NEW in Phase 6: landmark PyTorch Dataset + collate_fn reading outputs/landmarks_full/stabilized)",
+      "tests/ (relocate test_full_landmark_pipeline.py and add Phase 6 dataset tests)",
+      "Legacy dataset builders/RGB baseline (data/dataset_Aya_ASL/scripts/*): keep in data/dataset_Aya_ASL/scripts/ for provenance; update video_baseline output default only if re-run."
+    ]
+  },
+  "phase6_direct_resumption_check": {
+    "ready_without_raw_or_normalized_npzs": true,
+    "verified_inputs": {
+      "stabilized_dir": "<PROJECT>\\outputs\\landmarks_full\\stabilized",
+      "stabilized_npz_count": 549,
+      "processing_manifest_csv": true,
+      "processing_summary_json": true,
+      "split_manifest_csv": true,
+      "phase6_audit_json": true
+    },
+    "critical_note": "Phase 6 PyTorch Dataset only depends on outputs/landmarks_full/stabilized/ (549 NPZs), outputs/landmarks_full/processing_manifest.csv, and data/dataset_Aya_ASL/annotations/split_manifest.csv. It does NOT need raw/, normalized/, or videos/ at training time, provided effective_pose_mask recomputes shoulder validity via pose_landmark_mask[:, 11] & pose_landmark_mask[:, 12]."
+  },
+  "ordered_remediation_plan_not_executed": [
+    {
+      "step": 1,
+      "title": "Create portable path configuration module (src/asl_med/paths.py)",
+      "details": "Resolve ASL_PROJECT_ROOT, ASL_DATASET_ROOT, and ASL_OUTPUT_ROOT via env vars with automatic fallback to project-relative data/dataset_Aya_ASL and outputs/."
+    },
+    {
+      "step": 2,
+      "title": "Create pyproject.toml / requirements.docker.txt and fix dependency pinning",
+      "details": "Pin Python 3.11 runtime dependencies matching asl-med (torch==2.15.0+cpu, mediapipe==0.10.21, opencv-contrib-python-headless==4.11.0.86, numpy==1.26.4, pandas, scikit-learn, etc.) and ignore dataset/scripts/requirements-pose-training.txt (mediapipe==1.2.3)."
+    },
+    {
+      "step": 3,
+      "title": "Refactor vision modules into src/asl_med/ while keeping backward-compatible root CLI wrappers",
+      "details": "Replace hardcoded C:\\ and D:\\ defaults in the 8 workspace Python files with src/asl_med/paths.py defaults while keeping CLI flags working."
+    },
+    {
+      "step": 4,
+      "title": "Update run_full_landmark_pipeline.py resumption mode for stabilized-only staged environments",
+      "details": "Support a --stabilized-only validation mode when raw/ and normalized/ are omitted in shared/containerized copies, while preserving full 3-stage validation when raw/ and normalized/ exist."
+    },
+    {
+      "step": 5,
+      "title": "Move tests to tests/ and parameterize pose_landmarker_lite.task via ASL_DATASET_ROOT",
+      "details": "Eliminate the hardcoded <HOME>\\... path in test_full_landmark_pipeline.py so tests pass identically on Windows and inside Linux Docker."
+    },
+    {
+      "step": 6,
+      "title": "Add Dockerization files (docker/Dockerfile, docker-compose.yml, .dockerignore, .gitignore)",
+      "details": "Build python:3.11-slim Linux/AMD64 image mounting /app, /app/data/dataset_Aya_ASL, and /app/outputs, then verify unit tests and Phase 6 schema checks inside the container."
+    },
+    {
+      "step": 7,
+      "title": "Implement Phase 6 PyTorch Dataset & DataLoader inside src/asl_med/data/",
+      "details": "Build Dataset/collate_fn reading ${ASL_OUTPUT_ROOT}/landmarks_full/stabilized and verify identically on Windows and inside Docker."
+    }
+  ]
+}

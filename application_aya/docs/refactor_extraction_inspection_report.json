@@ -1,0 +1,101 @@
+{
+  "step": "6B",
+  "title": "Refactorisation de l'extraction pilote et de l'inspection des landmarks",
+  "python_environment": "D:\\conda_envs\\asl-med\\python.exe",
+  "modified_files": [
+    {
+      "path": "extract_landmarks_pilot.py",
+      "changes": [
+        "Ajout du bootstrap sys.path vers src/ (_SRC_DIR) pour garantir l'import de asl_med.paths depuis la racine ou lors de l'exécution directe du script.",
+        "Import de DATASET_ROOT, MEDIAPIPE_POSE_MODEL et OUTPUT_ROOT depuis asl_med.paths.",
+        "Remplacement de DEFAULT_DATASET_ROOT par DATASET_ROOT.",
+        "Remplacement de DEFAULT_OUTPUT_DIR par OUTPUT_ROOT / \"landmark_pilot\".",
+        "Résolution de pose_model_path dans main() via MEDIAPIPE_POSE_MODEL lorsque --pose-model n'est pas fourni et que --dataset-root correspond à DEFAULT_DATASET_ROOT (sinon dataset_root / DEFAULT_POSE_MODEL_REL)."
+      ],
+      "preserved": {
+        "cli_arguments": [
+          "--dataset-root",
+          "--output-dir",
+          "--pose-model",
+          "--per-class"
+        ],
+        "behavior": "Paramètres MediaPipe, algorithmes d'extraction, format NPZ et symboles importés par run_full_landmark_pipeline.py préservés à l'identique."
+      }
+    },
+    {
+      "path": "inspect_landmarks_pilot.py",
+      "changes": [
+        "Ajout du bootstrap sys.path vers src/ (_SRC_DIR) pour garantir l'import de asl_med.paths depuis la racine ou lors de l'exécution directe du script.",
+        "Import de OUTPUT_ROOT depuis asl_med.paths.",
+        "Remplacement de DEFAULT_INPUT_DIR par OUTPUT_ROOT / \"landmark_pilot\".",
+        "Remplacement de DEFAULT_OUTPUT_DIR par OUTPUT_ROOT / \"landmark_inspection\"."
+      ],
+      "preserved": {
+        "cli_arguments": [
+          "--input-dir",
+          "--output-dir"
+        ],
+        "behavior": "Noms et formats des rapports (inspection_report.json, inspection_report.txt, graphiques PNG) et logique d'inspection préservés à l'identique."
+      }
+    }
+  ],
+  "resolved_default_paths": {
+    "extract_landmarks_pilot": {
+      "DEFAULT_DATASET_ROOT": "<PROJECT>\\data\\dataset_Aya_ASL",
+      "DEFAULT_OUTPUT_DIR": "<PROJECT>\\outputs\\landmark_pilot",
+      "MEDIAPIPE_POSE_MODEL": "<PROJECT>\\data\\dataset_Aya_ASL\\assets\\pose_landmarker_lite.task",
+      "DEFAULT_POSE_MODEL_REL": "assets\\pose_landmarker_lite.task"
+    },
+    "inspect_landmarks_pilot": {
+      "DEFAULT_INPUT_DIR": "<PROJECT>\\outputs\\landmark_pilot",
+      "DEFAULT_OUTPUT_DIR": "<PROJECT>\\outputs\\landmark_inspection"
+    }
+  },
+  "validation": {
+    "py_compile": {
+      "command": "D:\\conda_envs\\asl-med\\python.exe -m py_compile extract_landmarks_pilot.py inspect_landmarks_pilot.py",
+      "status": "passed",
+      "exit_code": 0
+    },
+    "imports_and_defaults": {
+      "status": "passed",
+      "exit_code": 0
+    },
+    "cli_help": {
+      "extract_landmarks_pilot": {
+        "command": "D:\\conda_envs\\asl-med\\python.exe extract_landmarks_pilot.py --help",
+        "status": "passed",
+        "exit_code": 0
+      },
+      "inspect_landmarks_pilot": {
+        "command": "D:\\conda_envs\\asl-med\\python.exe inspect_landmarks_pilot.py --help",
+        "status": "passed",
+        "exit_code": 0
+      }
+    },
+    "unit_tests": {
+      "command": "D:\\conda_envs\\asl-med\\python.exe -m unittest tests\\test_paths.py test_full_landmark_pipeline.py -v",
+      "status": "passed",
+      "tests_run": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.121,
+      "suites": [
+        "tests.test_paths.PathsModuleTests (7 tests)",
+        "test_full_landmark_pipeline.FullLandmarkPipelineTests (4 tests)"
+      ],
+      "note": "Aucun traitement sur les vidéos réelles du dataset n'a été lancé (le test synthétique utilise un MP4 temporaire de test)."
+    },
+    "output_directories_untouched": {
+      "outputs_landmark_pilot_file_count": 0,
+      "outputs_landmark_inspection_file_count": 0
+    }
+  },
+  "constraints_respected": [
+    "Aucun autre script Python modifié.",
+    "Aucune exécution d'extraction pilote sur le dataset réel.",
+    "Aucun fichier NPZ, rapport existant ou donnée déplacé, copié, modifié ou supprimé.",
+    "Aucune modification Git, Docker ou des compétences Antigravity."
+  ]
+}

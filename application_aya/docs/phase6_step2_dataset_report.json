@@ -1,0 +1,120 @@
+{
+ "phase": "Phase 6 - Step 2: Dataset and DataLoader validation",
+ "created_utc": "2026-12-15T22:59:23Z",
+ "torch_version": "2.15.0+cpu",
+ "device": "cpu",
+ "feature_dim": 383,
+ "label_to_idx": {
+  "BLOOD": 0,
+  "COUGH": 1,
+  "DIZZY": 2,
+  "DOCTOR": 3,
+  "HEADACHE": 4,
+  "HOSPITAL": 5,
+  "MEDICINE": 6,
+  "NURSE": 7,
+  "PAIN": 8,
+  "SICK": 9
+ },
+ "split_sizes": {
+  "train": 340,
+  "validation": 71,
+  "test": 71
+ },
+ "class_counts": {
+  "train": {
+   "PAIN": 26,
+   "MEDICINE": 30,
+   "HEADACHE": 31,
+   "BLOOD": 26,
+   "NURSE": 26,
+   "SICK": 31,
+   "COUGH": 25,
+   "DOCTOR": 62,
+   "HOSPITAL": 58,
+   "DIZZY": 25
+  },
+  "validation": {
+   "PAIN": 5,
+   "MEDICINE": 6,
+   "HEADACHE": 6,
+   "BLOOD": 6,
+   "NURSE": 5,
+   "SICK": 6,
+   "COUGH": 6,
+   "DOCTOR": 13,
+   "HOSPITAL": 13,
+   "DIZZY": 5
+  },
+  "test": {
+   "PAIN": 5,
+   "MEDICINE": 6,
+   "HEADACHE": 6,
+   "BLOOD": 6,
+   "NURSE": 5,
+   "SICK": 6,
+   "COUGH": 6,
+   "DOCTOR": 13,
+   "HOSPITAL": 13,
+   "DIZZY": 5
+  }
+ },
+ "overlap_asset_ids": {
+  "train/validation": 0,
+  "train/test": 0,
+  "validation/test": 0
+ },
+ "overlap_group_ids": {
+  "train/validation": 0,
+  "train/test": 0,
+  "validation/test": 0
+ },
+ "class_weights": {
+  "BLOOD": 1.3077,
+  "COUGH": 1.36,
+  "DIZZY": 1.36,
+  "DOCTOR": 0.5484,
+  "HEADACHE": 1.0968,
+  "HOSPITAL": 0.5862,
+  "MEDICINE": 1.1333,
+  "NURSE": 1.3077,
+  "PAIN": 1.3077,
+  "SICK": 1.0968
+ },
+ "batch": {
+  "shape": [
+   16,
+   132,
+   383
+  ],
+  "lengths": [
+   56,
+   115,
+   132,
+   110,
+   64,
+   73,
+   56,
+   69,
+   86,
+   112,
+   92,
+   104,
+   92,
+   115,
+   91,
+   66
+  ],
+  "checks": {
+   "feature_dim_ok": true,
+   "finite": true,
+   "pad_mask_matches_lengths": true,
+   "padding_is_zero": true,
+   "padding_is_not_observed": true,
+   "unobserved_entries_are_zero": true,
+   "labels_in_range": true
+  }
+ },
+ "stats_file": "<PROJECT>\\outputs\\experiments\\bigru_baseline\\feature_stats.json",
+ "all_checks_passed": true
+}

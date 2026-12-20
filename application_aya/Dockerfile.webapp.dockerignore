@@ -1,0 +1,17 @@
+# Contexte de construction de Dockerfile.webapp (remplace .dockerignore pour cette image).
+# Jamais dans l'image : données des médecins et patients, données brutes, environnement local, clés.
+outputs/
+data/
+.git/
+.claude/
+.agents/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+.venv/
+**/api_key
+**/.env
+**/kaggle.json
+kaggle_upload/
+assets/avatar_src/
+docs/

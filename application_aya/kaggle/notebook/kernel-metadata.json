@@ -1,0 +1,17 @@
+{
+  "id": "ayaadrif/asl-med-train",
+  "title": "asl-med-train",
+  "code_file": "asl-med-train.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "competition_sources": [
+    "asl-signs"
+  ],
+  "dataset_sources": [
+    "ayaadrif/asl-med-holistic"
+  ],
+  "kernel_sources": []
+}

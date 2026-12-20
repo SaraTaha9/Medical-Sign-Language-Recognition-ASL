@@ -1,0 +1,2981 @@
+{
+  "audit_metadata": {
+    "audit_timestamp_utc": "2026-12-15T20:03:59Z",
+    "phase": "Phase 6 - Step 1: Data Schema Audit",
+    "dataset_root": "<HOME>\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL",
+    "landmarks_root": "D:\\asl_med_outputs\\landmarks_full",
+    "processing_summary_status": {
+      "ok": 549
+    },
+    "processing_summary_error_count": 0,
+    "processing_manifest_rows": 549,
+    "disk_npz_counts": {
+      "raw": 549,
+      "normalized": 549,
+      "stabilized": 549
+    },
+    "stabilized_schema_uniform_across_all_549": false,
+    "stabilized_schema_note": "All 26 keys and all numeric/boolean/2D-string array dtypes are identical across all 549 files; the 22 dtype variants come solely from fixed-width scalar string dtypes (<U4 to <U12) for canonical_label and training_split.",
+    "unique_key_set_variants": 1,
+    "unique_dtype_signature_variants": 22
+  },
+  "stabilized_npz_schema": {
+    "description": "Exact verified schema across all 549 stabilized NPZ files (T = variable frame count per clip).",
+    "arrays_and_scalars": {
+      "asset_id": {
+        "shape": [],
+        "dtype": "<U9"
+      },
+      "canonical_label": {
+        "shape": [],
+        "dtype": "<U5"
+      },
+      "frame_indices": {
+        "shape": [
+          "T"
+        ],
+        "dtype": "int32"
+      },
+      "gap_from_prev_valid_frame": {
+        "shape": [
+          "T",
+          2
+        ],
+        "dtype": "int32"
+      },
+      "normalized_pose_xy": {
+        "shape": [
+          "T",
+          17,
+          2
+        ],
+        "dtype": "float32"
+      },
+      "normalized_pose_z": {
+        "shape": [
+          "T",
+          17
+        ],
+        "dtype": "float32"
+      },
+      "orig_hand_handedness": {
+        "shape": [
+          "T",
+          2
+        ],
+        "dtype": "<U5"
+      },
+      "orig_hand_handedness_score": {
+        "shape": [
+          "T",
+          2
+        ],
+        "dtype": "float32"
+      },
+      "orig_hand_landmarks_raw": {
+        "shape": [
+          "T",
+          2,
+          21,
+          3
+        ],
+        "dtype": "float32"
+      },
+      "orig_hand_mask": {
+        "shape": [
+          "T",
+          2
+        ],
+        "dtype": "bool"
+      },
+      "orig_normalized_hand_global": {
+        "shape": [
+          "T",
+          2,
+          2
+        ],
+        "dtype": "float32"
+      },
+      "orig_normalized_hand_local": {
+        "shape": [
+          "T",
+          2,
+          21,
+          3
+        ],
+        "dtype": "float32"
+      },
+      "pose_landmark_mask": {
+        "shape": [
+          "T",
+          17
+        ],
+        "dtype": "bool"
+      },
+      "stabilized_ambiguous_mask": {
+        "shape": [
+          "T"
+        ],
+        "dtype": "bool"
+      },
+      "stabilized_hand_global": {
+        "shape": [
+          "T",
+          2,
+          2
+        ],
+        "dtype": "float32"
+      },
+      "stabilized_hand_handedness": {
+        "shape": [
+          "T",
+          2
+        ],
+        "dtype": "<U5"
+      },
+      "stabilized_hand_handedness_score": {
+        "shape": [
+          "T",
+          2
+        ],
+        "dtype": "float32"
+      },
+      "stabilized_hand_landmarks_raw": {
+        "shape": [
+          "T",
+          2,
+          21,
+          3
+        ],
+        "dtype": "float32"
+      },
+      "stabilized_hand_local": {
+        "shape": [
+          "T",
+          2,
+          21,
+          3
+        ],
+        "dtype": "float32"
+      },
+      "stabilized_hand_scale": {
+        "shape": [
+          "T",
+          2
+        ],
+        "dtype": "float32"
+      },
+      "stabilized_source_slot": {
+        "shape": [
+          "T",
+          2
+        ],
+        "dtype": "int8"
+      },
+      "stabilized_track_mask": {
+        "shape": [
+          "T",
+          2
+        ],
+        "dtype": "bool"
+      },
+      "stabilized_unassigned_mask": {
+        "shape": [
+          "T",
+          2
+        ],
+        "dtype": "bool"
+      },
+      "timestamps_ms": {
+        "shape": [
+          "T"
+        ],
+        "dtype": "int64"
+      },
+      "tracking_validity_masks": {
+        "shape": [
+          "T",
+          5
+        ],
+        "dtype": "bool"
+      },
+      "training_split": {
+        "shape": [],
+        "dtype": "<U5"
+      }
+    },
+    "tracking_validity_masks_columns": [
+      "0: stabilized_track0_valid (bool)",
+      "1: stabilized_track1_valid (bool)",
+      "2: stabilized_ambiguous_frame (bool)",
+      "3: stabilized_unassigned_slot0 (bool)",
+      "4: stabilized_unassigned_slot1 (bool)"
+    ],
+    "pose_landmark_indices_0_to_16": [
+      "0: nose",
+      "1: left_eye_inner",
+      "2: left_eye",
+      "3: left_eye_outer",
+      "4: right_eye_inner",
+      "5: right_eye",
+      "6: right_eye_outer",
+      "7: left_ear",
+      "8: right_ear",
+      "9: mouth_left",
+      "10: mouth_right",
+      "11: left_shoulder",
+      "12: right_shoulder",
+      "13: left_elbow",
+      "14: right_elbow",
+      "15: left_wrist",
+      "16: right_wrist"
+    ],
+    "missing_value_convention": "Masked-out coordinates (where stabilized_track_mask==False or pose_landmark_mask==False) are stored as 0.0 and source_slot=-1. Zero values must NEVER be fed as valid landmarks without masks.",
+    "fields_only_in_raw_or_normalized": {
+      "raw_npz_only": [
+        "fps",
+        "frame_width",
+        "frame_height",
+        "frame_has_hand",
+        "pose_detected",
+        "pose_landmarks (33)",
+        "pose_visibility (33)",
+        "pose_presence (33)"
+      ],
+      "normalized_npz_only": [
+        "shoulder_center",
+        "shoulder_width",
+        "hand_scale",
+        "normalization_validity_masks"
+      ]
+    }
+  },
+  "inspected_representative_examples": {
+    "stabilized_examples_across_splits": [
+      {
+        "path": "D:\\asl_med_outputs\\landmarks_full\\stabilized\\train\\AYA000137.npz",
+        "size_bytes": 169031,
+        "frames": 115,
+        "dt_ms_min": 33,
+        "dt_ms_max": 34,
+        "keys": {
+          "asset_id": {
+            "shape": [],
+            "dtype": "<U9",
+            "ndim": 0,
+            "value": "AYA000137"
+          },
+          "canonical_label": {
+            "shape": [],
+            "dtype": "<U5",
+            "ndim": 0,
+            "value": "BLOOD"
+          },
+          "frame_indices": {
+            "shape": [
+              115
+            ],
+            "dtype": "int32",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 114.0,
+            "finite": true
+          },
+          "gap_from_prev_valid_frame": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "int32",
+            "ndim": 2,
+            "min": -1.0,
+            "max": 1.0,
+            "finite": true
+          },
+          "normalized_pose_xy": {
+            "shape": [
+              115,
+              17,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.99978,
+            "max": 1.286649,
+            "finite": true
+          },
+          "normalized_pose_z": {
+            "shape": [
+              115,
+              17
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": -3.59751,
+            "max": 0.369113,
+            "finite": true
+          },
+          "orig_hand_handedness": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "": 78,
+              "Right": 115,
+              "Left": 37
+            }
+          },
+          "orig_hand_handedness_score": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.999163,
+            "finite": true
+          },
+          "orig_hand_landmarks_raw": {
+            "shape": [
+              115,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.238992,
+            "max": 1.146831,
+            "finite": true
+          },
+          "orig_hand_mask": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 152,
+            "true_ratio": 0.6609
+          },
+          "orig_normalized_hand_global": {
+            "shape": [
+              115,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.584777,
+            "max": 1.304669,
+            "finite": true
+          },
+          "orig_normalized_hand_local": {
+            "shape": [
+              115,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -2.909755,
+            "max": 2.174748,
+            "finite": true
+          },
+          "pose_landmark_mask": {
+            "shape": [
+              115,
+              17
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 1831,
+            "true_ratio": 0.9366
+          },
+          "stabilized_ambiguous_mask": {
+            "shape": [
+              115
+            ],
+            "dtype": "bool",
+            "ndim": 1,
+            "true_count": 0,
+            "true_ratio": 0.0
+          },
+          "stabilized_hand_global": {
+            "shape": [
+              115,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.584777,
+            "max": 1.304669,
+            "finite": true
+          },
+          "stabilized_hand_handedness": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "Right": 115,
+              "": 78,
+              "Left": 37
+            }
+          },
+          "stabilized_hand_handedness_score": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.999163,
+            "finite": true
+          },
+          "stabilized_hand_landmarks_raw": {
+            "shape": [
+              115,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.238992,
+            "max": 1.146831,
+            "finite": true
+          },
+          "stabilized_hand_local": {
+            "shape": [
+              115,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -2.909755,
+            "max": 2.174748,
+            "finite": true
+          },
+          "stabilized_hand_scale": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.183265,
+            "finite": true
+          },
+          "stabilized_source_slot": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "int8",
+            "ndim": 2,
+            "min": -1.0,
+            "max": 1.0,
+            "finite": true
+          },
+          "stabilized_track_mask": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 152,
+            "true_ratio": 0.6609
+          },
+          "stabilized_unassigned_mask": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 0,
+            "true_ratio": 0.0
+          },
+          "timestamps_ms": {
+            "shape": [
+              115
+            ],
+            "dtype": "int64",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 3800.0,
+            "finite": true
+          },
+          "tracking_validity_masks": {
+            "shape": [
+              115,
+              5
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 152,
+            "true_ratio": 0.2643
+          },
+          "training_split": {
+            "shape": [],
+            "dtype": "<U5",
+            "ndim": 0,
+            "value": "train"
+          }
+        },
+        "any_hand_track_ratio": 1.0,
+        "both_hand_tracks_ratio": 0.3217,
+        "pose_valid_ratio": 0.9366
+      },
+      {
+        "path": "D:\\asl_med_outputs\\landmarks_full\\stabilized\\train\\AYA000312.npz",
+        "size_bytes": 56157,
+        "frames": 54,
+        "dt_ms_min": 33,
+        "dt_ms_max": 34,
+        "keys": {
+          "asset_id": {
+            "shape": [],
+            "dtype": "<U9",
+            "ndim": 0,
+            "value": "AYA000312"
+          },
+          "canonical_label": {
+            "shape": [],
+            "dtype": "<U6",
+            "ndim": 0,
+            "value": "DOCTOR"
+          },
+          "frame_indices": {
+            "shape": [
+              54
+            ],
+            "dtype": "int32",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 53.0,
+            "finite": true
+          },
+          "gap_from_prev_valid_frame": {
+            "shape": [
+              54,
+              2
+            ],
+            "dtype": "int32",
+            "ndim": 2,
+            "min": -1.0,
+            "max": 1.0,
+            "finite": true
+          },
+          "normalized_pose_xy": {
+            "shape": [
+              54,
+              17,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.993461,
+            "max": 1.101314,
+            "finite": true
+          },
+          "normalized_pose_z": {
+            "shape": [
+              54,
+              17
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": -4.96613,
+            "max": 0.516293,
+            "finite": true
+          },
+          "orig_hand_handedness": {
+            "shape": [
+              54,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "": 62,
+              "Left": 23,
+              "Right": 23
+            }
+          },
+          "orig_hand_handedness_score": {
+            "shape": [
+              54,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.996723,
+            "finite": true
+          },
+          "orig_hand_landmarks_raw": {
+            "shape": [
+              54,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.091515,
+            "max": 0.889868,
+            "finite": true
+          },
+          "orig_hand_mask": {
+            "shape": [
+              54,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 46,
+            "true_ratio": 0.4259
+          },
+          "orig_normalized_hand_global": {
+            "shape": [
+              54,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.967413,
+            "max": 0.651393,
+            "finite": true
+          },
+          "orig_normalized_hand_local": {
+            "shape": [
+              54,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -1.733666,
+            "max": 1.222499,
+            "finite": true
+          },
+          "pose_landmark_mask": {
+            "shape": [
+              54,
+              17
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 789,
+            "true_ratio": 0.8595
+          },
+          "stabilized_ambiguous_mask": {
+            "shape": [
+              54
+            ],
+            "dtype": "bool",
+            "ndim": 1,
+            "true_count": 3,
+            "true_ratio": 0.0556
+          },
+          "stabilized_hand_global": {
+            "shape": [
+              54,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.967413,
+            "max": 0.651393,
+            "finite": true
+          },
+          "stabilized_hand_handedness": {
+            "shape": [
+              54,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "": 67,
+              "Left": 20,
+              "Right": 21
+            }
+          },
+          "stabilized_hand_handedness_score": {
+            "shape": [
+              54,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.996723,
+            "finite": true
+          },
+          "stabilized_hand_landmarks_raw": {
+            "shape": [
+              54,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.091515,
+            "max": 0.889868,
+            "finite": true
+          },
+          "stabilized_hand_local": {
+            "shape": [
+              54,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -1.608026,
+            "max": 1.222499,
+            "finite": true
+          },
+          "stabilized_hand_scale": {
+            "shape": [
+              54,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.238022,
+            "finite": true
+          },
+          "stabilized_source_slot": {
+            "shape": [
+              54,
+              2
+            ],
+            "dtype": "int8",
+            "ndim": 2,
+            "min": -1.0,
+            "max": 1.0,
+            "finite": true
+          },
+          "stabilized_track_mask": {
+            "shape": [
+              54,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 41,
+            "true_ratio": 0.3796
+          },
+          "stabilized_unassigned_mask": {
+            "shape": [
+              54,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 5,
+            "true_ratio": 0.0463
+          },
+          "timestamps_ms": {
+            "shape": [
+              54
+            ],
+            "dtype": "int64",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 1767.0,
+            "finite": true
+          },
+          "tracking_validity_masks": {
+            "shape": [
+              54,
+              5
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 49,
+            "true_ratio": 0.1815
+          },
+          "training_split": {
+            "shape": [],
+            "dtype": "<U5",
+            "ndim": 0,
+            "value": "train"
+          }
+        },
+        "any_hand_track_ratio": 0.4074,
+        "both_hand_tracks_ratio": 0.3519,
+        "pose_valid_ratio": 0.8595
+      },
+      {
+        "path": "D:\\asl_med_outputs\\landmarks_full\\stabilized\\validation\\AYA000150.npz",
+        "size_bytes": 98227,
+        "frames": 45,
+        "dt_ms_min": 33,
+        "dt_ms_max": 34,
+        "keys": {
+          "asset_id": {
+            "shape": [],
+            "dtype": "<U9",
+            "ndim": 0,
+            "value": "AYA000150"
+          },
+          "canonical_label": {
+            "shape": [],
+            "dtype": "<U5",
+            "ndim": 0,
+            "value": "BLOOD"
+          },
+          "frame_indices": {
+            "shape": [
+              45
+            ],
+            "dtype": "int32",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 44.0,
+            "finite": true
+          },
+          "gap_from_prev_valid_frame": {
+            "shape": [
+              45,
+              2
+            ],
+            "dtype": "int32",
+            "ndim": 2,
+            "min": -1.0,
+            "max": 1.0,
+            "finite": true
+          },
+          "normalized_pose_xy": {
+            "shape": [
+              45,
+              17,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.946617,
+            "max": 1.283753,
+            "finite": true
+          },
+          "normalized_pose_z": {
+            "shape": [
+              45,
+              17
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": -3.687656,
+            "max": 0.164302,
+            "finite": true
+          },
+          "orig_hand_handedness": {
+            "shape": [
+              45,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "Left": 45,
+              "Right": 45
+            }
+          },
+          "orig_hand_handedness_score": {
+            "shape": [
+              45,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.866643,
+            "max": 0.995682,
+            "finite": true
+          },
+          "orig_hand_landmarks_raw": {
+            "shape": [
+              45,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.031431,
+            "max": 0.794765,
+            "finite": true
+          },
+          "orig_hand_mask": {
+            "shape": [
+              45,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 90,
+            "true_ratio": 1.0
+          },
+          "orig_normalized_hand_global": {
+            "shape": [
+              45,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.555677,
+            "max": 1.25062,
+            "finite": true
+          },
+          "orig_normalized_hand_local": {
+            "shape": [
+              45,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -1.919635,
+            "max": 1.939123,
+            "finite": true
+          },
+          "pose_landmark_mask": {
+            "shape": [
+              45,
+              17
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 765,
+            "true_ratio": 1.0
+          },
+          "stabilized_ambiguous_mask": {
+            "shape": [
+              45
+            ],
+            "dtype": "bool",
+            "ndim": 1,
+            "true_count": 0,
+            "true_ratio": 0.0
+          },
+          "stabilized_hand_global": {
+            "shape": [
+              45,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.555677,
+            "max": 1.25062,
+            "finite": true
+          },
+          "stabilized_hand_handedness": {
+            "shape": [
+              45,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "Left": 45,
+              "Right": 45
+            }
+          },
+          "stabilized_hand_handedness_score": {
+            "shape": [
+              45,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.866643,
+            "max": 0.995682,
+            "finite": true
+          },
+          "stabilized_hand_landmarks_raw": {
+            "shape": [
+              45,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.031431,
+            "max": 0.794765,
+            "finite": true
+          },
+          "stabilized_hand_local": {
+            "shape": [
+              45,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -1.919635,
+            "max": 1.939123,
+            "finite": true
+          },
+          "stabilized_hand_scale": {
+            "shape": [
+              45,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.068192,
+            "max": 0.102621,
+            "finite": true
+          },
+          "stabilized_source_slot": {
+            "shape": [
+              45,
+              2
+            ],
+            "dtype": "int8",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 1.0,
+            "finite": true
+          },
+          "stabilized_track_mask": {
+            "shape": [
+              45,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 90,
+            "true_ratio": 1.0
+          },
+          "stabilized_unassigned_mask": {
+            "shape": [
+              45,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 0,
+            "true_ratio": 0.0
+          },
+          "timestamps_ms": {
+            "shape": [
+              45
+            ],
+            "dtype": "int64",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 1468.0,
+            "finite": true
+          },
+          "tracking_validity_masks": {
+            "shape": [
+              45,
+              5
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 90,
+            "true_ratio": 0.4
+          },
+          "training_split": {
+            "shape": [],
+            "dtype": "<U10",
+            "ndim": 0,
+            "value": "validation"
+          }
+        },
+        "any_hand_track_ratio": 1.0,
+        "both_hand_tracks_ratio": 1.0,
+        "pose_valid_ratio": 1.0
+      },
+      {
+        "path": "D:\\asl_med_outputs\\landmarks_full\\stabilized\\validation\\AYA000341.npz",
+        "size_bytes": 134823,
+        "frames": 182,
+        "dt_ms_min": 33,
+        "dt_ms_max": 34,
+        "keys": {
+          "asset_id": {
+            "shape": [],
+            "dtype": "<U9",
+            "ndim": 0,
+            "value": "AYA000341"
+          },
+          "canonical_label": {
+            "shape": [],
+            "dtype": "<U6",
+            "ndim": 0,
+            "value": "DOCTOR"
+          },
+          "frame_indices": {
+            "shape": [
+              182
+            ],
+            "dtype": "int32",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 181.0,
+            "finite": true
+          },
+          "gap_from_prev_valid_frame": {
+            "shape": [
+              182,
+              2
+            ],
+            "dtype": "int32",
+            "ndim": 2,
+            "min": -1.0,
+            "max": 1.0,
+            "finite": true
+          },
+          "normalized_pose_xy": {
+            "shape": [
+              182,
+              17,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -1.061512,
+            "max": 1.156935,
+            "finite": true
+          },
+          "normalized_pose_z": {
+            "shape": [
+              182,
+              17
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": -4.18097,
+            "max": 0.460193,
+            "finite": true
+          },
+          "orig_hand_handedness": {
+            "shape": [
+              182,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "": 259,
+              "Left": 83,
+              "Right": 22
+            }
+          },
+          "orig_hand_handedness_score": {
+            "shape": [
+              182,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.994467,
+            "finite": true
+          },
+          "orig_hand_landmarks_raw": {
+            "shape": [
+              182,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.134757,
+            "max": 1.119664,
+            "finite": true
+          },
+          "orig_hand_mask": {
+            "shape": [
+              182,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 105,
+            "true_ratio": 0.2885
+          },
+          "orig_normalized_hand_global": {
+            "shape": [
+              182,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.463436,
+            "max": 0.807686,
+            "finite": true
+          },
+          "orig_normalized_hand_local": {
+            "shape": [
+              182,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -1.206267,
+            "max": 2.241896,
+            "finite": true
+          },
+          "pose_landmark_mask": {
+            "shape": [
+              182,
+              17
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 2588,
+            "true_ratio": 0.8365
+          },
+          "stabilized_ambiguous_mask": {
+            "shape": [
+              182
+            ],
+            "dtype": "bool",
+            "ndim": 1,
+            "true_count": 0,
+            "true_ratio": 0.0
+          },
+          "stabilized_hand_global": {
+            "shape": [
+              182,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.463436,
+            "max": 0.807686,
+            "finite": true
+          },
+          "stabilized_hand_handedness": {
+            "shape": [
+              182,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "": 259,
+              "Left": 83,
+              "Right": 22
+            }
+          },
+          "stabilized_hand_handedness_score": {
+            "shape": [
+              182,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.994467,
+            "finite": true
+          },
+          "stabilized_hand_landmarks_raw": {
+            "shape": [
+              182,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.134757,
+            "max": 1.119664,
+            "finite": true
+          },
+          "stabilized_hand_local": {
+            "shape": [
+              182,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -1.206267,
+            "max": 2.241896,
+            "finite": true
+          },
+          "stabilized_hand_scale": {
+            "shape": [
+              182,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.198868,
+            "finite": true
+          },
+          "stabilized_source_slot": {
+            "shape": [
+              182,
+              2
+            ],
+            "dtype": "int8",
+            "ndim": 2,
+            "min": -1.0,
+            "max": 1.0,
+            "finite": true
+          },
+          "stabilized_track_mask": {
+            "shape": [
+              182,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 105,
+            "true_ratio": 0.2885
+          },
+          "stabilized_unassigned_mask": {
+            "shape": [
+              182,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 0,
+            "true_ratio": 0.0
+          },
+          "timestamps_ms": {
+            "shape": [
+              182
+            ],
+            "dtype": "int64",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 6034.0,
+            "finite": true
+          },
+          "tracking_validity_masks": {
+            "shape": [
+              182,
+              5
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 105,
+            "true_ratio": 0.1154
+          },
+          "training_split": {
+            "shape": [],
+            "dtype": "<U10",
+            "ndim": 0,
+            "value": "validation"
+          }
+        },
+        "any_hand_track_ratio": 0.4615,
+        "both_hand_tracks_ratio": 0.1154,
+        "pose_valid_ratio": 0.8365
+      },
+      {
+        "path": "D:\\asl_med_outputs\\landmarks_full\\stabilized\\test\\AYA000113.npz",
+        "size_bytes": 96451,
+        "frames": 44,
+        "dt_ms_min": 33,
+        "dt_ms_max": 34,
+        "keys": {
+          "asset_id": {
+            "shape": [],
+            "dtype": "<U9",
+            "ndim": 0,
+            "value": "AYA000113"
+          },
+          "canonical_label": {
+            "shape": [],
+            "dtype": "<U8",
+            "ndim": 0,
+            "value": "HEADACHE"
+          },
+          "frame_indices": {
+            "shape": [
+              44
+            ],
+            "dtype": "int32",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 43.0,
+            "finite": true
+          },
+          "gap_from_prev_valid_frame": {
+            "shape": [
+              44,
+              2
+            ],
+            "dtype": "int32",
+            "ndim": 2,
+            "min": -1.0,
+            "max": 1.0,
+            "finite": true
+          },
+          "normalized_pose_xy": {
+            "shape": [
+              44,
+              17,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -1.205921,
+            "max": 1.040448,
+            "finite": true
+          },
+          "normalized_pose_z": {
+            "shape": [
+              44,
+              17
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": -4.443871,
+            "max": 0.089453,
+            "finite": true
+          },
+          "orig_hand_handedness": {
+            "shape": [
+              44,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "Left": 44,
+              "Right": 44
+            }
+          },
+          "orig_hand_handedness_score": {
+            "shape": [
+              44,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.955853,
+            "max": 0.999505,
+            "finite": true
+          },
+          "orig_hand_landmarks_raw": {
+            "shape": [
+              44,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.024746,
+            "max": 0.601294,
+            "finite": true
+          },
+          "orig_hand_mask": {
+            "shape": [
+              44,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 88,
+            "true_ratio": 1.0
+          },
+          "orig_normalized_hand_global": {
+            "shape": [
+              44,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.747393,
+            "max": 0.528772,
+            "finite": true
+          },
+          "orig_normalized_hand_local": {
+            "shape": [
+              44,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -1.293076,
+            "max": 1.196208,
+            "finite": true
+          },
+          "pose_landmark_mask": {
+            "shape": [
+              44,
+              17
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 748,
+            "true_ratio": 1.0
+          },
+          "stabilized_ambiguous_mask": {
+            "shape": [
+              44
+            ],
+            "dtype": "bool",
+            "ndim": 1,
+            "true_count": 0,
+            "true_ratio": 0.0
+          },
+          "stabilized_hand_global": {
+            "shape": [
+              44,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.747393,
+            "max": 0.528772,
+            "finite": true
+          },
+          "stabilized_hand_handedness": {
+            "shape": [
+              44,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "Left": 44,
+              "Right": 44
+            }
+          },
+          "stabilized_hand_handedness_score": {
+            "shape": [
+              44,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.955853,
+            "max": 0.999505,
+            "finite": true
+          },
+          "stabilized_hand_landmarks_raw": {
+            "shape": [
+              44,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.024746,
+            "max": 0.601294,
+            "finite": true
+          },
+          "stabilized_hand_local": {
+            "shape": [
+              44,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -1.293076,
+            "max": 1.196208,
+            "finite": true
+          },
+          "stabilized_hand_scale": {
+            "shape": [
+              44,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.079954,
+            "max": 0.108581,
+            "finite": true
+          },
+          "stabilized_source_slot": {
+            "shape": [
+              44,
+              2
+            ],
+            "dtype": "int8",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 1.0,
+            "finite": true
+          },
+          "stabilized_track_mask": {
+            "shape": [
+              44,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 88,
+            "true_ratio": 1.0
+          },
+          "stabilized_unassigned_mask": {
+            "shape": [
+              44,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 0,
+            "true_ratio": 0.0
+          },
+          "timestamps_ms": {
+            "shape": [
+              44
+            ],
+            "dtype": "int64",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 1435.0,
+            "finite": true
+          },
+          "tracking_validity_masks": {
+            "shape": [
+              44,
+              5
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 88,
+            "true_ratio": 0.4
+          },
+          "training_split": {
+            "shape": [],
+            "dtype": "<U4",
+            "ndim": 0,
+            "value": "test"
+          }
+        },
+        "any_hand_track_ratio": 1.0,
+        "both_hand_tracks_ratio": 1.0,
+        "pose_valid_ratio": 1.0
+      },
+      {
+        "path": "D:\\asl_med_outputs\\landmarks_full\\stabilized\\test\\AYA000261.npz",
+        "size_bytes": 53813,
+        "frames": 77,
+        "dt_ms_min": 32,
+        "dt_ms_max": 33,
+        "keys": {
+          "asset_id": {
+            "shape": [],
+            "dtype": "<U9",
+            "ndim": 0,
+            "value": "AYA000261"
+          },
+          "canonical_label": {
+            "shape": [],
+            "dtype": "<U5",
+            "ndim": 0,
+            "value": "COUGH"
+          },
+          "frame_indices": {
+            "shape": [
+              77
+            ],
+            "dtype": "int32",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 76.0,
+            "finite": true
+          },
+          "gap_from_prev_valid_frame": {
+            "shape": [
+              77,
+              2
+            ],
+            "dtype": "int32",
+            "ndim": 2,
+            "min": -1.0,
+            "max": 2.0,
+            "finite": true
+          },
+          "normalized_pose_xy": {
+            "shape": [
+              77,
+              17,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -1.105022,
+            "max": 1.412827,
+            "finite": true
+          },
+          "normalized_pose_z": {
+            "shape": [
+              77,
+              17
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": -4.309839,
+            "max": 0.612588,
+            "finite": true
+          },
+          "orig_hand_handedness": {
+            "shape": [
+              77,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "": 118,
+              "Left": 36
+            }
+          },
+          "orig_hand_handedness_score": {
+            "shape": [
+              77,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.999493,
+            "finite": true
+          },
+          "orig_hand_landmarks_raw": {
+            "shape": [
+              77,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.024232,
+            "max": 0.975527,
+            "finite": true
+          },
+          "orig_hand_mask": {
+            "shape": [
+              77,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 36,
+            "true_ratio": 0.2338
+          },
+          "orig_normalized_hand_global": {
+            "shape": [
+              77,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.445369,
+            "max": 1.422019,
+            "finite": true
+          },
+          "orig_normalized_hand_local": {
+            "shape": [
+              77,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -1.583455,
+            "max": 1.464635,
+            "finite": true
+          },
+          "pose_landmark_mask": {
+            "shape": [
+              77,
+              17
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 1170,
+            "true_ratio": 0.8938
+          },
+          "stabilized_ambiguous_mask": {
+            "shape": [
+              77
+            ],
+            "dtype": "bool",
+            "ndim": 1,
+            "true_count": 0,
+            "true_ratio": 0.0
+          },
+          "stabilized_hand_global": {
+            "shape": [
+              77,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.445369,
+            "max": 1.422019,
+            "finite": true
+          },
+          "stabilized_hand_handedness": {
+            "shape": [
+              77,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "": 118,
+              "Left": 36
+            }
+          },
+          "stabilized_hand_handedness_score": {
+            "shape": [
+              77,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.999493,
+            "finite": true
+          },
+          "stabilized_hand_landmarks_raw": {
+            "shape": [
+              77,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.024232,
+            "max": 0.975527,
+            "finite": true
+          },
+          "stabilized_hand_local": {
+            "shape": [
+              77,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -1.583455,
+            "max": 1.464635,
+            "finite": true
+          },
+          "stabilized_hand_scale": {
+            "shape": [
+              77,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.089633,
+            "finite": true
+          },
+          "stabilized_source_slot": {
+            "shape": [
+              77,
+              2
+            ],
+            "dtype": "int8",
+            "ndim": 2,
+            "min": -1.0,
+            "max": 0.0,
+            "finite": true
+          },
+          "stabilized_track_mask": {
+            "shape": [
+              77,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 36,
+            "true_ratio": 0.2338
+          },
+          "stabilized_unassigned_mask": {
+            "shape": [
+              77,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 0,
+            "true_ratio": 0.0
+          },
+          "timestamps_ms": {
+            "shape": [
+              77
+            ],
+            "dtype": "int64",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 2503.0,
+            "finite": true
+          },
+          "tracking_validity_masks": {
+            "shape": [
+              77,
+              5
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 36,
+            "true_ratio": 0.0935
+          },
+          "training_split": {
+            "shape": [],
+            "dtype": "<U4",
+            "ndim": 0,
+            "value": "test"
+          }
+        },
+        "any_hand_track_ratio": 0.4675,
+        "both_hand_tracks_ratio": 0.0,
+        "pose_valid_ratio": 0.8938
+      }
+    ],
+    "reference_raw_and_normalized_for_first_example": {
+      "raw_example": {
+        "path": "D:\\asl_med_outputs\\landmarks_full\\raw\\train\\AYA000137.npz",
+        "size_bytes": 106979,
+        "frames": 115,
+        "dt_ms_min": 33,
+        "dt_ms_max": 34,
+        "keys": {
+          "asset_id": {
+            "shape": [],
+            "dtype": "<U9",
+            "ndim": 0,
+            "value": "AYA000137"
+          },
+          "canonical_label": {
+            "shape": [],
+            "dtype": "<U5",
+            "ndim": 0,
+            "value": "BLOOD"
+          },
+          "fps": {
+            "shape": [],
+            "dtype": "float32",
+            "ndim": 0,
+            "value": "30.002609252929688"
+          },
+          "frame_has_hand": {
+            "shape": [
+              115
+            ],
+            "dtype": "bool",
+            "ndim": 1,
+            "true_count": 115,
+            "true_ratio": 1.0
+          },
+          "frame_height": {
+            "shape": [],
+            "dtype": "int32",
+            "ndim": 0,
+            "value": "480"
+          },
+          "frame_indices": {
+            "shape": [
+              115
+            ],
+            "dtype": "int32",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 114.0,
+            "finite": true
+          },
+          "frame_width": {
+            "shape": [],
+            "dtype": "int32",
+            "ndim": 0,
+            "value": "640"
+          },
+          "hand_handedness": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "": 78,
+              "Right": 115,
+              "Left": 37
+            }
+          },
+          "hand_handedness_score": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.999163,
+            "finite": true
+          },
+          "hand_landmarks": {
+            "shape": [
+              115,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.238992,
+            "max": 1.146831,
+            "finite": true
+          },
+          "hand_mask": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 152,
+            "true_ratio": 0.6609
+          },
+          "pose_detected": {
+            "shape": [
+              115
+            ],
+            "dtype": "bool",
+            "ndim": 1,
+            "true_count": 115,
+            "true_ratio": 1.0
+          },
+          "pose_landmark_mask": {
+            "shape": [
+              115,
+              33
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 2324,
+            "true_ratio": 0.6124
+          },
+          "pose_landmarks": {
+            "shape": [
+              115,
+              33,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -1.753085,
+            "max": 2.600127,
+            "finite": true
+          },
+          "pose_presence": {
+            "shape": [
+              115,
+              33
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 3.7e-05,
+            "max": 0.999972,
+            "finite": true
+          },
+          "pose_visibility": {
+            "shape": [
+              115,
+              33
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.006857,
+            "max": 0.999964,
+            "finite": true
+          },
+          "timestamps_ms": {
+            "shape": [
+              115
+            ],
+            "dtype": "int64",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 3800.0,
+            "finite": true
+          },
+          "training_split": {
+            "shape": [],
+            "dtype": "<U5",
+            "ndim": 0,
+            "value": "train"
+          }
+        },
+        "pose_valid_ratio": 0.6124
+      },
+      "normalized_example": {
+        "path": "D:\\asl_med_outputs\\landmarks_full\\normalized\\train\\AYA000137.npz",
+        "size_bytes": 109022,
+        "frames": 115,
+        "dt_ms_min": 33,
+        "dt_ms_max": 34,
+        "keys": {
+          "asset_id": {
+            "shape": [],
+            "dtype": "<U9",
+            "ndim": 0,
+            "value": "AYA000137"
+          },
+          "canonical_label": {
+            "shape": [],
+            "dtype": "<U5",
+            "ndim": 0,
+            "value": "BLOOD"
+          },
+          "frame_indices": {
+            "shape": [
+              115
+            ],
+            "dtype": "int32",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 114.0,
+            "finite": true
+          },
+          "hand_handedness": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "<U5",
+            "ndim": 2,
+            "unique_counts": {
+              "": 78,
+              "Right": 115,
+              "Left": 37
+            }
+          },
+          "hand_handedness_score": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.999163,
+            "finite": true
+          },
+          "hand_landmarks_raw": {
+            "shape": [
+              115,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -0.238992,
+            "max": 1.146831,
+            "finite": true
+          },
+          "hand_mask": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 152,
+            "true_ratio": 0.6609
+          },
+          "hand_scale": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.0,
+            "max": 0.183265,
+            "finite": true
+          },
+          "normalization_validity_masks": {
+            "shape": [
+              115,
+              5
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 419,
+            "true_ratio": 0.7287
+          },
+          "normalized_hand_global": {
+            "shape": [
+              115,
+              2,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.584777,
+            "max": 1.304669,
+            "finite": true
+          },
+          "normalized_hand_local": {
+            "shape": [
+              115,
+              2,
+              21,
+              3
+            ],
+            "dtype": "float32",
+            "ndim": 4,
+            "min": -2.909755,
+            "max": 2.174748,
+            "finite": true
+          },
+          "normalized_pose_xy": {
+            "shape": [
+              115,
+              17,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 3,
+            "min": -0.99978,
+            "max": 1.286649,
+            "finite": true
+          },
+          "normalized_pose_z": {
+            "shape": [
+              115,
+              17
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": -3.59751,
+            "max": 0.369113,
+            "finite": true
+          },
+          "pose_landmark_mask": {
+            "shape": [
+              115,
+              17
+            ],
+            "dtype": "bool",
+            "ndim": 2,
+            "true_count": 1831,
+            "true_ratio": 0.9366
+          },
+          "pose_presence": {
+            "shape": [
+              115,
+              17
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.053115,
+            "max": 0.999972,
+            "finite": true
+          },
+          "pose_visibility": {
+            "shape": [
+              115,
+              17
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.223416,
+            "max": 0.999964,
+            "finite": true
+          },
+          "shoulder_center": {
+            "shape": [
+              115,
+              2
+            ],
+            "dtype": "float32",
+            "ndim": 2,
+            "min": 0.483083,
+            "max": 0.582303,
+            "finite": true
+          },
+          "shoulder_width": {
+            "shape": [
+              115
+            ],
+            "dtype": "float32",
+            "ndim": 1,
+            "min": 0.3448,
+            "max": 0.396613,
+            "finite": true
+          },
+          "timestamps_ms": {
+            "shape": [
+              115
+            ],
+            "dtype": "int64",
+            "ndim": 1,
+            "min": 0.0,
+            "max": 3800.0,
+            "finite": true
+          },
+          "training_split": {
+            "shape": [],
+            "dtype": "<U5",
+            "ndim": 0,
+            "value": "train"
+          }
+        },
+        "pose_valid_ratio": 0.9366
+      }
+    }
+  },
+  "ten_class_subset_audit": {
+    "target_classes": [
+      "BLOOD",
+      "COUGH",
+      "DIZZY",
+      "DOCTOR",
+      "HEADACHE",
+      "HOSPITAL",
+      "MEDICINE",
+      "NURSE",
+      "PAIN",
+      "SICK"
+    ],
+    "total_clips": 482,
+    "split_totals": {
+      "train": 340,
+      "validation": 71,
+      "test": 71
+    },
+    "counts_per_class_and_split": {
+      "BLOOD": {
+        "train": 26,
+        "validation": 6,
+        "test": 6
+      },
+      "COUGH": {
+        "train": 25,
+        "validation": 6,
+        "test": 6
+      },
+      "DIZZY": {
+        "train": 25,
+        "validation": 5,
+        "test": 5
+      },
+      "DOCTOR": {
+        "train": 62,
+        "validation": 13,
+        "test": 13
+      },
+      "HEADACHE": {
+        "train": 31,
+        "validation": 6,
+        "test": 6
+      },
+      "HOSPITAL": {
+        "train": 58,
+        "validation": 13,
+        "test": 13
+      },
+      "MEDICINE": {
+        "train": 30,
+        "validation": 6,
+        "test": 6
+      },
+      "NURSE": {
+        "train": 26,
+        "validation": 5,
+        "test": 5
+      },
+      "PAIN": {
+        "train": 26,
+        "validation": 5,
+        "test": 5
+      },
+      "SICK": {
+        "train": 31,
+        "validation": 6,
+        "test": 6
+      }
+    },
+    "class_totals": {
+      "BLOOD": 38,
+      "COUGH": 37,
+      "DIZZY": 35,
+      "DOCTOR": 88,
+      "HEADACHE": 43,
+      "HOSPITAL": 84,
+      "MEDICINE": 42,
+      "NURSE": 36,
+      "PAIN": 36,
+      "SICK": 43
+    },
+    "imbalance_ratio_max_to_min_train": 2.48,
+    "sequence_length_frames_by_split": {
+      "train": {
+        "count": 340,
+        "min": 25,
+        "p10": 48.0,
+        "p50": 73.0,
+        "mean": 79.54,
+        "p90": 115.0,
+        "p95": 141.0,
+        "max": 232
+      },
+      "validation": {
+        "count": 71,
+        "min": 27,
+        "p10": 47.0,
+        "p50": 74.0,
+        "mean": 80.87,
+        "p90": 121.0,
+        "p95": 133.5,
+        "max": 182
+      },
+      "test": {
+        "count": 71,
+        "min": 31,
+        "p10": 48.0,
+        "p50": 79.0,
+        "mean": 81.94,
+        "p90": 116.0,
+        "p95": 135.5,
+        "max": 178
+      }
+    },
+    "sequence_length_frames_all_10_classes": {
+      "count": 482,
+      "min": 25,
+      "p10": 48.0,
+      "p50": 74.0,
+      "mean": 80.09,
+      "p90": 115.9,
+      "p95": 141.0,
+      "max": 232
+    },
+    "sequence_length_frames_by_class": {
+      "BLOOD": {
+        "count": 38,
+        "min": 45,
+        "p10": 53.1,
+        "p50": 73.5,
+        "mean": 77.05,
+        "p90": 107.3,
+        "p95": 120.15,
+        "max": 141
+      },
+      "COUGH": {
+        "count": 37,
+        "min": 32,
+        "p10": 49.4,
+        "p50": 71.0,
+        "mean": 77.97,
+        "p90": 107.8,
+        "p95": 159.6,
+        "max": 194
+      },
+      "DIZZY": {
+        "count": 35,
+        "min": 25,
+        "p10": 50.8,
+        "p50": 70.0,
+        "mean": 77.14,
+        "p90": 101.2,
+        "p95": 144.8,
+        "max": 197
+      },
+      "DOCTOR": {
+        "count": 88,
+        "min": 38,
+        "p10": 48.0,
+        "p50": 79.0,
+        "mean": 85.31,
+        "p90": 125.3,
+        "p95": 162.95,
+        "max": 186
+      },
+      "HEADACHE": {
+        "count": 43,
+        "min": 34,
+        "p10": 49.6,
+        "p50": 72.0,
+        "mean": 79.86,
+        "p90": 102.2,
+        "p95": 125.0,
+        "max": 209
+      },
+      "HOSPITAL": {
+        "count": 84,
+        "min": 27,
+        "p10": 46.0,
+        "p50": 71.5,
+        "mean": 75.44,
+        "p90": 108.7,
+        "p95": 123.55,
+        "max": 157
+      },
+      "MEDICINE": {
+        "count": 42,
+        "min": 36,
+        "p10": 49.2,
+        "p50": 75.5,
+        "mean": 80.71,
+        "p90": 111.9,
+        "p95": 117.9,
+        "max": 170
+      },
+      "NURSE": {
+        "count": 36,
+        "min": 30,
+        "p10": 54.5,
+        "p50": 80.0,
+        "mean": 90.03,
+        "p90": 132.5,
+        "p95": 171.0,
+        "max": 232
+      },
+      "PAIN": {
+        "count": 36,
+        "min": 45,
+        "p10": 49.5,
+        "p50": 75.0,
+        "mean": 81.67,
+        "p90": 110.0,
+        "p95": 133.5,
+        "max": 224
+      },
+      "SICK": {
+        "count": 43,
+        "min": 29,
+        "p10": 47.0,
+        "p50": 73.0,
+        "mean": 75.37,
+        "p90": 107.8,
+        "p95": 138.1,
+        "max": 158
+      }
+    },
+    "fps_distribution": {
+      "count": 482,
+      "min": 14.992,
+      "p10": 25.0,
+      "p50": 29.995,
+      "mean": 29.441,
+      "p90": 30.3513,
+      "max": 60.0
+    },
+    "resolutions": {
+      "640x480": 446,
+      "320x240": 8,
+      "288x192": 11,
+      "854x480": 5,
+      "512x384": 1,
+      "1920x1080": 1,
+      "640x360": 1,
+      "736x414": 2,
+      "1280x720": 7
+    },
+    "quality_and_detection_coverage": {
+      "any_stabilized_hand_track_ratio": {
+        "count": 482,
+        "min": 0.1667,
+        "p10": 0.3236,
+        "p50": 0.4556,
+        "mean": 0.4858,
+        "p90": 0.6755,
+        "max": 1.0
+      },
+      "both_stabilized_hand_tracks_ratio": {
+        "count": 482,
+        "min": 0.0,
+        "p10": 0.0,
+        "p50": 0.2727,
+        "mean": 0.2473,
+        "p90": 0.4844,
+        "max": 1.0
+      },
+      "upper_pose_landmark_valid_ratio": {
+        "count": 482,
+        "min": 0.7647,
+        "p10": 0.7953,
+        "p50": 0.8349,
+        "mean": 0.8583,
+        "p90": 0.9566,
+        "max": 1.0
+      },
+      "pose_elbows_valid_ratio": {
+        "count": 482,
+        "min": 0.0,
+        "p10": 0.0,
+        "p50": 0.2374,
+        "mean": 0.3902,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "shoulder_normalization_valid_ratio": {
+        "count": 482,
+        "min": 0.9783,
+        "p10": 1.0,
+        "p50": 1.0,
+        "mean": 0.9992,
+        "p90": 1.0,
+        "max": 1.0
+      },
+      "ambiguous_frame_ratio": {
+        "count": 482,
+        "min": 0.0,
+        "p10": 0.0,
+        "p50": 0.0,
+        "mean": 0.0124,
+        "p90": 0.0428,
+        "max": 0.1646
+      },
+      "unassigned_frame_ratio": {
+        "count": 482,
+        "min": 0.0,
+        "p10": 0.0,
+        "p50": 0.0,
+        "mean": 0.0128,
+        "p90": 0.0434,
+        "max": 0.1646
+      },
+      "zero_hand_track_clips_count": 0,
+      "zero_hand_track_clips": [],
+      "low_hand_track_clips_under_15pct_count": 0,
+      "low_hand_track_clips_under_15pct": [],
+      "shoulder_partially_invalid_clips_count": 32,
+      "shoulder_partially_invalid_clips": [
+        {
+          "asset_id": "AYA000272",
+          "split": "train",
+          "label": "DOCTOR",
+          "shoulder_valid_ratio": 0.9903,
+          "frames": 103
+        },
+        {
+          "asset_id": "AYA000284",
+          "split": "train",
+          "label": "DOCTOR",
+          "shoulder_valid_ratio": 0.9829,
+          "frames": 117
+        },
+        {
+          "asset_id": "AYA000336",
+          "split": "train",
+          "label": "DOCTOR",
+          "shoulder_valid_ratio": 0.9841,
+          "frames": 63
+        },
+        {
+          "asset_id": "AYA000107",
+          "split": "train",
+          "label": "HEADACHE",
+          "shoulder_valid_ratio": 0.988,
+          "frames": 83
+        },
+        {
+          "asset_id": "AYA000354",
+          "split": "train",
+          "label": "HOSPITAL",
+          "shoulder_valid_ratio": 0.9863,
+          "frames": 73
+        },
+        {
+          "asset_id": "AYA000375",
+          "split": "train",
+          "label": "HOSPITAL",
+          "shoulder_valid_ratio": 0.9848,
+          "frames": 132
+        },
+        {
+          "asset_id": "AYA000424",
+          "split": "train",
+          "label": "HOSPITAL",
+          "shoulder_valid_ratio": 0.9863,
+          "frames": 73
+        },
+        {
+          "asset_id": "AYA000065",
+          "split": "train",
+          "label": "MEDICINE",
+          "shoulder_valid_ratio": 0.9815,
+          "frames": 54
+        },
+        {
+          "asset_id": "AYA000070",
+          "split": "train",
+          "label": "MEDICINE",
+          "shoulder_valid_ratio": 0.9882,
+          "frames": 85
+        },
+        {
+          "asset_id": "AYA000074",
+          "split": "train",
+          "label": "MEDICINE",
+          "shoulder_valid_ratio": 0.9915,
+          "frames": 118
+        },
+        {
+          "asset_id": "AYA000171",
+          "split": "train",
+          "label": "NURSE",
+          "shoulder_valid_ratio": 0.9873,
+          "frames": 158
+        },
+        {
+          "asset_id": "AYA000185",
+          "split": "train",
+          "label": "NURSE",
+          "shoulder_valid_ratio": 0.9896,
+          "frames": 96
+        },
+        {
+          "asset_id": "AYA000186",
+          "split": "train",
+          "label": "NURSE",
+          "shoulder_valid_ratio": 0.9889,
+          "frames": 90
+        },
+        {
+          "asset_id": "AYA000029",
+          "split": "train",
+          "label": "PAIN",
+          "shoulder_valid_ratio": 0.9867,
+          "frames": 150
+        },
+        {
+          "asset_id": "AYA000032",
+          "split": "train",
+          "label": "PAIN",
+          "shoulder_valid_ratio": 0.988,
+          "frames": 83
+        },
+        {
+          "asset_id": "AYA000199",
+          "split": "train",
+          "label": "SICK",
+          "shoulder_valid_ratio": 0.9882,
+          "frames": 85
+        },
+        {
+          "asset_id": "AYA000205",
+          "split": "train",
+          "label": "SICK",
+          "shoulder_valid_ratio": 0.9783,
+          "frames": 92
+        },
+        {
+          "asset_id": "AYA000151",
+          "split": "validation",
+          "label": "BLOOD",
+          "shoulder_valid_ratio": 0.9891,
+          "frames": 92
+        },
+        {
+          "asset_id": "AYA000281",
+          "split": "validation",
+          "label": "DOCTOR",
+          "shoulder_valid_ratio": 0.9903,
+          "frames": 103
+        },
+        {
+          "asset_id": "AYA000073",
+          "split": "validation",
+          "label": "MEDICINE",
+          "shoulder_valid_ratio": 0.9917,
+          "frames": 121
+        },
+        {
+          "asset_id": "AYA000034",
+          "split": "validation",
+          "label": "PAIN",
+          "shoulder_valid_ratio": 0.9888,
+          "frames": 89
+        },
+        {
+          "asset_id": "AYA000202",
+          "split": "validation",
+          "label": "SICK",
+          "shoulder_valid_ratio": 0.9908,
+          "frames": 109
+        },
+        {
+          "asset_id": "AYA000144",
+          "split": "test",
+          "label": "BLOOD",
+          "shoulder_valid_ratio": 0.9829,
+          "frames": 117
+        },
+        {
+          "asset_id": "AYA000149",
+          "split": "test",
+          "label": "BLOOD",
+          "shoulder_valid_ratio": 0.9904,
+          "frames": 104
+        },
+        {
+          "asset_id": "AYA000259",
+          "split": "test",
+          "label": "COUGH",
+          "shoulder_valid_ratio": 0.9878,
+          "frames": 82
+        },
+        {
+          "asset_id": "AYA000261",
+          "split": "test",
+          "label": "COUGH",
+          "shoulder_valid_ratio": 0.987,
+          "frames": 77
+        },
+        {
+          "asset_id": "AYA000444",
+          "split": "test",
+          "label": "DIZZY",
+          "shoulder_valid_ratio": 0.9882,
+          "frames": 170
+        },
+        {
+          "asset_id": "AYA000459",
+          "split": "test",
+          "label": "DIZZY",
+          "shoulder_valid_ratio": 0.9899,
+          "frames": 99
+        },
+        {
+          "asset_id": "AYA000275",
+          "split": "test",
+          "label": "DOCTOR",
+          "shoulder_valid_ratio": 0.9882,
+          "frames": 85
+        },
+        {
+          "asset_id": "AYA000344",
+          "split": "test",
+          "label": "DOCTOR",
+          "shoulder_valid_ratio": 0.9907,
+          "frames": 108
+        },
+        {
+          "asset_id": "AYA000111",
+          "split": "test",
+          "label": "HEADACHE",
+          "shoulder_valid_ratio": 0.9892,
+          "frames": 93
+        },
+        {
+          "asset_id": "AYA000347",
+          "split": "test",
+          "label": "HOSPITAL",
+          "shoulder_valid_ratio": 0.9873,
+          "frames": 79
+        }
+      ]
+    }
+  },
+  "integrity_and_leakage_audit": {
+    "manifest_and_npz_inconsistencies_count": 0,
+    "manifest_and_npz_inconsistencies": [],
+    "masked_nonzero_violations_count": 0,
+    "masked_nonzero_violations": [],
+    "ten_class_sources_by_split": {
+      "train": {
+        "akasheroor_asl": 329,
+        "WLASL_medical_candidates": 11
+      },
+      "validation": {
+        "akasheroor_asl": 65,
+        "WLASL_medical_candidates": 6
+      },
+      "test": {
+        "akasheroor_asl": 64,
+        "WLASL_medical_candidates": 7
+      }
+    },
+    "ten_class_cross_split_overlap": {
+      "group_id": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "source_video_key": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "sha256": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "known_signer_group": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      }
+    },
+    "ten_class_unknown_signer_clips_by_split": {
+      "train": 329,
+      "validation": 65,
+      "test": 64
+    },
+    "ten_class_unknown_signer_ratio": 0.9502,
+    "leakage_risk_assessment": "Zero cross-split asset, SHA-256, group_id, source_video_key, or known WLASL signer_group overlap. However, akasheroor_asl clips lack signer_id metadata (unknown signer), so signer-independent generalization across akasheroor_asl clips cannot be verified."
+  },
+  "pytorch_dataset_recommendations": [
+    "Filter strictly to the 10 target classes (482 clips: 340 train / 71 validation / 71 test) with deterministic sorted label_to_idx saved alongside checkpoints.",
+    "Load stabilized NPZs from D:\\asl_med_outputs\\landmarks_full\\stabilized\\<split>\\<asset_id>.npz directly (fit easily in RAM or lazy-load per item with num_workers=0 on Windows).",
+    "Construct explicit per-frame feature tensors + binary validity masks without treating masked 0.0 coordinates as observed data: (a) stabilized_hand_local (T, 2, 21, 3) masked by stabilized_track_mask (T, 2); (b) stabilized_hand_global (T, 2, 2) masked by stabilized_track_mask (T, 2); (c) upper-body pose normalized_pose_xy (T, 17, 2) & normalized_pose_z (T, 17) masked by effective_pose_mask = pose_landmark_mask & (pose_landmark_mask[:, [11]] & pose_landmark_mask[:, [12]]) (critical for the 32 clips where 1-2% of frames lack both valid shoulders, causing normalized_pose_xy/z to be zeroed); (d) explicit validity/quality mask indicators (stabilized_track_mask, effective_pose_mask, stabilized_ambiguous_mask) and optional first-order velocities computed ONLY where consecutive frames are valid (mask[t] & mask[t-1]) and dt_ms > 0.",
+    "Handle variable clip lengths (25 to 232 frames across the 10 classes, median 74) using dynamic batch padding in a custom collate_fn returning (features, feature_mask, attention_pad_mask, lengths, labels, metadata) instead of uniform 16-frame subsampling that drops fast transitions.",
+    "Address class imbalance (train max/min ratio 2.48: DOCTOR 62 vs COUGH/DIZZY 25) using class-weighted CrossEntropyLoss or balanced metrics (macro-F1, per-class recall, confusion matrix), without blind oversampling.",
+    "Preserve ambiguity/missingness awareness: evaluate model accuracy stratified by hand detection ratio and inspect clips with low hand tracks or shoulder-invalid frames rather than silently discarding them from test evaluation."
+  ]
+}

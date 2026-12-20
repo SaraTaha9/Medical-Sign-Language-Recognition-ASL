@@ -1,0 +1,114 @@
+{
+  "staging_metadata": {
+    "timestamp_utc": "2026-12-15T20:21:04Z",
+    "operation": "non-destructive copy + SHA-256 verification",
+    "destination_workspace": "<PROJECT>",
+    "overall_success": true,
+    "total_copied_files": 1143,
+    "total_copied_bytes": 329143471,
+    "total_copied_mb": 329.143,
+    "total_errors": 0
+  },
+  "sections": [
+    {
+      "section": "dataset_Aya_ASL",
+      "source_root": "<HOME>\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL",
+      "destination_root": "<PROJECT>\\data\\dataset_Aya_ASL",
+      "source_file_count": 582,
+      "destination_file_count": 582,
+      "source_total_bytes": 287633410,
+      "destination_total_bytes": 287633410,
+      "size_matches": 582,
+      "sha256_matches": 582,
+      "sha256_mismatches": 0,
+      "sources_verified_unchanged": 582,
+      "all_verified": true,
+      "errors": []
+    },
+    {
+      "section": "landmarks_full_stabilized",
+      "source_root": "D:\\asl_med_outputs\\landmarks_full",
+      "destination_root": "<PROJECT>\\outputs\\landmarks_full",
+      "source_file_count": 551,
+      "destination_file_count": 551,
+      "source_total_bytes": 41098620,
+      "destination_total_bytes": 41098620,
+      "size_matches": 551,
+      "sha256_matches": 551,
+      "sha256_mismatches": 0,
+      "sources_verified_unchanged": 551,
+      "all_verified": true,
+      "errors": []
+    },
+    {
+      "section": "video_baseline",
+      "source_root": "<HOME>\\Documents\\Codex\\2026-11-16\\tra\\outputs\\dataset_Aya_ASL\\results\\video_baseline",
+      "destination_root": "<PROJECT>\\outputs\\experiments\\video_baseline",
+      "source_file_count": 10,
+      "destination_file_count": 10,
+      "source_total_bytes": 411441,
+      "destination_total_bytes": 411441,
+      "size_matches": 10,
+      "sha256_matches": 10,
+      "sha256_mismatches": 0,
+      "sources_verified_unchanged": 10,
+      "all_verified": true,
+      "errors": []
+    }
+  ],
+  "required_presence_and_exclusion_checks": {
+    "videos_count_equals_552": true,
+    "videos_count": 552,
+    "annotations_count_equals_10": true,
+    "annotations_count": 10,
+    "pose_landmarker_lite_task_present": true,
+    "licenses_count_equals_2": true,
+    "licenses_count": 2,
+    "dataset_scripts_count": 13,
+    "stabilized_npz_count_equals_549": true,
+    "stabilized_npz_count": 549,
+    "processing_manifest_csv_present": true,
+    "processing_summary_json_present": true,
+    "best_model_pt_present": true,
+    "baseline_files_count": 10,
+    "excluded_directories_absent": true,
+    "excluded_directory_flags": {
+      "preprocessed_copied": false,
+      "preprocessed_pose_copied": false,
+      "results_copied": false,
+      "landmarks_raw_copied": false,
+      "landmarks_normalized_copied": false
+    },
+    "original_sources_intact_pre_vs_post": true
+  },
+  "source_integrity_snapshots": {
+    "pre_copy": {
+      "dataset_Aya_ASL_full": {
+        "files": 1607,
+        "bytes": 433576304
+      },
+      "landmarks_full_full": {
+        "files": 1649,
+        "bytes": 106165882
+      },
+      "video_baseline": {
+        "files": 10,
+        "bytes": 411441
+      }
+    },
+    "post_copy": {
+      "dataset_Aya_ASL_full": {
+        "files": 1607,
+        "bytes": 433576304
+      },
+      "landmarks_full_full": {
+        "files": 1649,
+        "bytes": 106165882
+      },
+      "video_baseline": {
+        "files": 10,
+        "bytes": 411441
+      }
+    }
+  }
+}

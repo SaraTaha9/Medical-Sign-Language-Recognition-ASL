@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL Medical Translator</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logoMark" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#D42633"/>
+  <g fill="#fff"><rect x="21" y="15" width="6" height="22" rx="3"/><rect x="28" y="11" width="6" height="26" rx="3"/><rect x="35" y="13" width="6" height="24" rx="3"/><rect x="42" y="18" width="6" height="20" rx="3"/>
+  <rect x="21" y="28" width="27" height="21" rx="9"/><rect x="13" y="29" width="6" height="17" rx="3" transform="rotate(-32 16 42)"/></g>
+  <circle cx="47" cy="47" r="10" fill="#82CEF9" stroke="#D42633" stroke-width="2"/>
+  <rect x="45.5" y="41" width="3" height="12" rx="1" fill="#D42633"/><rect x="41" y="45.5" width="12" height="3" rx="1" fill="#D42633"/>
+</symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></symbol>
+<symbol id="i-avatar" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-2.5A5.5 5.5 0 0 1 10.5 13h3a5.5 5.5 0 0 1 5.5 5.5V21"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M11.5 7v6M8.5 10h6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.2" r=".6"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></symbol>
+<symbol id="f-fr" viewBox="0 0 30 20"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ED2939"/></symbol>
+<symbol id="f-ma" viewBox="0 0 30 20"><rect width="30" height="20" fill="#C1272D"/><path d="M15 5.2 17.2 12 11.4 7.8h7.2L12.8 12z" fill="none" stroke="#006233" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+<symbol id="f-us" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g fill="#B22234"><rect width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.3" width="30" height="1.54"/><rect y="15.4" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="13" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.5" cy="2.3" r=".6"/><circle cx="6.5" cy="2.3" r=".6"/><circle cx="10.5" cy="2.3" r=".6"/><circle cx="4.5" cy="5.4" r=".6"/><circle cx="8.5" cy="5.4" r=".6"/><circle cx="2.5" cy="8.5" r=".6"/><circle cx="6.5" cy="8.5" r=".6"/><circle cx="10.5" cy="8.5" r=".6"/></g></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M10 8l-4 4 4 4M6 12h10"/></symbol>
+</svg>
+
+<!-- ============================== ÉTAPE OBLIGATOIRE : CONNEXION + PATIENT ============================== -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="brand gate-brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logoMark"/></svg>
+      <div><h1>ASL Medical Translator</h1><p class="by">By Aya Adrif &amp; Sara Taha</p></div>
+      <div class="langflags notr" role="group" aria-label="Langue / Language / اللغة">
+        <button type="button" class="langBtn" data-lang="fr" title="Français" lang="fr"><svg aria-hidden="true"><use href="#f-fr"/></svg><span>FR</span></button>
+        <button type="button" class="langBtn" data-lang="ar" title="العربية" lang="ar"><svg aria-hidden="true"><use href="#f-ma"/></svg><span>ع</span></button>
+        <button type="button" class="langBtn" data-lang="en" title="English" lang="en"><svg aria-hidden="true"><use href="#f-us"/></svg><span>EN</span></button>
+      </div>
+    </div>
+    <ol class="steps"><li id="stLogin" class="on">1. Connexion du médecin</li><li id="stPatient">2. Patient et motif</li></ol>
+
+    <!-- étape 1 : connexion -->
+    <section id="stepLogin">
+      <form id="loginForm" autocomplete="on">
+        <h2>Connexion du médecin</h2>
+        <label class="field">Identifiant <input id="logUser" autocomplete="username" required></label>
+        <label class="field">Mot de passe <input type="password" id="logPass" autocomplete="current-password" required></label>
+        <div class="row"><button class="primary" type="submit">Se connecter</button><span class="form-err" id="logErr"></span></div>
+        <p class="hint">Pas encore de compte ? <button type="button" class="linkish" id="toRegister">Créer un compte médecin</button></p>
+      </form>
+      <form id="regForm" hidden autocomplete="off">
+        <h2>Créer un compte médecin</h2>
+        <label class="field">Nom complet * <input id="regName" placeholder="Ex. : Dr Yasmine Benali" required></label>
+        <label class="field">Spécialité <input id="regSpec" placeholder="Ex. : médecine générale"></label>
+        <label class="field">Identifiant * <input id="regUser" placeholder="3 à 40 caractères : lettres, chiffres, . _ -" autocomplete="username" required></label>
+        <label class="field">Mot de passe * <input type="password" id="regPass" placeholder="8 caractères minimum" autocomplete="new-password" required></label>
+        <label class="field">Confirmer le mot de passe * <input type="password" id="regPass2" autocomplete="new-password" required></label>
+        <div class="row"><button class="primary" type="submit">Créer le compte</button><span class="form-err" id="regErr"></span></div>
+        <p class="hint"><button type="button" class="linkish" id="toLogin">← J'ai déjà un compte</button></p>
+      </form>
+      <p class="hint">Les comptes, dossiers patients et historiques restent sur cet ordinateur. Mots de passe stockés hachés (scrypt).</p>
+    </section>
+
+    <!-- étape 2 : patient -->
+    <section id="stepPatient" hidden>
+      <div class="gate-head"><h2>Patient de la consultation</h2><span class="hint" id="gateDoctor"></span></div>
+      <div class="seg wide-seg" role="tablist">
+        <label><input type="radio" name="ptmode" value="existing" checked> Patient existant</label>
+        <label><input type="radio" name="ptmode" value="new"> Nouveau patient</label>
+      </div>
+      <div id="ptExisting">
+        <input type="search" id="ptSearch" placeholder="Rechercher par nom, prénom ou n° de dossier…">
+        <ul class="ptlist" id="ptList"></ul>
+      </div>
+      <form id="ptForm" hidden autocomplete="off">
+        <div class="grid2">
+          <label class="field">Nom * <input id="ptLast" required></label>
+          <label class="field">Prénom * <input id="ptFirst" required></label>
+          <label class="field">Date de naissance * <input type="date" id="ptDob" required></label>
+          <label class="field">Sexe <select id="ptSex"><option value="">—</option><option>Femme</option><option>Homme</option><option>Autre</option></select></label>
+          <label class="field">Téléphone * <input id="ptPhone" inputmode="tel" placeholder="Ex. : +212 6 12 34 56 78" required></label>
+          <div class="field">N° de dossier <span class="autonum">Attribué automatiquement à l'enregistrement</span></div>
+        </div>
+        <label class="field">Allergies connues <input id="ptAllergies" placeholder="Ex. : pénicilline"></label>
+        <label class="field">Antécédents / traitements en cours <textarea id="ptHistory" rows="2"></textarea></label>
+      </form>
+      <div class="chosen" id="ptChosen" hidden></div>
+      <label class="field">Motif de la consultation * <textarea id="ptReason" rows="2" placeholder="Ex. : maux de tête depuis 3 jours"></textarea></label>
+      <div class="row"><button class="primary" id="btnStart">Commencer la consultation</button><span class="form-err" id="ptErr"></span>
+        <button class="linkish push" id="btnGateLogout">Se déconnecter</button></div>
+    </section>
+  </div>
+</div>
+
+<div class="app" id="appRoot" hidden>
+<!-- ============================== BARRE LATÉRALE ============================== -->
+<aside class="side" aria-label="Navigation principale">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logoMark"/></svg>
+    <div><h1>ASL Medical Translator</h1><p class="by">By Aya Adrif &amp; Sara Taha</p></div>
+  </div>
+  <nav class="nav">
+    <a href="#dashboard" data-page="dashboard"><svg class="ic" aria-hidden="true"><use href="#i-dash"/></svg><span>Tableau de bord</span></a>
+    <a href="#translate" data-page="translate"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg><span>Traduction en direct</span></a>
+    <a href="#vocab" data-page="vocab"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Vocabulaire médical</span></a>
+    <a href="#history" data-page="history"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Historique des traductions</span></a>
+    <a href="#settings" data-page="settings"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span>Paramètres</span></a>
+    <a href="#help" data-page="help"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Aide et à propos</span></a>
+  </nav>
+  <div class="side-foot">
+    <div id="modelChip" class="chip">Modèle : chargement…</div>
+    <div class="who-am-i" id="profileBox"></div>
+  </div>
+</aside>
+
+<div class="main">
+<div class="topbar">
+  <div class="top-start">
+    <div class="langflags notr" role="group" aria-label="Langue / Language / اللغة">
+      <button type="button" class="langBtn" data-lang="fr" title="Français" lang="fr"><svg aria-hidden="true"><use href="#f-fr"/></svg><span>FR</span></button>
+      <button type="button" class="langBtn" data-lang="ar" title="العربية" lang="ar"><svg aria-hidden="true"><use href="#f-ma"/></svg><span>ع</span></button>
+      <button type="button" class="langBtn" data-lang="en" title="English" lang="en"><svg aria-hidden="true"><use href="#f-us"/></svg><span>EN</span></button>
+    </div>
+    <div class="consult-info" id="consultBar"></div>
+  </div>
+  <div class="top-actions">
+    <button class="primary" id="btnChangePatient"><svg class="bi" aria-hidden="true"><use href="#i-plus"/></svg>Nouvelle consultation</button>
+    <button id="btnLogoutSide"><svg class="bi" aria-hidden="true"><use href="#i-out"/></svg>Déconnexion</button>
+  </div>
+</div>
+<div class="banner" role="note">⚠ Prototype académique : ne remplace pas un interprète qualifié ni un dispositif médical certifié.</div>
+
+<!-- ============================== 1. DASHBOARD ============================== -->
+<section class="page" id="page-dashboard" aria-labelledby="hDash">
+  <div class="page-head"><h2 id="hDash">Tableau de bord</h2></div>
+  <section class="card consult-card">
+    <div class="cc-head"><h3>Consultation en cours</h3><a class="btn-link" href="#history">Voir l'historique du patient</a></div>
+    <div id="dashSession"></div>
+  </section>
+  <div class="modecards">
+    <a class="modecard" href="#asl"><svg class="mc-ic" aria-hidden="true"><use href="#i-cam"/></svg><b>ASL → Texte / Voix</b><span>Le patient signe face à la caméra ; le signe est reconnu, traduit en anglais et lu à voix haute.</span></a>
+    <a class="modecard alt" href="#avatar"><svg class="mc-ic" aria-hidden="true"><use href="#i-avatar"/></svg><b>Texte / Voix → ASL</b><span>Le soignant écrit ou dicte une phrase ; l'avatar 3D la signe au patient.</span></a>
+  </div>
+  <section class="card status-strip">
+    <details id="healthBox">
+      <summary><span class="strip-title">État du système</span><span class="health-dots" id="healthDots"></span><span class="strip-more">Détails</span></summary>
+      <ul class="health" id="health"></ul>
+      <button id="btnCheck" class="small-btn">Vérifier caméra et micro</button>
+    </details>
+  </section>
+</section>
+
+<!-- ============================== 2. TRADUCTION EN CONSULTATION (les deux sens) ============================== -->
+<section class="page" id="page-translate" aria-label="Traduction en direct" hidden>
+<div class="duo">
+  <section class="panel" id="panelPatient">
+    <div class="panel-head">
+      <h2 id="hPatient">ASL → Texte / Voix <span class="sub">patient → soignant</span></h2>
+      <div class="seg" role="radiogroup" aria-label="Mode de capture">
+        <label title="Signes isolés enchaînés, segmentés automatiquement"><input type="radio" name="capmode" value="stream" checked> Continu</label>
+        <label title="Un signe isolé, enregistré manuellement"><input type="radio" name="capmode" value="record"> Enregistrement</label>
+        <label id="spellLbl"><input type="radio" name="capmode" value="spell" id="capSpell"> Épeler</label>
+      </div>
+    </div>
+    <div class="split">
+      <div class="col-media">
+        <div class="cam-wrap">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="cam-state" id="camState">Caméra arrêtée</div>
+          <div class="rec-dot" id="recDot" hidden></div>
+          <div class="detect" aria-label="Éléments détectés"><span id="dFace">Visage</span><span id="dLeft">Main G</span><span id="dRight">Main D</span><span id="dPose">Épaules</span></div>
+        </div>
+        <div class="advice" id="camAdvice" aria-live="polite" hidden></div>
+        <div class="row">
+          <button id="btnCam" class="primary">Démarrer la caméra</button>
+          <button id="btnRecord" disabled>● Enregistrer un signe</button>
+          <button id="btnFlush" disabled title="Clore le signe en cours">Fin du signe</button>
+        </div>
+        <p class="hint" id="capHint">Continu : signez face caméra, mains et épaules visibles. Le signe est reconnu quand vos mains redescendent ou s'immobilisent.</p>
+      </div>
+      <div class="col-text">
+        <div class="recstate"><span class="pill-state" id="recState">Prêt</span><span class="hint" id="confLine"></span></div>
+        <div class="result" id="lastSign" aria-live="polite">
+          <div class="big" id="signBig">—</div>
+          <div class="bars" id="topBars"></div>
+        </div>
+        <div class="uncertain-note" id="uncertainNote" hidden>⚠ Signe incertain : il n'a pas été ajouté. Cliquez sur la bonne proposition pour corriger, ou répétez le signe. Confirmez toujours avec le patient.</div>
+        <h3>Phrase en cours</h3>
+        <div class="chips" id="glossChips" aria-live="polite"></div>
+        <div class="row">
+          <button id="btnUndo">Retirer le dernier</button>
+          <button id="btnClear">Effacer</button>
+          <button id="btnSpeak" class="primary">Traduire et lire</button>
+        </div>
+        <h3>Traduction</h3>
+        <div class="english" id="englishOut" aria-live="polite"><span class="hint">La traduction anglaise apparaîtra ici.</span></div>
+        <div class="row"><button id="btnRepeat" disabled>🔊 Répéter à voix haute</button></div>
+        <div class="readings" id="aiReadings"></div>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="panelDoctor">
+    <div class="panel-head"><h2 id="hDoctor">Texte / Voix → ASL <span class="sub">soignant → patient</span></h2>
+      <span class="pill-state" id="animState">Avatar prêt</span></div>
+    <div class="split avatar-split">
+      <div class="col-media">
+        <div class="avatar-wrap">
+          <canvas id="avatar" width="640" height="560" aria-label="Avatar signeur"></canvas>
+          <div class="avatar-caption" id="avatarCaption">Avatar : en attente d'une phrase</div>
+        </div>
+        <div class="row player">
+          <button id="btnPrev" title="Signe précédent">⏮</button>
+          <button id="btnPlay" class="primary" title="Lecture / pause">▶ Lire</button>
+          <button id="btnStop" title="Arrêter et revenir au début">■ Stop</button>
+          <button id="btnReplay" title="Rejouer depuis le début">↻ Replay</button>
+          <button id="btnNext" title="Signe suivant">⏭</button>
+          <label>Vitesse <input type="range" id="speed" min="0.25" max="1.5" step="0.05" value="0.75"><span id="speedVal">0.75×</span></label>
+          <label><input type="checkbox" id="loop"> Boucle</label>
+          <label>Vue <input type="range" id="yaw" min="-60" max="60" step="1" value="-15"></label>
+        </div>
+        <details class="prov"><summary>Provenance des animations</summary><div id="avatarModelInfo" class="hint">Avatar : rendu squelette 3D (aucun modèle VRM dans webapp/static/vendor/avatar.vrm)</div><div id="provList"></div></details>
+      </div>
+      <div class="col-text">
+        <textarea id="enText" rows="3" placeholder="Ex. : Where does it hurt? Do you have a headache since yesterday?"></textarea>
+        <div class="row">
+          <button id="btnMic" title="Dictée (Chrome/Edge)">🎤 Dicter</button>
+          <button id="btnTranslate" class="primary">Traduire en ASL</button>
+          <span class="hint" id="micState"></span>
+        </div>
+        <h3>Texte original</h3>
+        <div class="original" id="origText"><span class="hint">—</span></div>
+        <h3>Signes ASL générés</h3>
+        <div class="glossline" id="glossLine"></div>
+        <div class="warn" id="enWarn"></div>
+        <div class="aibox" id="aiEn"></div>
+        <details class="tokens"><summary>Analyse mot par mot</summary><table id="tokTable"></table></details>
+        <h3>Phrases fréquentes</h3>
+        <div class="phrase-row" id="quickDoctor"></div>
+      </div>
+    </div>
+  </section>
+</div>
+</section>
+
+<!-- ============================== 4. VOCABULAIRE MÉDICAL ============================== -->
+<section class="page" id="page-vocab" aria-labelledby="hVocab" hidden>
+  <div class="page-head"><h2 id="hVocab">Vocabulaire médical</h2>
+    <input type="search" id="vocabSearch" placeholder="Rechercher un signe…"></div>
+  <p class="hint legend"><span class="pill anim">animé + reconnu</span> l'avatar sait le signer et la caméra le reconnaît ·
+    <span class="pill animonly">animé</span> avatar seulement · <span class="pill">reconnu</span> caméra seulement ·
+    <span class="pill missing">hors vocabulaire</span> pas de signe dans les données : épelé ou reformulé (IA). Cliquer sur un signe animé pour le voir.</p>
+  <div class="cards two" id="vocabCats"></div>
+  <section class="card wide"><h3>Phrases médicales préconfigurées</h3>
+    <p class="hint">« Signer » : l'avatar traduit la phrase pour le patient. « Lire » : la phrase est affichée et lue à voix haute pour le soignant.</p>
+    <div class="phrases" id="phraseList"></div></section>
+  <section class="card wide"><h3>Tout le vocabulaire des modèles</h3><div class="vocab" id="vocabList"></div></section>
+</section>
+
+<!-- ============================== 5. HISTORIQUE ============================== -->
+<section class="page" id="page-history" aria-labelledby="hHist" hidden>
+  <div class="page-head"><h2 id="hHist">Historique des traductions</h2>
+    <div class="row small">
+      <select id="sessionSel" aria-label="Session"></select>
+      <button id="btnNewSession">Nouvelle consultation</button>
+      <button id="btnExport">Exporter (JSON)</button>
+      <button id="btnDelSession" class="danger">Supprimer la session</button>
+    </div></div>
+  <div class="lock" id="histLock" hidden>
+    <p>🔒 L'historique est protégé par un code (Paramètres → Confidentialité).</p>
+    <div class="row"><input type="password" id="pinIn" inputmode="numeric" placeholder="Code" autocomplete="off"><button id="btnUnlock" class="primary">Déverrouiller</button><span class="hint" id="pinMsg"></span></div>
+  </div>
+  <div id="histBody">
+    <table class="htable"><thead><tr><th>Date et heure</th><th>Sens</th><th>Message original</th><th>Traduction</th><th></th></tr></thead>
+      <tbody id="history"></tbody></table>
+    <p class="hint" id="histEmpty">Aucune traduction dans cette session.</p>
+    <p class="hint" id="retentionNote"></p>
+  </div>
+</section>
+
+<!-- ============================== 6. PARAMÈTRES ============================== -->
+<section class="page" id="page-settings" aria-labelledby="hSet" hidden>
+  <div class="page-head"><h2 id="hSet">Paramètres</h2></div>
+  <div class="page-bar">
+    <p>Consultation en cours : <code id="sessionId"></code></p>
+    <div class="row tight"><button id="btnNewSession3">Terminer et changer de patient</button><button id="btnLogout" class="danger">Se déconnecter</button></div>
+    <p class="hint">La consultation est clôturée et son historique reste rattaché au dossier du patient. La déconnexion arrête la caméra et revient à l'écran de connexion (jeton de session expiré après 12 h).</p>
+  </div>
+  <div class="cards two">
+    <section class="card"><h3>Compte médecin</h3><div id="accountBox"></div>
+      <h3>Patient de la consultation</h3><div id="patientBox"></div></section>
+    <section class="card"><h3>Langues</h3>
+      <label class="field">Langue de l'interface <select class="langSel"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select></label>
+      <p class="hint">Les signes restent en ASL quelle que soit la langue choisie. La traduction produite, la voix et la dictée restent en anglais américain (en-US), langue sur laquelle les modèles ont été entraînés.</p></section>
+    <section class="card"><h3>Caméra</h3>
+      <label class="field">Caméra utilisée <select id="camSel"><option value="">Caméra par défaut</option></select></label>
+      <p class="hint" id="camSelHint">Les noms des caméras s'affichent après une première autorisation (Tableau de bord → Vérifier).</p></section>
+    <section class="card"><h3>Microphone</h3>
+      <div id="micList" class="hint"></div>
+      <div class="row"><button id="btnMicTest">Tester le micro</button><div class="meter"><div id="micLevel"></div></div></div>
+      <p class="hint">La dictée (Chrome / Edge) utilise le micro par défaut du système : le changer dans les paramètres son de Windows.</p></section>
+    <section class="card"><h3>Synthèse vocale</h3>
+      <label class="field">Voix <select id="voiceSel"></select></label>
+      <label class="field">Débit <input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="1"></label>
+      <label class="field">Volume <input type="range" id="volume" min="0" max="1" step="0.05" value="1"></label>
+      <button id="btnVoiceTest">Tester la voix</button></section>
+    <section class="card"><h3>Avatar</h3>
+      <label class="field">Vitesse par défaut <input type="range" id="speedDefault" min="0.25" max="1.5" step="0.05" value="0.75"><span id="speedDefaultVal">0.75×</span></label>
+      <label class="check"><input type="checkbox" id="loopDefault"> Rejouer en boucle par défaut</label></section>
+    <section class="card"><h3>Affichage</h3>
+      <label class="field">Taille du texte <select id="textSize"><option value="1">Normale</option><option value="1.12">Grande</option><option value="1.25">Très grande</option></select></label>
+      <label class="check"><input type="checkbox" id="contrast"> Contraste élevé</label></section>
+    <section class="card"><h3>Confidentialité</h3>
+      <label class="field">Conservation de l'historique <select id="retention"><option value="0">Jusqu'à suppression manuelle</option><option value="1">1 jour</option><option value="7">7 jours</option><option value="30">30 jours</option></select></label>
+      <label class="field">Code de verrouillage de l'historique <span class="row tight"><input type="password" id="pinSet" inputmode="numeric" placeholder="4 chiffres ou plus" autocomplete="new-password"><button id="btnPinSave">Définir</button><button id="btnPinClear">Retirer</button></span></label>
+      <p class="hint" id="pinState"></p>
+      <button id="btnPurgeAll" class="danger">Supprimer l'historique de toutes mes consultations</button>
+      <p class="hint">Chaque médecin ne voit que ses patients et ses consultations. Tout est stocké uniquement sur cet ordinateur (dossier outputs/, jamais envoyé sur GitHub). Avec l'IA Claude activée, les glosses et phrases traduites sont envoyées à Anthropic.</p></section>
+  </div>
+</section>
+
+<!-- ============================== 7. AIDE & À PROPOS ============================== -->
+<section class="page" id="page-help" aria-labelledby="hHelp" hidden>
+  <div class="page-head"><h2 id="hHelp">Aide et à propos</h2></div>
+  <div class="cards two">
+    <section class="card"><h3>Présentation</h3>
+      <p>ASL Medical Translator aide un patient qui signe en ASL et un soignant anglophone à se comprendre pendant une consultation. Deux modes :
+        <b>ASL → Texte / Voix</b> (patient → soignant) et <b>Texte / Voix → ASL</b> (soignant → patient). Chaque traduction est conservée dans l'historique de la consultation.</p></section>
+    <section class="card"><h3>Bien se placer devant la caméra</h3>
+      <ul class="limits">
+        <li>Cadrez du haut de la tête jusqu'à la taille : visage, épaules et les deux mains visibles.</li>
+        <li>Lumière de face, pas de fenêtre derrière vous ; fond uni si possible.</li>
+        <li>Asseyez-vous à environ 1 m de la caméra ; les voyants Visage / Main G / Main D / Épaules passent au vert.</li>
+        <li>Entre deux signes, redescendez les mains ou marquez une courte pause.</li>
+      </ul></section>
+    <section class="card"><h3>Guide : ASL → Texte / Voix</h3>
+      <ol class="limits">
+        <li>Démarrez la caméra. Choisissez <b>Continu</b> (signes enchaînés), <b>Enregistrement</b> (un signe) ou <b>Épeler</b> (nom, médicament, lettre par lettre).</li>
+        <li>Chaque signe reconnu s'ajoute à la phrase, avec son score de confiance. Un signe incertain n'est pas ajouté : cliquez sur la bonne proposition ou répétez-le.</li>
+        <li>« Traduire et lire » produit la phrase anglaise et la lit à voix haute ; « Répéter » la relit.</li>
+      </ol></section>
+    <section class="card"><h3>Guide : Texte / Voix → ASL</h3>
+      <ol class="limits">
+        <li>Écrivez la phrase en anglais ou cliquez sur « Dicter » (Chrome / Edge).</li>
+        <li>« Traduire en ASL » affiche les signes générés et l'avatar les joue. Play, Pause, Stop et Replay contrôlent l'animation.</li>
+        <li>Les mots sans signe disponible sont signalés en rouge : épelez-les, montrez-les ou écrivez-les.</li>
+      </ol></section>
+    <section class="card"><h3>Ce que fait le système, niveau par niveau</h3>
+      <ul class="limits">
+        <li><b>Signes isolés</b> : un réseau TCN classe chaque signe parmi 259 à partir des points du corps (MediaPipe Holistic).</li>
+        <li><b>Séquences de signes</b> : le flux continu est découpé aux pauses des mains, puis chaque segment est reconnu ; la suite de glosses est convertie en anglais par règles, ou par Claude qui choisit l'interprétation la plus plausible parmi les candidats réellement reconnus.</li>
+        <li><b>Génération de phrases ASL</b> : la phrase anglaise est réordonnée en glosses ASL (règles ou Claude), puis l'avatar enchaîne les enregistrements réels de chaque signe. Pas de grammaire ASL complète (espace de signation, expressions faciales grammaticales).</li>
+      </ul></section>
+    <section class="card"><h3>Limites</h3>
+      <ul class="limits">
+        <li>Vocabulaire limité : <span id="vocabStats">…</span>. Les termes absents sont listés dans Vocabulaire médical.</li>
+        <li>L'avatar rejoue les mains, les doigts, les bras, le haut du corps et les mouvements du visage enregistrés (bouche, clignements, sourcils, sourire) ; la grammaire faciale de l'ASL n'est pas modélisée en tant que telle, et l'avatar n'épelle pas encore.</li>
+        <li>Pronoms (pointage), nombres et doses : à montrer ou à écrire.</li>
+        <li>Outil d'aide à la communication : toute information médicale importante doit être confirmée avec le patient.</li>
+      </ul></section>
+    <section class="card"><h3>Épellation (fingerspelling)</h3><div id="aboutSpell"></div></section>
+    <section class="card"><h3>IA Claude</h3>
+      <label class="toggle" id="aiChip" title="Traduction probabiliste par Claude (API Anthropic) : les glosses et phrases sont envoyées à Anthropic"><input type="checkbox" id="aiOn"> Utiliser l'IA Claude pour traduire</label>
+      <div id="aboutAi"></div></section>
+    <section class="card"><h3>Technologies utilisées</h3>
+      <ul class="limits">
+        <li>MediaPipe Holistic : points du visage, des mains et du corps.</li>
+        <li>PyTorch : TCN de reconnaissance (entraîné sur GPU Kaggle, données Google ISLR + signes médicaux) et modèle CTC d'épellation (Google ASL Fingerspelling).</li>
+        <li>Three.js : avatar 3D animé à partir des enregistrements de vrais signeurs.</li>
+        <li>Web Speech API : synthèse vocale et dictée dans le navigateur.</li>
+        <li>Claude (API Anthropic) : traduction probabiliste, en option.</li>
+        <li>Python / Starlette : serveur local ; aucune donnée n'est envoyée ailleurs sans l'IA.</li>
+      </ul></section>
+  </div>
+  <section class="card full"><h3>Reconnaissance des signes</h3><div id="aboutModel"></div></section>
+</section>
+</div>
+</div>
+
+<script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.js","three/addons/":"/static/vendor/three/addons/"}}</script>
+<script src="/static/i18n.js"></script>
+<script src="/static/avatar.js"></script>
+<script src="/static/app.js"></script>
+<script type="module" src="/static/avatar_vrm.js"></script>
+<script type="module" src="/static/avatar_human.js"></script>
+</body>
+</html>

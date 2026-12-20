@@ -1,0 +1,12 @@
+{
+  "BLOOD": "data/dataset_Aya_ASL/videos/AYA000116.mp4",
+  "COUGH": "data/dataset_Aya_ASL/videos/AYA000227.mp4",
+  "DIZZY": "data/dataset_Aya_ASL/videos/AYA000427.mp4",
+  "DOCTOR": "data/dataset_Aya_ASL/videos/AYA000263.mp4",
+  "HEADACHE": "data/dataset_Aya_ASL/videos/AYA000076.mp4",
+  "HOSPITAL": "data/dataset_Aya_ASL/videos/AYA000348.mp4",
+  "MEDICINE": "data/dataset_Aya_ASL/videos/AYA000037.mp4",
+  "NURSE": "data/dataset_Aya_ASL/videos/AYA000152.mp4",
+  "PAIN": "data/dataset_Aya_ASL/videos/AYA000001.mp4",
+  "SICK": "data/dataset_Aya_ASL/videos/AYA000188.mp4"
+}
