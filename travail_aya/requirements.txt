@@ -1,0 +1,5 @@
+# Python 3.11 — mêmes versions que le projet d'origine
+torch==2.15.0
+numpy==1.26.4
+mediapipe==0.10.21
+protobuf==4.25.9

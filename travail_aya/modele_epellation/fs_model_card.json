@@ -1,0 +1,189 @@
+{
+ "task": "ASL fingerspelling (CTC, caractères)",
+ "data": "Kaggle asl-fingerspelling (train.csv + supplemental)",
+ "split": "par signeur ~88/6/6 %",
+ "sizes": {
+  "train": 92892,
+  "val": 3690,
+  "test": 3520
+ },
+ "params": 6999612,
+ "config": {
+  "d": 256,
+  "n_blocks": 7,
+  "n_classes": 59,
+  "feat_dim": 131,
+  "max_len": 320
+ },
+ "best_epoch": 39,
+ "epochs_run": 46,
+ "metrics": {
+  "val_greedy": {
+   "score": 0.6252034725990233,
+   "cer": 0.3747965274009767,
+   "n": 3690,
+   "examples": [
+    {
+     "ref": "65634/tennessee%20river",
+     "hyp": "65634/tennesse%20river"
+    },
+    {
+     "ref": "7648 denio",
+     "hyp": "7648 denio"
+    },
+    {
+     "ref": "23-tillbehor/",
+     "hyp": "bubeh"
+    },
+    {
+     "ref": "videoencontexto.com/",
+     "hyp": "videoenconlxto.scom"
+    },
+    {
+     "ref": "+49-81-95228",
+     "hyp": "+49-81-95228"
+    },
+    {
+     "ref": "7575 onawa drive",
+     "hyp": "7575 onawa drive"
+    },
+    {
+     "ref": "712197 jony dan lane",
+     "hyp": "712197 jony dan lane"
+    },
+    {
+     "ref": "526-311-5075",
+     "hyp": "217"
+    },
+    {
+     "ref": "weupskillafrica.com/",
+     "hyp": "faff"
+    },
+    {
+     "ref": "http://m.xeefeechip.com",
+     "hyp": "http://mim.teechip.com"
+    },
+    {
+     "ref": "920 rosehall lane",
+     "hyp": "920 rosehall l lane"
+    },
+    {
+     "ref": "9918 fox meadow trail",
+     "hyp": "maxe fox jum dew trail"
+    }
+   ]
+  },
+  "test_greedy": {
+   "score": 0.7239821171962318,
+   "cer": 0.27601788280376816,
+   "n": 3520,
+   "examples": [
+    {
+     "ref": "3 creekhouse",
+     "hyp": "3 creek house"
+    },
+    {
+     "ref": "www.horseillustrated.com/",
+     "hyp": "www.horseilustrated.com/"
+    },
+    {
+     "ref": "6738 co 5670",
+     "hyp": "738/ 5670"
+    },
+    {
+     "ref": "9700 suffolk hollow",
+     "hyp": "9700 lk hollow"
+    },
+    {
+     "ref": "676-890-7607",
+     "hyp": "676-890-7607"
+    },
+    {
+     "ref": "1786 south faust road",
+     "hyp": "9 fausro oad"
+    },
+    {
+     "ref": "+39-60-3975-56",
+     "hyp": "+39-60-3975"
+    },
+    {
+     "ref": "627-626-9159",
+     "hyp": "627-626-9159"
+    },
+    {
+     "ref": "+421-39-00-633-24-844",
+     "hyp": "+42-39-00-633-24-844"
+    },
+    {
+     "ref": "jermey pineda",
+     "hyp": "emeypinemey pineda"
+    },
+    {
+     "ref": "37 cannes ln",
+     "hyp": "37 caneyon"
+    },
+    {
+     "ref": "https://antario.es",
+     "hyp": "https://tro.es"
+    }
+   ]
+  },
+  "test_beam": {
+   "score": 0.716860753221011,
+   "cer": 0.2831392467789891,
+   "n": 896,
+   "examples": [
+    {
+     "ref": "3 creekhouse",
+     "hyp": "3 creek house"
+    },
+    {
+     "ref": "www.horseillustrated.com/",
+     "hyp": "www.horseilustrated.com/"
+    },
+    {
+     "ref": "6738 co 5670",
+     "hyp": "738/ 5670"
+    },
+    {
+     "ref": "9700 suffolk hollow",
+     "hyp": "9700 lk hollow"
+    },
+    {
+     "ref": "676-890-7607",
+     "hyp": "676-890-7607"
+    },
+    {
+     "ref": "1786 south faust road",
+     "hyp": "9 faustro oad"
+    },
+    {
+     "ref": "+39-60-3975-56",
+     "hyp": "+39-60-3975"
+    },
+    {
+     "ref": "627-626-9159",
+     "hyp": "627-626-9159"
+    },
+    {
+     "ref": "+421-39-00-633-24-844",
+     "hyp": "+42-39-00-633-24-844"
+    },
+    {
+     "ref": "jermey pineda",
+     "hyp": "emeypinemey pineda"
+    },
+    {
+     "ref": "37 cannes ln",
+     "hyp": "37 caneon"
+    },
+    {
+     "ref": "https://antario.es",
+     "hyp": "https://tro.es"
+    }
+   ]
+  }
+ },
+ "metric_note": "score = (N - D) / N (Levenshtein normalisé, métrique de la compétition) ; CER = D / N",
+ "train_minutes": 258.4035080830256
+}
