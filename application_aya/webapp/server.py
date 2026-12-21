@@ -30,6 +30,7 @@ from starlette.staticfiles import StaticFiles
 from starlette.websockets import WebSocket, WebSocketDisconnect
 
 from asl_med.gloss_english import english_to_glosses, gloss_label, glosses_to_english
+from asl_med.fs_motion import Speller, valid_word
 from asl_med.holistic import HolisticExtractor
 from asl_med import llm_translate
 from asl_med.clinic import TOKEN_TTL, Clinic
@@ -43,7 +44,9 @@ CLINIC = Clinic(DATA_ROOT)
 COOKIE = "asl_token"
 CONF_MIN = 0.35  # en dessous : « signe incertain »
 
-_state: dict = {"rec": None, "rec_error": None, "lib": None, "lib_meta": {}, "fs": None, "fs_error": None}
+FS_LETTERS = ROOT / "assets" / "fingerspelling" / "letters.npz"
+_state: dict = {"rec": None, "rec_error": None, "lib": None, "lib_meta": {}, "fs": None, "fs_error": None,
+                "sp": None, "sp_error": None}
 
 
 def recognizer() -> Recognizer | None:
@@ -74,6 +77,20 @@ def library():
         _state["lib"] = np.load(LIB_DIR / "library.npz")
         _state["lib_meta"] = json.loads((LIB_DIR / "library.json").read_text(encoding="utf-8"))["signs"]
     return _state["lib"]
+
+
+def speller() -> Speller | None:
+    """Épellation animée (mouvements générés à partir des formes de lettres) ; None si lettres ou bibliothèque absentes."""
+    if _state["sp"] is None and _state["sp_error"] is None:
+        lib = library()
+        if lib is None or not FS_LETTERS.is_file():
+            _state["sp_error"] = "bibliothèque de signes ou assets/fingerspelling/letters.npz absent"
+        else:
+            try:
+                _state["sp"] = Speller(lib, _state["lib_meta"], FS_LETTERS)
+            except Exception as e:  # noqa: BLE001
+                _state["sp_error"] = str(e)
+    return _state["sp"]
 
 
 def decode_jpeg(data: bytes) -> np.ndarray | None:
@@ -107,6 +124,7 @@ async def status(_: Request):
         "avatar_human": (STATIC / "vendor" / "avatar_human.glb").is_file(),
         "llm": llm_translate.status(),
         "fingerspell": fs.info() if (fs := fingerspeller()) else None, "fingerspell_error": _state["fs_error"],
+        "spelling_avatar": speller() is not None, "spelling_avatar_error": _state["sp_error"],
     })
 
 
@@ -217,8 +235,10 @@ async def en2asl(request: Request):
     vocab = set(lib.files) if lib is not None else set()
     rec = recognizer()
     full_vocab = set(rec.classes) if rec else set()
-    res = english_to_glosses(body.get("text", ""), vocab | full_vocab)
-    res["animations"] = [{"gloss": g, "available": g in vocab, "label": gloss_label(g)} for g in res["glosses"]]
+    can_spell = speller() is not None
+    res = english_to_glosses(body.get("text", ""), vocab | full_vocab, spell=can_spell)
+    res["animations"] = [{"gloss": g, "available": g in vocab or (can_spell and g.startswith("FS_")), "label": gloss_label(g)}
+                         for g in res["glosses"]]
     missing = [a["gloss"] for a in res["animations"] if not a["available"]]
     if missing:
         res["warnings"].append("Animation pas encore disponible pour : " + ", ".join(missing)
@@ -249,8 +269,13 @@ async def ai_en2asl(request: Request):
     lib = library()
     anim = set(lib.files) if lib is not None else set()
     res = await run_in_threadpool(llm_translate.english_to_asl, body.get("text", ""), _vocab(), gloss_label)
+    can_spell = speller() is not None
     if res.get("ok"):
         for it in res["items"]:
+            if it["kind"] == "fingerspell" and can_spell and valid_word(it.get("letters", "")):
+                it["kind"], it["gloss"] = "sign", "FS_" + it["letters"].upper()  # joué comme un signe : épellation animée
+                it["available"], it["label"] = True, gloss_label(it["gloss"])
+                continue
             it["available"] = it["kind"] == "sign" and it["gloss"] in anim
             it["label"] = gloss_label(it["gloss"]) if it["gloss"] else ""
     return JSONResponse(res)
@@ -259,6 +284,13 @@ async def ai_en2asl(request: Request):
 async def sign_motion(request: Request):
     g = request.path_params["gloss"]
     lib = library()
+    if g.startswith("FS_"):  # épellation générée (mouvement construit à la demande, pas un enregistrement)
+        sp = speller()
+        if sp is None or not valid_word(g[3:]):
+            return JSONResponse({"error": f"Épellation indisponible pour {g}"}, status_code=404)
+        arr = sp.word_motion(g[3:])
+        return JSONResponse({"gloss": g, "label": gloss_label(g), "fps": sp.fps, "meta": sp.meta,
+                             "frames": np.nan_to_num(arr, nan=-9).round(3).tolist()})
     if lib is None or g not in lib.files:
         return JSONResponse({"error": f"Pas d'enregistrement de référence pour {g}"}, status_code=404)
     arr = lib[g].astype(np.float32)

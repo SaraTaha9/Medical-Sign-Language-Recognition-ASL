@@ -47,9 +47,40 @@ NEGATIONS = {"not", "no", "never", "don't", "dont", "doesn't", "doesnt", "can't"
              "isnt", "aren't", "arent", "won't", "wont", "didn't", "didnt"}
 _TOKEN = re.compile(r"[a-zA-Z]+(?:'[a-z]+)?|\d+")
 
+# Mots qui ne sont jamais épelés : mots-outils et verbes courants sans contenu médical.
+_NO_SPELL = set(
+    "i me my mine we you your the a an and or but is are am was were be been do does did have has had feel feeling feels "
+    "get got to of in on at for with it this that there here very so can could will would should often really just also "
+    "not no yes since from when where what how long much many some any if then than too again today yesterday tomorrow now "
+    "being take takes taking took keep keeps need needs want wants call calls tell show let know think thinks like come go "
+    "see look use used tried started start stop stopped anything something someone anyone every each other another about after "
+    "before during while because maybe might may must shall into onto over under still yourself myself problem problems "
+    "symptom symptoms day days week weeks month months time times say says said become becomes happen happens happened bring "
+    "give gives make makes making well good sure enough ever even only more most less such own quite rather thing things lot "
+    "lots bit little please hello thanks thank okay".split())
+
+
+def _stems(w: str) -> set[str]:
+    out = {w}
+    for suf in ("ing", "ed", "es", "s", "ly"):
+        if w.endswith(suf) and len(w) - len(suf) >= 2:
+            base = w[: -len(suf)]
+            out |= {base, base + "e"}
+            if len(base) > 2 and base[-1] == base[-2]:
+                out.add(base[:-1])
+    return out
+
+
+def is_spellable(word: str) -> bool:
+    """Mot plausiblement médical (lettres seules, 4-16 lettres, ni mot-outil ni forme fléchie d'un mot-outil)."""
+    w = word.lower()
+    return w.isascii() and w.isalpha() and 4 <= len(w) <= 16 and not (_stems(w) & _NO_SPELL)
+
 
 # --------------------------------------------------------------------- ASL -> anglais
 def gloss_label(g: str) -> str:
+    if g.startswith("FS_"):  # mot épelé lettre par lettre (voir asl_med.fs_motion)
+        return g[3:].lower() + " (épelé)"
     return GLOSS_TO_EN.get(g, g.lower())
 
 
@@ -99,11 +130,14 @@ def _lemma_candidates(w: str) -> list[str]:
     return c
 
 
-def english_to_glosses(text: str, vocabulary: Iterable[str]) -> dict:
+def english_to_glosses(text: str, vocabulary: Iterable[str], spell: bool = False, max_spell: int = 3) -> dict:
     """Convertit une phrase anglaise en suite de glosses DISPONIBLES dans `vocabulary`.
 
     Ordre ASL simplifié : temps en tête, mot interrogatif en fin, négation après le prédicat.
+    Avec ``spell=True``, un mot médical sans signe (au plus ``max_spell``) devient un gloss ``FS_MOT`` (épellation
+    générée) à sa place dans la phrase ; les mots-outils et verbes courants ne sont jamais épelés.
     """
+    n_spell = 0
     vocab = list(vocabulary)
     lookup = {v.lower(): v for v in vocab}
     tokens, glosses, warnings = [], [], []
@@ -137,6 +171,10 @@ def english_to_glosses(text: str, vocabulary: Iterable[str]) -> dict:
         if g:
             tokens.append({"word": w, "gloss": g, "status": "signe"})
             glosses.append(g)
+        elif spell and n_spell < max_spell and is_spellable(lw):
+            n_spell += 1
+            tokens.append({"word": w, "gloss": "FS_" + lw.upper(), "status": "épelé"})
+            glosses.append("FS_" + lw.upper())
         else:
             tokens.append({"word": w, "gloss": None, "status": "hors_vocabulaire"})
     # Réordonnancement ASL simplifié

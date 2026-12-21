@@ -36,6 +36,7 @@ COPY models/kaggle/ ./models/kaggle/
 COPY models/local/ ./models/local/
 COPY models/fingerspell/ ./models/fingerspell/
 COPY assets/sign_library/ ./assets/sign_library/
+COPY assets/fingerspelling/ ./assets/fingerspelling/
 COPY webapp/ ./webapp/
 COPY README.md ./README.md
 
